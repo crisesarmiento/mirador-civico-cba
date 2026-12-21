@@ -1,0 +1,14 @@
+{
+  "name": "mirador-civico-cba-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  }
+}
