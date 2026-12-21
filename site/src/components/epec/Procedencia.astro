@@ -21,10 +21,12 @@ interface Props {
 const { fuentes, fechaVerificacion, estado, esCalculo = false, formula, compacta = false } = Astro.props;
 
 const claveEstado = estado.trim().toLowerCase().replace(/[\s_-]+/g, '-');
-// Si no se publicó o no se pudo verificar, se habla de consulta, no de verificación.
-const esConsulta = claveEstado === 'no-publicado' || claveEstado === 'no-verificado';
-const rotuloFuente = esConsulta ? 'Consulta' : 'Fuente';
-const rotuloFecha = esConsulta ? 'Consultado el ' : 'Verificado el ';
+// Si no se publicó o no se pudo verificar (p. ej. dominios que bloquean la consulta),
+// no se afirma verificación: es la referencia y la fecha del relevamiento.
+// En los demás casos la verificación es del relevamiento, no una nueva de esta PR.
+const sinVerificar = claveEstado === 'no-publicado' || claveEstado === 'no-verificado';
+const rotuloFuente = sinVerificar ? 'Referencia' : 'Fuente';
+const rotuloFecha = sinVerificar ? 'Fecha del relevamiento: ' : 'Verificación del relevamiento: ';
 
 // «95–96» -> «PDF pp. 95–96»; «126 (impresa 121)» -> «PDF p. 126 (impresa 121)».
 const rotuloPagina = (p: string) => (/^\d+\s*[–-]\s*\d+(\s|$)/.test(p) ? `PDF pp. ${p}` : `PDF p. ${p}`);
