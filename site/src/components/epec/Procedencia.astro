@@ -1,0 +1,63 @@
+---
+// Estado, fuente(s), fecha y fórmula de un dato. Siempre pegado al dato.
+import Valor from './Valor.astro';
+
+interface Fuente {
+  documento: string;
+  url: string;
+  pagina?: string;
+  referencia?: string;
+}
+
+interface Props {
+  fuentes: Fuente[];
+  fechaVerificacion: string;
+  estado: string;
+  esCalculo?: boolean;
+  formula?: string;
+  compacta?: boolean;
+}
+
+const { fuentes, fechaVerificacion, estado, esCalculo = false, formula, compacta = false } = Astro.props;
+
+const claveEstado = estado.trim().toLowerCase().replace(/[\s_-]+/g, '-');
+// Si no se publicó o no se pudo verificar (p. ej. dominios que bloquean la consulta),
+// no se afirma verificación: es la referencia y la fecha del relevamiento.
+// En los demás casos la verificación es del relevamiento, no una nueva de esta PR.
+const sinVerificar = claveEstado === 'no-publicado' || claveEstado === 'no-verificado';
+const rotuloFuente = sinVerificar ? 'Referencia' : 'Fuente';
+const rotuloFecha = sinVerificar ? 'Fecha del relevamiento: ' : 'Verificación del relevamiento: ';
+
+// «95–96» -> «PDF pp. 95–96»; «126 (impresa 121)» -> «PDF p. 126 (impresa 121)».
+const rotuloPagina = (p: string) => (/^\d+\s*[–-]\s*\d+(\s|$)/.test(p) ? `PDF pp. ${p}` : `PDF p. ${p}`);
+
+// Fecha ISO aaaa-mm-dd -> dd/mm/aaaa sin pasar por Date (evita el corrimiento de zona horaria).
+const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fechaVerificacion);
+const fecha = iso ? `${iso[3]}/${iso[2]}/${iso[1]}` : fechaVerificacion;
+---
+<div class:list={['procedencia', { compacta }]}>
+  <p class="procedencia-linea">
+    <span class="estado" data-estado={claveEstado}><span class="visually-hidden">Estado: </span>{estado}</span>
+    {esCalculo && <span class="estado estado-calculo">cálculo</span>}
+  </p>
+  {fuentes.length > 0 && (
+    <ul class="fuentes">
+      {fuentes.map((f) => (
+        <li>
+          <span class="rotulo">{rotuloFuente}: </span>
+          {f.url ? <a href={f.url} rel="noopener noreferrer">{f.documento}</a> : f.documento}
+          {f.pagina && <span>, <Valor texto={rotuloPagina(f.pagina)} /></span>}
+          {f.referencia && <span> ({f.referencia})</span>}
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="procedencia-linea">
+    <span class="rotulo">{rotuloFecha}</span><time datetime={iso ? fechaVerificacion : undefined}><span class="num">{fecha}</span></time>
+  </p>
+  {esCalculo && formula && (
+    <p class="procedencia-linea">
+      <span class="rotulo">Fórmula: </span><code class="formula"><Valor texto={formula} /></code>
+    </p>
+  )}
+</div>

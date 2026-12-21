@@ -1,0 +1,145 @@
+{
+  "fuentes": {
+    "eecc": {"tipo":"documento","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf"},
+    "eecc-previos": {"tipo":"documento","documento":"EECC 2024 de EPEC","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2024.pdf"},
+    "auditoria": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Informe de auditoría","pagina":"3"},
+    "caratula": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Carátula","pagina":"9"},
+    "situacion": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Estado de situación financiera","pagina":"12"},
+    "resultados": {"tipo":"documento","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Estado de resultados consolidados"},
+    "flujos": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Estado de flujos de efectivo","pagina":"15"},
+    "nota-uno": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 1","pagina":"16–17"},
+    "nota-subsidiarias": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 4.8","pagina":"40"},
+    "nota-ventas": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 9","pagina":"86"},
+    "nota-alta": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 15","pagina":"95"},
+    "nota-contrato": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 15","pagina":"95–96"},
+    "nota-aportes": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 22","pagina":"102"},
+    "nota-pasivo": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 25","pagina":"105"},
+    "nota-prestamos": {"tipo":"documento","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 26"},
+    "nota-vencimientos": {"tipo":"pdf-pagina","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Nota 35","pagina":"126 (impresa 121)"},
+    "comision": {"tipo":"documento","documento":"EECC consolidados 2025 de EPEC S.A.U.","url":"https://www.epec.com.ar/docs/transparencia/estados-contables-2025.pdf","referencia":"Dictamen de la Comisión Fiscalizadora"},
+    "presentacion": {"tipo":"documento","documento":"Presentación Institucional ONs Clases I y II (agosto de 2026)","url":"https://www.bst.com.ar/wp-content/uploads/2026/08/EPEC-ONs-Clases-I-y-II-Presentacion-Institucional.pdf"},
+    "ley-transformacion": {"tipo":"documento","documento":"Ley Provincial 11.015","url":"https://www.catastrocordoba.gob.ar/wp-content/uploads/2024/12/ley_11015_unido.pdf","referencia":"arts. 33 y 34"},
+    "ley-tribunal": {"tipo":"documento","documento":"Ley Provincial 10.930","url":"https://gld.legislaturacba.gob.ar/Handlers/File.ashx?file=-wc6VPE-e_n767VpZ6CZ0Yf_punK6kIqk8YK94jVpkVxKCedThQmB28AbfJ37RLUFfaSK7M4bas63CnKOiy5sw%3D%3D","referencia":"arts. 21 y 25"},
+    "ley-administracion": {"tipo":"documento","documento":"Ley Provincial 10.835","url":"https://www.argentina.gob.ar/normativa/provincial/ley-10835-123456789-0abc-defg-538-0100ovorpyel/actualizacion","referencia":"art. 8"},
+    "dnu": {"tipo":"documento","documento":"DNU 70/2023","url":"https://www.argentina.gob.ar/normativa/nacional/decreto-70-2023-395521/texto","referencia":"arts. 48 y 49"},
+    "ley-sociedades": {"tipo":"documento","documento":"Ley General de Sociedades 19.550","url":"https://www.argentina.gob.ar/normativa/nacional/ley-19550-25553/actualizacion","referencia":"arts. 284 y 299"},
+    "ley-datos": {"tipo":"documento","documento":"Ley 25.326","url":"https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion","referencia":"art. 12"},
+    "decreto-datos": {"tipo":"documento","documento":"Decreto 1558/2001","url":"https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion","referencia":"art. 12"},
+    "disposicion-datos": {"tipo":"documento","documento":"Disposición DNPDP 60-E/2016","url":"https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-60-2016-267922/actualizacion","referencia":"art. 3"},
+    "lista-aaip": {"tipo":"documento","documento":"Resolución AAIP 34/2019","url":"https://www.argentina.gob.ar/normativa/nacional/norma-320275/texto"},
+    "clausulas-aaip": {"tipo":"documento","documento":"Resolución AAIP 198/2023","url":"https://www.argentina.gob.ar/normativa/nacional/norma-391538/texto"},
+    "ley-acceso": {"tipo":"documento","documento":"Ley Provincial 8803","url":"https://www.argentina.gob.ar/normativa/provincial/ley-8803-123456789-0abc-defg-308-8000ovorpyel/actualizacion","referencia":"arts. 1, 3 y 4"},
+    "epec-portal": {"tipo":"documento","documento":"Portal oficial de EPEC","url":"https://www.epec.com.ar/"},
+    "legislatura": {"tipo":"documento","documento":"Legislatura de Córdoba","url":"https://legislaturacba.gob.ar/"},
+    "ersep": {"tipo":"documento","documento":"Portal del Ente Regulador de los Servicios Públicos (ERSeP)","url":"https://ersep.cba.gov.ar/"},
+    "boletin-provincial": {"tipo":"documento","documento":"Boletín Oficial de la Provincia de Córdoba","url":"https://boletinoficial.cba.gov.ar/"},
+    "boletin-nacional": {"tipo":"documento","documento":"Boletín Oficial de la República Argentina","url":"https://www.boletinoficial.gob.ar/","referencia":"portal citado en el registro de HTTP 403"},
+    "licitaciones": {"tipo":"documento","documento":"API de licitaciones de EPEC","url":"https://www.epec.com.ar/api/tramites/proveedores-publicaciones/publicaciones"}
+  },
+  "bloques": [
+    {"id":"linea-de-tiempo","titulo":"Línea de tiempo","grupos":[
+      {"tipo":"cronologia","entradas":[
+        {"id":"habilitacion-nacional","valor":"21/12/2023 · Publicación del DNU 70/2023, arts. 48 y 49.","citas":["dnu"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"habilitacion-provincial","valor":"18/12/2024 · Decreto 379. Ley Provincial 11.015, arts. 33 y 34.","citas":["ley-transformacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"instrumentacion","valor":"08/04/2025 · Decreto Provincial 95/2025 y Res. MIySP 014/2025, citados en los estados contables. Texto del decreto: no verificado. Texto de la resolución: no verificado.","citas":["nota-uno","boletin-provincial"],"fechaVerificacion":"2026-12-21","estado":"no verificado","esCalculo":false},
+        {"id":"acta","valor":"14/04/2025 · Acta de Transformación y Estatuto, referidos en los estados contables. Capital: $ 154.518.151.622, 100 % de la Provincia, sobre el Balance Especial de Transformación al 31/12/2024.","citas":["eecc"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"inscripcion","valor":"28/04/2025 · Inscripción en IPJ, matrícula 43219-A. Duración hasta el 28/04/2124.","citas":["eecc"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"firma-leasing","valor":"Diciembre de 2025 · Contrato de leasing de infraestructura de la Red Digital Córdoba.","citas":["nota-contrato","nota-pasivo"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"fecha-auditoria","valor":"09/03/2026 · Informe de auditoría de Deloitte & Co. S.A.","citas":["auditoria"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"fecha-presentacion","valor":"Agosto de 2026 · Presentación Institucional de ONs Clases I y II.","citas":["presentacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false}
+      ]},
+      {"tipo":"texto","entradas":[
+        {"id":"objeto","valor":"EPEC S.A.U. es continuadora del ente e incorpora telecomunicaciones, transmisión de datos e internet.","citas":["caratula","nota-uno"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false}
+      ]}
+    ]},
+    {"id":"control-publico","titulo":"Control público","grupos":[
+      {"tipo":"lista","titulo":"Control después de la transformación","entradas":[
+        {"id":"fiscalizacion","valor":"Fiscalización estatal permanente por el art. 299, incs. 2, 3 y 7, de la Ley 19.550. Sindicatura colegiada por el art. 284 y el art. 299, inc. 3.","citas":["ley-sociedades"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"descentralizada","valor":"La Ley 10.835, art. 8, inc. b), ap. 4, incluye a las sociedades anónimas con participación estatal en la Administración Descentralizada.","citas":["ley-administracion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"tribunal","valor":"La intervención preventiva del art. 21, inc. b), de la Ley 10.930 no alcanza a EPEC. El inc. a) excluye las actividades comerciales. El art. 25, inc. c), mantiene el control por los procedimientos que determine el Tribunal de Cuentas.","citas":["ley-tribunal"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"regulacion","valor":"ERSeP sigue regulando la distribución eléctrica. El texto de las resoluciones no pudo verificarse en el relevamiento.","citas":["ersep"],"fechaVerificacion":"2026-12-21","estado":"no verificado","esCalculo":false}
+      ]},
+      {"tipo":"texto","titulo":"Acceso a la información pública","entradas":[
+        {"id":"ley-acceso-verificada","valor":"El art. 1 de la Ley 8803 incluye a las sociedades anónimas con participación estatal mayoritaria.","citas":["ley-acceso"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"ley-acceso-inferencia","valor":"EPEC S.A.U. seguiría alcanzada por la Ley 8803. Podría invocar con más margen la excepción de «estrategias empresariales» (art. 3, inc. f), con entrega parcial obligatoria (art. 4).","citas":["ley-acceso","nota-uno"],"fechaVerificacion":"2026-12-21","estado":"inferencia","esCalculo":false}
+      ]}
+    ]},
+    {"id":"red-digital-cordoba","titulo":"Red Digital Córdoba","grupos":[
+      {"tipo":"texto","titulo":"Contrato de leasing","entradas":[
+        {"id":"contrato","valor":"La Provincia y EPEC S.A.U. firmaron en diciembre de 2025 un leasing de infraestructura a 4 años (hasta diciembre de 2029), con 4 cánones anuales ajustables por IOP, cada uno exigible antes del 31/03 del año correspondiente. El contrato prevé una opción irrevocable de compra a precio ajustable por IOP y deja la conservación a cargo de EPEC.","citas":["nota-contrato","nota-pasivo"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false}
+      ]},
+      {"tipo":"lista","titulo":"Millones de pesos constantes de diciembre de 2025","entradas":[
+        {"id":"alta","valor":"Alta NIIF 16: $ 105.994 M.","citas":["nota-alta","nota-pasivo"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"neto","valor":"Valor neto al 31/12/2025: $ 105.307 M (depreciación: $ 687 M).","citas":["nota-alta"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"pagos","valor":"Pagos de capital de pasivos por arrendamientos en 2025: $ 52.180 M.","citas":["flujos","nota-pasivo"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"pasivo","valor":"Pasivo por arrendamiento al 31/12/2025: $ 53.820 M no corriente; $ 0 corriente.","citas":["situacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"vencimientos","valor":"Flujos contractuales no descontados de todos los pasivos por arrendamientos: menos de 1 año, $ 4 M; de 1 a 2 años, «-»; de 2 a 5 años, $ 63.953 M; total, $ 63.957 M. La Nota 35 no se limita al contrato de la Red Digital Córdoba.","citas":["nota-vencimientos"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false}
+      ]},
+      {"tipo":"texto","titulo":"Pregunta abierta sobre el cronograma de cánones","entradas":[
+        {"id":"pregunta-leasing","valor":"Según los EECC 2025 (Notas 15, 25 y 35), el leasing se firmó en diciembre de 2025 por 4 años, con 4 cánones anuales exigibles antes del 31 de marzo de cada año y un alta de pasivo de $ 105.994 millones. En 2025 se registraron pagos de capital por $ 52.180 millones (52.180 / 105.994 = 49,2 %), y al 31/12/2025 el pasivo corriente es $ 0. La Nota 35 muestra vencimientos contractuales de $ 4 millones en menos de un año, «-» entre 1 y 2 años y $ 63.953 millones entre 2 y 5 años. Queda abierta la pregunta de cómo se distribuyen los cánones en ese calendario y qué parte del pago de 2025 corresponde a cánones, a un pago anticipado o a la opción de compra. El contrato y su cronograma de pagos no están publicados.","citas":["nota-contrato","nota-pasivo","nota-vencimientos","flujos","situacion"],"fechaVerificacion":"2026-12-21","estado":"no publicado","esCalculo":true,"formula":"52.180 / 105.994"}
+      ]},
+      {"tipo":"lista","titulo":"Telecomunicaciones","entradas":[
+        {"id":"red","valor":"6.836 km de fibra; 164 localidades; 120 Gbps de acceso y más de 100 Gbps de transporte; 681 servicios, 557 clientes y 38 cooperativas. Facturación anual: $ 17.906 M.","citas":["presentacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"cruce-telecom","valor":"La Nota 9 registra $ 10.341 M por telecomunicaciones y $ 7.565 M por arrendamiento de postes: $ 17.906 M en total, en millones de pesos constantes de diciembre de 2025.","citas":["nota-ventas","presentacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"10.341 + 7.565"}
+      ]}
+    ]},
+    {"id":"datos-personales-y-proveedores","titulo":"Datos personales y proveedores","grupos":[
+      {"tipo":"texto","titulo":"Documentación sobre Huawei","entradas":[
+        {"id":"acuerdos","valor":"Respecto de Huawei: sin convenios ni licitaciones publicados en las fuentes consultadas. Tampoco se encontraron resoluciones en esas fuentes.","citas":["epec-portal","eecc","presentacion","legislatura"],"fechaVerificacion":"2026-12-21","estado":"no publicado","esCalculo":false},
+        {"id":"comunicado","valor":"Comunicado atribuido a Huawei del 03/03/2026 (MWC Barcelona): indexado, pero no verificado (HTTP 403 en e.huawei.com). No acredita un acuerdo ni una transferencia de datos.","citas":["epec-portal","legislatura"],"fechaVerificacion":"2026-12-21","estado":"no verificado","esCalculo":false}
+      ]},
+      {"tipo":"texto","titulo":"Marco normativo","entradas":[
+        {"id":"marco-personales","valor":"La Ley 25.326, art. 12, prohíbe transferir datos personales a países sin nivel adecuado, salvo excepciones. El Decreto 1558/2001, art. 12, agrega el consentimiento expreso del titular. China no figura en la lista de países adecuados de la Disposición DNPDP 60-E/2016, art. 3, sustituido por la Res. AAIP 34/2019. La Res. AAIP 198/2023 aprueba cláusulas contractuales modelo.","citas":["ley-datos","decreto-datos","disposicion-datos","lista-aaip","clausulas-aaip"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"supuesto-transferencia","valor":"Si hubiera transferencia internacional o acceso remoto a datos personales hacia un país no listado, harían falta consentimiento expreso, cláusulas modelo o aprobación de la AAIP. Si no hay datos personales ni acceso remoto, el art. 12 no se activa.","citas":["ley-datos","decreto-datos","lista-aaip","clausulas-aaip"],"fechaVerificacion":"2026-12-21","estado":"condicional","esCalculo":false}
+      ]}
+    ]},
+    {"id":"cooperativas","titulo":"Cooperativas","grupos":[
+      {"tipo":"texto","entradas":[
+        {"id":"proyecto-cooperativas","valor":"Sociedades 70 % cooperativas / 30 % EPEC: sin norma ni proyecto oficial publicado. En las fuentes consultadas no se encontró proyecto de ley, decreto, resolución ni documento societario.","citas":["epec-portal","eecc","legislatura"],"fechaVerificacion":"2026-12-21","estado":"no publicado","esCalculo":false},
+        {"id":"subsidiarias","valor":"Al 31/12/2025, las 4 subsidiarias consolidadas de RenovAr son 100 % EPEC: PAH EPEC Boca del Río SAU, PAH EPEC Pichanas SAU, PAH EPEC Cruz del Eje SAU y Parque Solar EPEC Arroyo Cabral SAU.","citas":["nota-subsidiarias"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"cooperativas-electricas","valor":"Cooperativas eléctricas: 34 % de los GWh vendidos por EPEC (página de origen no identificada en el relevamiento). La presentación registra 38 cooperativas con acuerdos de telecomunicaciones.","citas":["presentacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false}
+      ]}
+    ]},
+    {"id":"estados-contables","titulo":"Estados contables","grupos":[
+      {"tipo":"tabla","titulo":"Estados contables consolidados 2025 vs 2024 (NIIF)","unidad":"millones de pesos constantes de diciembre de 2025","columnas":["31/12/2025","31/12/2024","Variación real"],"filas":[
+        {"id":"ingresos","rotulo":"Ingresos por ventas (Nota 9)","valores":["1.670.233","1.462.199","+14,2 %"],"citas":["nota-ventas"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(1.670.233 / 1.462.199 − 1) × 100"},
+        {"id":"distribucion-terceros","rotulo":"– Distribución de energía a terceros","valores":["1.464.884","1.275.341","+14,9 %"],"citas":["nota-ventas"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(1.464.884 / 1.275.341 − 1) × 100"},
+        {"id":"distribucion-relacionadas","rotulo":"– Distribución de energía a partes relacionadas","valores":["48.575","43.950","+10,5 %"],"citas":["nota-ventas"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(48.575 / 43.950 − 1) × 100"},
+        {"id":"generacion","rotulo":"– Generación de energía","valores":["104.091","100.769","+3,3 %"],"citas":["nota-ventas"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(104.091 / 100.769 − 1) × 100"},
+        {"id":"telecom","rotulo":"– Venta de servicios de telecomunicaciones","valores":["10.341","2.636","+292,3 %"],"citas":["nota-ventas"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(10.341 / 2.636 − 1) × 100"},
+        {"id":"postes","rotulo":"– Arrendamientos de postes","valores":["7.565","6.365","+18,9 %"],"citas":["nota-ventas"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(7.565 / 6.365 − 1) × 100"},
+        {"id":"resultado-bruto","rotulo":"Resultado bruto","valores":["471.793","362.653","+30,1 %"],"citas":["resultados"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(471.793 / 362.653 − 1) × 100"},
+        {"id":"resultado-operativo","rotulo":"Resultado operativo","valores":["244.164","159.377","+53,2 %"],"citas":["resultados"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(244.164 / 159.377 − 1) × 100"},
+        {"id":"ganancia","rotulo":"Ganancia neta del ejercicio","valores":["99.078","36.286","+173,0 %"],"citas":["resultados"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(99.078 / 36.286 − 1) × 100"},
+        {"id":"activo","rotulo":"Activo total (incl. $ 105.310 M derecho de uso)","valores":["2.619.694","2.347.485","+11,6 %"],"citas":["situacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(2.619.694 / 2.347.485 − 1) × 100"},
+        {"id":"pasivo-total","rotulo":"Pasivo total (incl. $ 53.820 M arrendamientos)","valores":["925.691","823.431","+12,4 %"],"citas":["situacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(925.691 / 823.431 − 1) × 100"},
+        {"id":"patrimonio","rotulo":"Patrimonio neto (incl. $ 76.151 M aportes irrevocables)","valores":["1.694.003","1.524.054","+11,2 %"],"citas":["situacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(1.694.003 / 1.524.054 − 1) × 100"},
+        {"id":"prestamos","rotulo":"Préstamos bancarios (Nota 26, 100 % partes relacionadas)","valores":["27.791","25.532","+8,8 %"],"citas":["nota-prestamos"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":true,"formula":"(27.791 / 25.532 − 1) × 100"}
+      ]},
+      {"tipo":"texto","entradas":[
+        {"id":"aportes","valor":"Aportes de la Provincia (Convenio, Decreto 1285/19): $ 155.193 M en 2025 y $ 56.146 M en 2024, en millones de pesos constantes de diciembre de 2025.","citas":["nota-aportes"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"informe-auditoria","valor":"Auditoría sin salvedades y dictamen de la Comisión Fiscalizadora, ambos del 09/03/2026. Observación del informe de auditoría: al 09/03/2026 los estados individuales surgen de «sus registros contables auxiliares, que se encuentran pendientes de transcripción en los libros rubricados».","citas":["auditoria","comision"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false}
+      ]}
+    ]},
+    {"id":"datos-y-limites","titulo":"Datos y límites","grupos":[
+      {"tipo":"texto","entradas":[
+        {"id":"informe-parcial","valor":"Informe parcial (partial): la ficha reúne lo verificado en las fuentes citadas y deja aparte la documentación que no se pudo verificar.","citas":["eecc","presentacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"eecc-retenidos","valor":"EECC 2024 y 2025: los PDF oficiales se enlazan. No se guardaron en el archivo de fuentes de la investigación porque la legalización del CPCE Córdoba contiene CUIT/CUIL de personas físicas; el de 2024, además, supera 5 MB. Se registraron con SHA-256. Esta ficha no copia los PDF ni reproduce esas páginas.","citas":["eecc-previos","eecc"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"robots","valor":"robots.txt: boletinoficial.cba.gov.ar, ersep.cba.gov.ar, www.cba.gov.ar y prensa.cba.gov.ar excluyen bots de IA. No se rodearon los bloqueos. No se verificaron los textos del Decreto 95/2025, la Res. 014/2025, el Estatuto, el decreto del leasing ni las resoluciones de ERSeP.","citas":["boletin-provincial","ersep"],"fechaVerificacion":"2026-12-21","estado":"no verificado","esCalculo":false},
+        {"id":"acceso-prohibido","valor":"HTTP 403 al consultar saij.gob.ar, e.huawei.com, oas.org, leyes-ar.com, boletinoficial.gob.ar (Res. AAIP 188/2026) y elmonterizo.com.","citas":["boletin-nacional"],"fechaVerificacion":"2026-12-21","estado":"no verificado","esCalculo":false},
+        {"id":"acceso-no-autorizado","valor":"HTTP 401 en la API de licitaciones de EPEC (/api/tramites/proveedores-publicaciones/publicaciones) sin clave. No hay listado verificado de adjudicaciones ni montos.","citas":["licitaciones"],"fechaVerificacion":"2026-12-21","estado":"no verificado","esCalculo":false}
+      ]},
+      {"tipo":"lista","titulo":"Temas que falta publicar o verificar (unknown)","entradas":[
+        {"id":"faltantes-transformacion","valor":"Transformación y control: textos del Decreto 95/2025, Res. 014/2025 y Estatuto; fallo del TSJ de noviembre de 2026; procedimiento de control posterior del Tribunal de Cuentas.","citas":["nota-uno","boletin-provincial","ley-tribunal"],"fechaVerificacion":"2026-12-21","estado":"no verificado","esCalculo":false},
+        {"id":"faltantes-leasing","valor":"Red Digital Córdoba: contrato, anexos, decreto, tasación, cánones nominales y precio de opción del leasing.","citas":["nota-contrato","nota-pasivo"],"fechaVerificacion":"2026-12-21","estado":"no publicado","esCalculo":false},
+        {"id":"faltantes-proveedores","valor":"Proveedores y cooperativas: acuerdos con Huawei, montos y arquitectura de datos; proyecto de sociedades 70/30.","citas":["epec-portal","legislatura"],"fechaVerificacion":"2026-12-21","estado":"no publicado","esCalculo":false},
+        {"id":"faltantes-memoria","valor":"Memoria del Directorio 2025 y licitaciones del período 2019–2026.","citas":["epec-portal","eecc","licitaciones"],"fechaVerificacion":"2026-12-21","estado":"no verificado","esCalculo":false}
+      ]},
+      {"tipo":"texto","entradas":[
+        {"id":"temas-acceso","valor":"Los temas de la lista anterior podrían ser objeto de pedidos de acceso a la información pública por Ley 8803.","citas":["ley-acceso"],"fechaVerificacion":"2026-12-21","estado":"condicional","esCalculo":false},
+        {"id":"unidad","valor":"Unidad y moneda: los estados contables se presentan bajo NIIF, en millones de pesos constantes de diciembre de 2025. Los montos conservan la unidad y el redondeo de la fuente. No son pesos nominales ni se comparan con los del módulo Gastos.","citas":["eecc"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false},
+        {"id":"privacidad","valor":"Privacidad: la ficha no reproduce datos de personas físicas, CUIT/CUIL ni correos de las fuentes. No se trasladaron los correos de los anexos de la Ley 11.015.","citas":["eecc","eecc-previos","ley-transformacion"],"fechaVerificacion":"2026-12-21","estado":"verificado","esCalculo":false}
+      ]}
+    ]}
+  ]
+}
