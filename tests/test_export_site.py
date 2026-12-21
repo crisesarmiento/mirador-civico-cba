@@ -266,7 +266,7 @@ def test_centavos_rechaza_inseguros_sin_imprimir_el_valor(valor):
     assert "9999999999999999" not in str(exc.value) and "90071992547409" not in str(exc.value)
 
 
-def _base_chica(tmp_path, filas_extra=(), corrida_csv=None):
+def _base_chica(tmp_path, filas_extra=()):
     """Base mínima + CSV coherente, con filas controladas."""
     d = tmp_path / "chica"
     d.mkdir()

@@ -128,7 +128,7 @@ def lineas_csv(ruta):
     if not ruta.is_file():
         raise ExportError(
             f"No está {ruta}: hace falta para citar la línea de origen. Verificá que la base "
-            "y data/processed/hecho_agregado.csv sean del mismo corrida."
+            "y data/processed/hecho_agregado.csv sean de la misma corrida."
         )
     mapa = defaultdict(deque)
     with ruta.open(newline="", encoding="utf-8-sig") as f:
