@@ -108,7 +108,7 @@ En Detalle, «Ver todas las columnas» se conserva en el enlace con `todas=1` (s
 `inventory`, `ingest-official`: funcionan. `download-official`: implementado, solo con mocks (User-Agent identificable, sin mail; delay 10 s; para ante 403, exit 3). `crawl-api`: **no implementado** (v1 sin API).
 
 ## Validación y desvíos
-Ver [`docs/desvios.md`](docs/desvios.md): 80 controles XLSX vs base sin desvíos. De 16 202 pares de cortes, 96 bajan al comparar el devengado redondeado al peso y 97 al compararlo al centavo; 3 pares no tienen devengado en ambos cortes y no se evalúan como bajas. El export del paso 4 reporta los tres conteos sin corregir montos. Los montos de la web se suman en centavos enteros (BigInt).
+Ver [`docs/desvios.md`](docs/desvios.md): 80 controles XLSX vs base sin desvíos. De 16 202 pares de cortes, 96 bajan al comparar el devengado redondeado al peso y 97 al compararlo al centavo; 3 pares tienen el devengado nulo en uno de los dos cortes y no se evalúan como bajas. El export del paso 4 reporta los tres conteos sin corregir montos. Los montos de la web se suman en centavos enteros (BigInt).
 
 ## Pendientes / fuera de v1
 - Microdato por proveedor/CUIT, comprobantes y filtro 3090000 "Publicidad y Propaganda": requieren la API (bajo Disallow, 403 en el sitio) o un pedido formal al portal (Ley 8803). Datos personales: los CUIT de personas físicas (Ley 25.326) exigen decisión antes de mostrarlos.

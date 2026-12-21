@@ -106,7 +106,7 @@ La analítica no está en el plan. Si alguna vez se decide, tiene que ser sin co
 
 - **Los acumulados no se suman entre cortes.** Se usa el último corte por tipo y ejercicio (vista `v_agregado_ultimo_corte`).
 - **Los valores son nominales**, en pesos corrientes, sin ajuste por inflación.
-- **Acumulados que bajan entre cortes:** se conserva el conteo histórico de **96 de 16 202 pares** al comparar devengados redondeados al peso. El export también reporta **97** bajas al centavo y **3** pares sin devengado en ambos cortes (ver [`desvios.md`](desvios.md)). Se reporta, no se corrige ni se oculta.
+- **Acumulados que bajan entre cortes:** se conserva el conteo histórico de **96 de 16 202 pares** al comparar devengados redondeados al peso. El export también reporta **97** bajas al centavo y **3** pares a los que les falta el devengado en uno de los dos cortes (ver [`desvios.md`](desvios.md)). Se reporta, no se corrige ni se oculta.
 - **No se comparan años** entre sí sin aviso.
 
 El pipeline y `site/src/data/` son lo único que puede escribir datos. `site/src/data/` nunca se edita a mano ni con el CMS.

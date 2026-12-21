@@ -212,6 +212,10 @@ def test_determinista_y_sin_residuos(base_real, salida, tmp_path):
     exportar(db=base_real, out=out)
     for nombre in ("gastos.json", "gastos-meta.json"):
         assert (out / nombre).read_bytes() == (salida / nombre).read_bytes()
+        # El dato commiteado es exactamente la salida regenerada (solo lectura, no se escribe ahí).
+        versionado = RAIZ / "site" / "src" / "data" / nombre
+        assert versionado.is_file(), f"Falta {versionado}: correr el export del paso 4"
+        assert versionado.read_bytes() == (out / nombre).read_bytes()
     assert sorted(p.name for p in out.iterdir()) == ["gastos-meta.json", "gastos.json"]
 
 
