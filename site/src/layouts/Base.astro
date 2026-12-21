@@ -1,0 +1,41 @@
+---
+import '../styles/base.css';
+
+interface Props {
+  title?: string;
+}
+
+const NOMBRE = 'Mirador Cívico Córdoba';
+const KICKER = 'Proyecto ciudadano no oficial · Datos públicos de Córdoba';
+const AVISO = 'Sitio no oficial. Datos de fuentes públicas oficiales.';
+
+const { title } = Astro.props;
+const titulo = title ? `${title} · ${NOMBRE}` : NOMBRE;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="cabecera">
+      <div class="envoltorio">
+        <p class="nombre">{NOMBRE}</p>
+        <p class="kicker">{KICKER}</p>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <div class="envoltorio">
+        <slot />
+      </div>
+    </main>
+    <footer class="pie">
+      <div class="envoltorio">
+        <p>{AVISO}</p>
+      </div>
+    </footer>
+  </body>
+</html>
