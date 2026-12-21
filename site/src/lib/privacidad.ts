@@ -27,12 +27,38 @@ export interface Hallazgo {
   linea: number;
 }
 
-// Tokens JSON: cadena entre comillas (con escapes) + espacio JSON y ":" opcionales (clave), o número.
-const TOKEN = /("(?:[^"\\]|\\.)*")([ \t\r\n]*:)?|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+// Única lista de campos monetarios exentos del chequeo de CUIT numérico (sólo con opt-in).
+// Legacy: montoCentavos. Gastos: los cuatro montos en centavos.
+export const CAMPOS_MONETARIOS: readonly string[] = [
+  'montoCentavos',
+  'presupuestoVigenteCentavos',
+  'compromisoCentavos',
+  'devengadoCentavos',
+  'pagadoCentavos',
+];
+
+export interface OpcionesEscaneo {
+  /** Claves exactas de la raíz del registro cuyo valor entero seguro no se evalúa como CUIT. Por defecto: ninguna. */
+  camposMonetarios?: readonly string[];
+}
+
+// Tokens JSON: cadena entre comillas (con escapes) + espacio JSON y ":" opcionales (clave), número o delimitador.
+const TOKEN = /("(?:[^"\\]|\\.)*")([ \t\r\n]*:)?|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[[\]{},]/g;
+const ENTERO = /^-?\d+$/;
+
+interface Marco {
+  obj: boolean;
+  clave: string | null;
+}
 
 /** `texto` debe ser JSON sintácticamente válido. */
-export function escanearPrivacidad(texto: string): Hallazgo[] {
+export function escanearPrivacidad(texto: string, opciones: OpcionesEscaneo = {}): Hallazgo[] {
   const out: Hallazgo[] = [];
+  const monetarios = new Set(opciones.camposMonetarios ?? []);
+  const pila: Marco[] = [];
+  // Registro raíz: objeto en la raíz, o elemento objeto de un arreglo en la raíz.
+  const enRaizDeRegistro = (): boolean =>
+    (pila.length === 1 && pila[0].obj) || (pila.length === 2 && !pila[0].obj && pila[1].obj);
   // Línea sólo se calcula en hallazgos, avanzando de forma incremental (lineal en total).
   let pos = 0;
   let linea = 1;
@@ -45,10 +71,28 @@ export function escanearPrivacidad(texto: string): Hallazgo[] {
     const tok = m[1] ?? m[0];
     if (m[1] !== undefined) {
       const valor = JSON.parse(tok) as string;
-      if (m[2] !== undefined && claveDePersona(valor)) out.push({ tipo: 'campo', linea: lineaEn(m.index) });
+      if (m[2] !== undefined) {
+        const top = pila[pila.length - 1];
+        if (top?.obj) top.clave = valor;
+        if (claveDePersona(valor)) out.push({ tipo: 'campo', linea: lineaEn(m.index) });
+      }
       if (contieneCuitPersonaFisica(valor)) out.push({ tipo: 'cuit', linea: lineaEn(m.index) });
+    } else if (tok === '{' || tok === '[') {
+      pila.push({ obj: tok === '{', clave: null });
+    } else if (tok === '}' || tok === ']') {
+      pila.pop();
+    } else if (tok === ',') {
+      const top = pila[pila.length - 1];
+      if (top) top.clave = null;
     } else {
       const n = Number(tok);
+      const top = pila[pila.length - 1];
+      if (
+        top?.obj && top.clave !== null && monetarios.has(top.clave) && enRaizDeRegistro() &&
+        ENTERO.test(tok) && Number.isSafeInteger(n)
+      ) {
+        continue; // monto entero seguro en un campo monetario exacto de la raíz del registro
+      }
       if (contieneCuitPersonaFisica(tok) || (Number.isInteger(n) && contieneCuitPersonaFisica(n.toFixed(0)))) {
         out.push({ tipo: 'cuit', linea: lineaEn(m.index) });
       }

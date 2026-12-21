@@ -172,7 +172,8 @@ for (const p of ['20', '23', '24', '27']) {
 }
 {
   const c = cuitInv('20', 2);
-  falla('CUIT como número JSON', { 'p.json': JSON.stringify(base()).replace('"montoCentavos":100', `"montoCentavos":${c}`) }, [PRIV], { noEco: [c] });
+  // En montoCentavos (entero seguro, raíz) es un monto exento; fuera de campos monetarios sigue bloqueado.
+  falla('CUIT como número JSON (fuera de campo monetario)', { 'p.json': JSON.stringify(base()).replace('"fila":2', `"fila":${c}`) }, [PRIV], { noEco: [c] });
   falla('CUIT embebido en un texto (fórmula)', { 'p.json': { ...base(), esCalculo: true, formula: `x / ${c} + 1` } }, [PRIV], { noEco: [c] });
   falla('CUIT en segundo registro de un arreglo, en campo anidado de fuente', {
     'p.json': [base(), fu('paginaOficial', `https://example.org/${conGuiones(c)}`)],
