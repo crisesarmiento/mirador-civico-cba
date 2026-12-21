@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Grupo from '../../../components/epec/Grupo.astro';
+import { epec } from '../../../modulos/empresas-publicas/epec';
+import '../../../styles/epec.css';
+
+const inicio = import.meta.env.BASE_URL;
+---
+<Base title="EPEC S.A.U. · Empresas públicas">
+  <nav class="migas" aria-label="Ruta">
+    <a href={inicio}>Inicio</a>
+    <span aria-hidden="true"> / </span>
+    <span>Empresas públicas</span>
+  </nav>
+
+  <article class="ficha">
+    <p class="modulo">Empresas públicas</p>
+    <h1>EPEC S.A.U.</h1>
+    <p class="intro">
+      Lo que está verificado en fuentes oficiales públicas sobre EPEC S.A.U. Cada dato muestra su
+      estado, su fuente, la fecha de verificación y, si es un cálculo, su fórmula. Lo que no se
+      publicó o no se pudo verificar se indica como tal.
+    </p>
+
+    <nav class="indice" aria-label="Secciones de la ficha">
+      <ol>
+        {epec.bloques.map((b) => (
+          <li><a href={`#${b.id}`}>{b.titulo}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    {epec.bloques.map((b) => (
+      <section class="bloque" aria-labelledby={b.id}>
+        <h2 id={b.id}>{b.titulo}</h2>
+        {b.grupos.map((g) => <Grupo grupo={g} />)}
+      </section>
+    ))}
+  </article>
+</Base>

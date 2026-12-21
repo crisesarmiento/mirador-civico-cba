@@ -1,0 +1,29 @@
+---
+// Muestra un texto plano y deja sin corte de línea los números:
+// montos es-AR ($ 1.234,5 M), fechas (dd/mm/aaaa, mm/aaaa), porcentajes y cifras con unidad.
+// Los espacios son espacios comunes (sin NBSP) para que el texto siga siendo buscable.
+interface Props {
+  texto: string;
+}
+
+const { texto } = Astro.props;
+
+const NUM = String.raw`\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?`;
+const UNIDAD = String.raw`(?: (?:M|%|km|Gbps|GWh|años|millones))?`;
+const FECHA = String.raw`\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}`;
+const patron = new RegExp(
+  String.raw`(?<![\p{L}\d])(?:${FECHA}|\+?(?:\$ )?(?:${NUM})${UNIDAD})`,
+  'gu',
+);
+
+const partes: { t: string; num: boolean }[] = [];
+let desde = 0;
+for (const m of texto.matchAll(patron)) {
+  const i = m.index ?? 0;
+  if (i > desde) partes.push({ t: texto.slice(desde, i), num: false });
+  partes.push({ t: m[0], num: true });
+  desde = i + m[0].length;
+}
+if (desde < texto.length) partes.push({ t: texto.slice(desde), num: false });
+---
+{partes.map((p) => (p.num ? <span class="num">{p.t}</span> : p.t))}

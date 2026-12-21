@@ -62,6 +62,13 @@ El build rechaza los CUIT de persona física de prefijos **20, 23, 24 y 27**, co
 
 Hasta que exista el export del paso 4, el build pasa con `site/src/data/` vacío o ausente. `npm test` ejecuta builds aislados con fixtures marcados como de prueba, sin escribir en el `site/src/data/` del repo.
 
+La ficha EPEC del módulo **Empresas públicas** se genera en
+`/empresas-publicas/epec/` ([#40](https://github.com/crisesarmiento/mirador-civico-cba/issues/40), D-006).
+Usa datos del módulo fuera de `site/src/data/`, con su propio contrato de
+fuentes, verificación y privacidad. Después de `npm run build`, `npm test`
+también contrasta el HTML generado con esos datos y con las cifras del issue.
+La ficha no se publica con el workflow actual de Pages.
+
 `site/` todavía no se publica: GitHub Pages sigue sirviendo `web/`.
 
 ## CI
