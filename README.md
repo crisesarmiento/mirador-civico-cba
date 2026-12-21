@@ -36,7 +36,7 @@ Se despliega sola con el workflow `.github/workflows/pages.yml` cada vez que se 
 
 Para actualizar los datos: `ingest-official` → `export_web` → commit de `web/data/` en una PR; al mergearla se vuelve a desplegar.
 
-## Compilar el sitio Astro (paso 1)
+## Compilar el sitio Astro
 
 Usá Node 24 como en CI (Astro requiere Node `>=22.23.4`). Desde la raíz del repo:
 
@@ -47,6 +47,8 @@ npm run build
 ```
 
 El build estático genera `site/dist/`. Si necesitás configurarlo para un subdirectorio o un dominio, corré por ejemplo `BASE_PATH=/mirador-civico-cba/ SITE_URL=https://example.org npm run build`. Sin esas variables, `base` es `/` y `site` queda sin configurar.
+
+La página de inicio usa el layout común con cabecera, pie, enlace «Ir al contenido» y el aviso «Sitio no oficial. Datos de fuentes públicas oficiales.».
 
 El job **`astro build`** verifica este build. `site/` todavía no se publica: GitHub Pages sigue sirviendo `web/`.
 
