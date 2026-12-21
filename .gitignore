@@ -16,3 +16,6 @@ __pycache__/
 .opencode/
 tests/web/node_modules/
 reports/
+site/node_modules/
+site/dist/
+site/.astro/

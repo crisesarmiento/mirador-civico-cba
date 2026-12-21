@@ -36,14 +36,29 @@ Se despliega sola con el workflow `.github/workflows/pages.yml` cada vez que se 
 
 Para actualizar los datos: `ingest-official` → `export_web` → commit de `web/data/` en una PR; al mergearla se vuelve a desplegar.
 
+## Compilar el sitio Astro (paso 1)
+
+Usá Node 24 como en CI (Astro requiere Node `>=22.23.4`). Desde la raíz del repo:
+
+```bash
+cd site
+npm ci
+npm run build
+```
+
+El build estático genera `site/dist/`. Si necesitás configurarlo para un subdirectorio o un dominio, corré por ejemplo `BASE_PATH=/mirador-civico-cba/ SITE_URL=https://example.org npm run build`. Sin esas variables, `base` es `/` y `site` queda sin configurar.
+
+El job **`astro build`** verifica este build. `site/` todavía no se publica: GitHub Pages sigue sirviendo `web/`.
+
 ## CI
 
-El workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) corre en cada PR a `main` y en cada push a `main`, sin filtros de paths, con dos jobs:
+Los workflows [`.github/workflows/ci.yml`](.github/workflows/ci.yml) y [`.github/workflows/astro.yml`](.github/workflows/astro.yml) corren en cada PR a `main` y en cada push a `main`, sin filtros de paths. Entre los dos hay tres jobs:
 
 - **`pytest`**: Python 3.12, uv y las versiones fijadas en `requirements.txt`. Reconstruye `data/processed/gastos.duckdb` con `scripts/build_db_from_processed.py`: ejecuta `docs/schema.sql` (incluidos `hecho_recurso` y la vista `v_agregado_ultimo_corte`, compartidos con `write_db`) y carga los seis CSV de `data/processed/`. Corre `.venv/bin/python -m pytest -q` con `GASTOS_DB=data/processed/gastos.duckdb`. Esperado: **56 passed, 0 skipped**; falla si hay tests salteados.
 - **`chequeos de navegador`**: Node 22, `npm ci --prefix tests/web` y Chromium del runner (`CHROMIUM_PATH=/usr/bin/chromium`). Corre `node tests/web/detalle.check.mjs` y `node tests/web/marcas.check.mjs` (marcas corre aunque Detalle falle) y sube los reportes como artifact `reportes-web`, conservado 14 días.
+- **`astro build`**: Node 24, `npm ci` y `npm run build` dentro de `site/`, sin publicar.
 
-No usa secretos; tiene `permissions: contents: read` y checkout sin persistir credenciales. Los jobs tienen timeout de 10 y 15 minutos, respectivamente. El CI **todavía no es un check obligatorio para mergear**.
+No usan secretos; tienen `permissions: contents: read` y checkout sin persistir credenciales. Los jobs tienen timeout de 10, 15 y 10 minutos, respectivamente. El CI **todavía no es un check obligatorio para mergear**.
 
 ## Cómo correr (completo)
 1. `uv venv .venv && uv pip install -r requirements.txt --python .venv/bin/python`
