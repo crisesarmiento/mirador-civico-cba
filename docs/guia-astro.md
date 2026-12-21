@@ -94,10 +94,10 @@ La analítica no está en el plan. Si alguna vez se decide, tiene que ser sin co
 3. **Export.** Un comando nuevo escribe `site/src/data/*.json` desde DuckDB. Reglas:
    - **Centavos en el export.** Los archivos que lee Astro llevan los montos en centavos enteros, como hace hoy `export_web` (`unidad_monto: "centavos"`); el formato `$ 1.234.567,89` se aplica solo al mostrar.
    - **La base sigue en `DECIMAL(18,2)`.** El esquema actual de DuckDB, en `docs/schema.sql` y en `src/gastos_abiertos/ingest.py`, guarda los montos como `DECIMAL(18,2)`, y el código lee y suma con `Decimal`. No se cambia. Pasar la base a centavos enteros, si alguna vez conviene, es un paso y un issue propios, con su propia decisión.
-   - Fechas ISO como texto (`2026-12-09`), nunca como `Date`: un `new Date('2026-01-01')` se interpreta en UTC y en Córdoba (UTC-3) se ve el día anterior.
+   - Fechas válidas del calendario como texto ISO `AAAA-MM-DD` (`2026-12-09`), nunca como `Date`: un `new Date('2026-01-01')` se interpreta en UTC y en Córdoba (UTC-3) se ve el día anterior.
    - Cada valor lleva su fuente: archivo, fila y página oficial, más la fecha de verificación. Si es un cálculo, lleva la fórmula.
    - No se escribe ningún campo de persona ni CUIT de persona física.
-4. **Contrato.** Astro lee esos archivos con colecciones de contenido y un esquema Zod. Si falta una fuente o una fecha, el build falla.
+4. **Contrato.** Astro lee esos archivos con colecciones de contenido y un esquema Zod. El build falla si falta una fuente, una fecha o la fórmula de un cálculo, o si el formato del dato no cumple el contrato. También rechaza campos de persona y CUIT de prefijos 20, 23, 24 y 27 con o sin guiones. El [README](../README.md#compilar-el-sitio-astro) describe los campos y cómo probar el contrato.
 5. **Build.** Astro genera una página por vista, por ejercicio y por caso. No se hacen cálculos en el build.
 6. **Actualizar datos.** Se corre el pipeline y el cambio llega como PR, con el diff de filas y de totales por año y los casos que entran y salen. Lo revisa el dueño de producto y lo aprueba Cristian.
 7. **Correcciones.** Si un número está mal, se corrige el pipeline o la fuente, nunca el número. Cada corrección queda en un changelog público con la fecha.
@@ -113,7 +113,7 @@ El pipeline y `site/src/data/` son lo único que puede escribir datos. `site/src
 
 ## 5. Datos de prueba
 
-Los datos de prueba viven solo en `tests/` y en fixtures marcados. Ningún archivo de `site/src/data/` puede contener datos de prueba: el esquema exige la fuente real, y el CI falla si no está.
+Los datos de prueba viven solo en `tests/` y `site/tests/`, en fixtures marcados. Las pruebas de Astro copian los fixtures a un sitio temporal, nunca al `site/src/data/` del repo. Los datos a usar en el sitio deben tener fuentes reales: el esquema valida que haya una referencia con el formato esperado, no que la fuente sea oficial.
 
 ## 6. Qué se carga a mano y qué no
 

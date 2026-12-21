@@ -44,13 +44,25 @@ Usá Node 24 como en CI (Astro requiere Node `>=22.23.4`). Desde la raíz del re
 cd site
 npm ci
 npm run build
+npm test
 ```
 
 El build estático genera `site/dist/`. Si necesitás configurarlo para un subdirectorio o un dominio, corré por ejemplo `BASE_PATH=/mirador-civico-cba/ SITE_URL=https://example.org npm run build`. Sin esas variables, `base` es `/` y `site` queda sin configurar.
 
-La página de inicio usa el layout común con cabecera, pie, enlace «Ir al contenido» y el aviso «Sitio no oficial. Datos de fuentes públicas oficiales.».
+La página de inicio usa el layout común con cabecera, pie, enlace «Ir al contenido», la bajada «Proyecto ciudadano no oficial · Datos públicos de Córdoba» y el aviso «Sitio no oficial. Datos de fuentes públicas oficiales.».
 
-El job **`astro build`** verifica este build. `site/` todavía no se publica: GitHub Pages sigue sirviendo `web/`.
+El contrato Zod de [`site/src/content.config.ts`](site/src/content.config.ts) valida la colección `datos`, leída de los JSON de `site/src/data/`. Cada archivo contiene un registro o una lista de registros. Cada registro exige:
+
+- `montoCentavos`: centavos como número entero seguro de JavaScript, sin decimales ni texto con formato.
+- `fecha` y `fechaVerificacion`: fechas de calendario válidas en texto `AAAA-MM-DD`, como `2026-12-09`; no `Date` ni fechas con hora.
+- `fuente`: `archivo` no vacío, `fila` como entero positivo seguro y `paginaOficial` como URL HTTP(S) de la página oficial.
+- `esCalculo`: booleano. Si es `true`, exige `formula`. Cuando está presente, `formula` debe ser texto no vacío. Los campos ajenos al esquema se rechazan.
+
+El build rechaza los CUIT de persona física de prefijos **20, 23, 24 y 27**, con o sin guiones. También rechaza los campos incluidos en la [lista de privacidad](site/src/lib/privacidad.ts), como `nombre`, `apellido`, `dni`, `persona` y `titular`, y variantes como `nombreCompleto`. Los prefijos 30, 33 y 34 no se bloquean por prefijo. El chequeo es conservador: también rechaza un número que coincida con el patrón aunque no sea un CUIT. No certifica que una fuente sea oficial ni que un archivo esté libre de otros datos personales.
+
+Hasta que exista el export del paso 4, el build pasa con `site/src/data/` vacío o ausente. `npm test` ejecuta builds aislados con fixtures marcados como de prueba, sin escribir en el `site/src/data/` del repo.
+
+`site/` todavía no se publica: GitHub Pages sigue sirviendo `web/`.
 
 ## CI
 
@@ -58,7 +70,7 @@ Los workflows [`.github/workflows/ci.yml`](.github/workflows/ci.yml) y [`.github
 
 - **`pytest`**: Python 3.12, uv y las versiones fijadas en `requirements.txt`. Reconstruye `data/processed/gastos.duckdb` con `scripts/build_db_from_processed.py`: ejecuta `docs/schema.sql` (incluidos `hecho_recurso` y la vista `v_agregado_ultimo_corte`, compartidos con `write_db`) y carga los seis CSV de `data/processed/`. Corre `.venv/bin/python -m pytest -q` con `GASTOS_DB=data/processed/gastos.duckdb`. Esperado: **56 passed, 0 skipped**; falla si hay tests salteados.
 - **`chequeos de navegador`**: Node 22, `npm ci --prefix tests/web` y Chromium del runner (`CHROMIUM_PATH=/usr/bin/chromium`). Corre `node tests/web/detalle.check.mjs` y `node tests/web/marcas.check.mjs` (marcas corre aunque Detalle falle) y sube los reportes como artifact `reportes-web`, conservado 14 días.
-- **`astro build`**: Node 24, `npm ci` y `npm run build` dentro de `site/`, sin publicar.
+- **`astro build`**: Node 24, `npm ci`, `npm run build` y `npm test` dentro de `site/`, sin publicar.
 
 No usan secretos; tienen `permissions: contents: read` y checkout sin persistir credenciales. Los jobs tienen timeout de 10, 15 y 10 minutos, respectivamente. El CI **todavía no es un check obligatorio para mergear**.
 

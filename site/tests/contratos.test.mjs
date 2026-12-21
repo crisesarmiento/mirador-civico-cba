@@ -1,0 +1,202 @@
+// Contratos de datos (Astro paso 3, issue #38).
+//
+// Cada caso hace un `astro build` real en un clon temporal con lo mínimo de
+// site/ (src sin data, astro.config, package, node_modules enlazado). No toca
+// site/src/data/ ni escribe datos en el repo.
+//
+// TODOS los datos son DE PRUEBA / INVENTADOS: cuerpos de CUIT en cero (solo se
+// prueban prefijo y largo), URLs example.org, textos neutros. Nada es real.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import {
+  cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync,
+  symlinkSync, writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
+let root;
+let n = 0;
+
+// CUIT INVENTADO (prueba): prefijo + cuerpo todo en cero + último dígito.
+const cuitInv = (pref, dig) => `${pref}00000000${dig}`;
+const conGuiones = (c) => `${c.slice(0, 2)}-${c.slice(2, 10)}-${c.slice(10)}`;
+
+// Registro válido de prueba. Se deriva con spread.
+const base = () => ({
+  montoCentavos: 100,
+  fecha: '2026-12-09',
+  fuente: { archivo: 'prueba-fixture.xlsx', fila: 2, paginaOficial: 'https://example.org/fuente' },
+  fechaVerificacion: '2026-12-21',
+  esCalculo: false,
+});
+const fu = (k, v) => ({ ...base(), fuente: { ...base().fuente, [k]: v } });
+const sinFu = (k) => { const b = base(); delete b.fuente[k]; return b; };
+const sin = (k) => { const b = base(); delete b[k]; return b; };
+const con = (k, v) => ({ ...base(), [k]: v });
+
+before(() => { root = mkdtempSync(join(tmpdir(), 'mirador-contratos-')); });
+after(() => { if (root) rmSync(root, { recursive: true, force: true }); });
+
+// files: null => sin src/data; {} => vacía; {nombre: texto|objeto}.
+function build(files) {
+  const dir = join(root, `caso-${++n}`);
+  mkdirSync(dir);
+  for (const f of ['astro.config.mjs', 'package.json', 'package-lock.json']) {
+    if (existsSync(join(SITE, f))) cpSync(join(SITE, f), join(dir, f));
+  }
+  mkdirSync(join(dir, 'src'));
+  for (const e of readdirSync(join(SITE, 'src'))) {
+    if (e === 'data') continue; // nunca copiar los datos vivos
+    cpSync(join(SITE, 'src', e), join(dir, 'src', e), { recursive: true });
+  }
+  symlinkSync(join(SITE, 'node_modules'), join(dir, 'node_modules'), 'dir');
+  if (files) {
+    mkdirSync(join(dir, 'src', 'data'));
+    for (const [nombre, v] of Object.entries(files)) {
+      writeFileSync(join(dir, 'src', 'data', nombre), typeof v === 'string' ? v : JSON.stringify(v));
+    }
+  }
+  const r = spawnSync(process.execPath, [join(SITE, 'node_modules', 'astro', 'bin', 'astro.mjs'), 'build'], {
+    cwd: dir, encoding: 'utf8', timeout: 120_000,
+    env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', CI: '1', NO_COLOR: '1' },
+  });
+  return { status: r.status, signal: r.signal, out: `${r.stdout ?? ''}\n${r.stderr ?? ''}`, dir };
+}
+
+function ok(nombre, files) {
+  test(`válido: ${nombre}`, () => {
+    const r = build(files);
+    assert.equal(r.signal, null, r.out);
+    assert.equal(r.status, 0, `debía pasar el build.\n${r.out}`);
+    assert.ok(existsSync(join(r.dir, 'dist', 'index.html')), 'falta dist/index.html');
+  });
+}
+
+// Falla el build con código 1 (no señal/timeout/null) y el diagnóstico trae cada marcador.
+function falla(nombre, files, marcadores, { noEco = [] } = {}) {
+  test(`falla: ${nombre}`, () => {
+    const r = build(files);
+    assert.equal(r.signal, null, `no terminó (señal ${r.signal}).\n${r.out}`);
+    assert.equal(r.status, 1, `esperaba status 1, vino ${r.status}.\n${r.out}`);
+    assert.match(r.out, /Datos inválidos en src\/data/, `falló por otra causa.\n${r.out}`);
+    for (const m of marcadores) assert.match(r.out, m, `falta ${m}.\n${r.out}`);
+    for (const s of noEco) assert.ok(!r.out.includes(s), `el log repite un valor bloqueado: ${s}`);
+  });
+}
+
+// El campo del esquema por registro: «registro N: esquema inválido, campo X».
+const reg = (i, campo) => new RegExp(`registro ${i}: esquema inválido, campo ${campo.replace('.', '\\.')}\\b`);
+
+// ---------- vacío / ausente / válido ----------
+ok('sin carpeta src/data', null);
+ok('src/data vacía', {});
+ok('objeto válido y arreglo con cálculo true/false y fórmula opcional', {
+  'a.json': base(),
+  'b.json': [
+    { ...base(), esCalculo: true, formula: 'a / b' },
+    { ...base(), esCalculo: false },
+    { ...base(), esCalculo: false, formula: 'a + b' },
+    con('fecha', '2024-02-29'),
+    fu('paginaOficial', 'http://example.org/x'),
+  ],
+});
+
+// ---------- esquema (un build, un registro por caso) ----------
+falla('fuente: ausente y subcampos inválidos', {
+  'f.json': [
+    sin('fuente'),                       // 1
+    sinFu('archivo'),                    // 2
+    fu('archivo', '  '),                 // 3
+    fu('fila', 0),                       // 4
+    fu('fila', 1.5),                     // 5
+    fu('fila', '2'),                     // 6
+    sinFu('paginaOficial'),              // 7
+    fu('paginaOficial', 'ftp://example.org/x'), // 8
+    fu('paginaOficial', 'no es url'),    // 9
+  ],
+}, [reg(1, 'fuente'), reg(2, 'fuente.archivo'), reg(3, 'fuente.archivo'), reg(4, 'fuente.fila'),
+    reg(5, 'fuente.fila'), reg(6, 'fuente.fila'), reg(7, 'fuente.paginaOficial'),
+    reg(8, 'fuente.paginaOficial'), reg(9, 'fuente.paginaOficial')]);
+
+falla('fechaVerificacion: ausente, no ISO e imposible', {
+  'v.json': [sin('fechaVerificacion'), con('fechaVerificacion', '21/12/2026'), con('fechaVerificacion', '2026-02-30')],
+}, [reg(1, 'fechaVerificacion'), reg(2, 'fechaVerificacion'), reg(3, 'fechaVerificacion')]);
+
+falla('cálculo: sin fórmula, fórmula en blanco, esCalculo ausente o no booleano', {
+  'c.json': [
+    { ...base(), esCalculo: true },
+    { ...base(), esCalculo: true, formula: '   ' },
+    sin('esCalculo'),
+    con('esCalculo', 'true'),
+    { ...base(), formula: '' },
+  ],
+}, [reg(1, 'formula'), reg(2, 'formula'), reg(3, 'esCalculo'), reg(4, 'esCalculo'), reg(5, 'formula')]);
+
+falla('monto: decimal, texto formateado, entero como texto, inseguro, ausente', {
+  'm.json': `[${[
+    JSON.stringify(con('montoCentavos', 1234.5)),
+    JSON.stringify(con('montoCentavos', '$ 1.234.567,89')),
+    JSON.stringify(con('montoCentavos', '123456')),
+    JSON.stringify(base()).replace('"montoCentavos":100', '"montoCentavos":9007199254740993'),
+    JSON.stringify(sin('montoCentavos')),
+  ].join(',')}]`,
+}, [1, 2, 3, 4, 5].map((i) => reg(i, 'montoCentavos')));
+
+falla('fecha: calendario vs formato, imposible, timestamp de Date', {
+  'd.json': [
+    con('fecha', '09/12/2026'),
+    con('fecha', '2026-1-5'),
+    con('fecha', '2026-13-01'),
+    con('fecha', '2026-02-30'),
+    con('fecha', '2025-02-29'),
+    con('fecha', JSON.parse(JSON.stringify(new Date('2026-12-09T00:00:00Z')))), // 2026-12-09T00:00:00.000Z
+    con('fecha', '2026-12-09T03:00:00-03:00'),
+    sin('fecha'),
+  ],
+}, [1, 2, 3, 4, 5, 6, 7, 8].map((i) => reg(i, 'fecha')));
+
+falla('campo ajeno al esquema (contrato estricto)', { 'x.json': con('domicilio', 'DATO-DE-PRUEBA') },
+  [/campo\(s\) no permitido\(s\)/]);
+falla('JSON roto', { 'r.json': '{"montoCentavos": ' }, [/JSON inválido/]);
+
+// ---------- privacidad: CUIT de persona física (INVENTADOS, cuerpo en cero) ----------
+const PRIV = /CUIT de persona física/;
+for (const p of ['20', '23', '24', '27']) {
+  const c = cuitInv(p, 1);
+  falla(`CUIT ${p} sin guiones (en fuente.archivo)`, { 'p.json': fu('archivo', `${c}.xlsx`) }, [PRIV], { noEco: [c] });
+  falla(`CUIT ${p} con guiones (en fuente.archivo)`, { 'p.json': fu('archivo', `${conGuiones(c)}.xlsx`) }, [PRIV], { noEco: [conGuiones(c)] });
+}
+{
+  const c = cuitInv('20', 2);
+  falla('CUIT como número JSON', { 'p.json': JSON.stringify(base()).replace('"montoCentavos":100', `"montoCentavos":${c}`) }, [PRIV], { noEco: [c] });
+  falla('CUIT embebido en un texto (fórmula)', { 'p.json': { ...base(), esCalculo: true, formula: `x / ${c} + 1` } }, [PRIV], { noEco: [c] });
+  falla('CUIT en segundo registro de un arreglo, en campo anidado de fuente', {
+    'p.json': [base(), fu('paginaOficial', `https://example.org/${conGuiones(c)}`)],
+  }, [PRIV], { noEco: [c] });
+  falla('CUIT repetido en clave duplicada (JSON.parse se queda con la última)', {
+    'p.json': JSON.stringify(base()).replace('"esCalculo":false', `"formula":"${c}","formula":"ok","esCalculo":false`),
+  }, [PRIV], { noEco: [c] });
+}
+
+// ---------- privacidad: campos de persona ----------
+const CAMPO = /campo de persona/;
+for (const k of ['nombre', 'apellido', 'dni', 'titular']) {
+  falla(`campo de persona «${k}»`, { 'p.json': con(k, 'DATO-DE-PRUEBA') }, [CAMPO], { noEco: ['DATO-DE-PRUEBA'] });
+}
+falla('campo de persona anidado en arreglo', { 'p.json': con('detalle', [{ nombreCompleto: 'DATO-DE-PRUEBA' }]) }, [CAMPO], { noEco: ['DATO-DE-PRUEBA'] });
+
+// ---------- CUIT jurídico (30/33/34): aceptado (INVENTADOS) ----------
+for (const p of ['30', '33', '34']) {
+  const c = cuitInv(p, 1);
+  ok(`CUIT jurídico ${p}, ambas formas, en fuente.archivo y fórmula`, {
+    'j.json': [
+      fu('archivo', `${c}.xlsx`),
+      fu('archivo', `${conGuiones(c)}.xlsx`),
+      { ...base(), esCalculo: true, formula: `x / ${c}` },
+    ],
+  });
+}
