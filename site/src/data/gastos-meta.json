@@ -1,0 +1,17 @@
+{
+  "indicador": "acumulados-devengado",
+  "paresComparados": 16202,
+  "paresSinDevengado": 3,
+  "paresConBaja": 96,
+  "paresConBajaAlCentavo": 97,
+  "valoresNominales": "Pesos corrientes, sin ajuste por inflación",
+  "fecha": "2026-06-30",
+  "fechaVerificacion": "2026-11-16",
+  "fuente": {
+    "archivo": "data/processed/hecho_agregado.csv",
+    "fila": 2,
+    "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/"
+  },
+  "esCalculo": true,
+  "formula": "Se agrupan todas las filas de hecho_agregado (todos los cortes) por tipo, ejercicio, jurisdicción, unidad, programa, partida principal, finalidad y función; una dimensión vacía cuenta como un valor más. Dentro de cada grupo se toman todos los pares de cortes en orden cronológico (corte anterior, corte posterior). paresComparados es la cantidad de todos esos pares. paresSinDevengado es la de pares en que el devengado acumulado es nulo en alguno de los dos cortes: se excluyen de las dos comparaciones y un nulo nunca se toma como cero. De los pares restantes, paresConBajaAlCentavo cuenta los pares en que el devengado del corte posterior es menor que el del anterior, comparados al centavo; paresConBaja cuenta los pares en que round(devengado anterior, 0) > round(devengado posterior, 0), con ambos devengados redondeados al peso entero (mitades alejándose de cero), criterio compatible con el resultado documentado en docs/desvios.md. No se cambia, corrige ni oculta ningún valor."
+}

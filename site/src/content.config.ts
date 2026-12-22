@@ -4,7 +4,7 @@ import type { Loader } from 'astro/loaders';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { contieneCuitPersonaFisica, escanearPrivacidad } from './lib/privacidad';
+import { CAMPOS_MONETARIOS, contieneCuitPersonaFisica, escanearPrivacidad } from './lib/privacidad';
 
 // Contrato de la colección `datos` (guía Astro, paso 3).
 const urlHttp = z.string().refine((s) => {
@@ -16,27 +16,104 @@ const urlHttp = z.string().refine((s) => {
   }
 }, 'paginaOficial debe ser una URL http(s)');
 
-export const datoSchema = z
+// Piezas compartidas por todas las variantes: no se repiten, para que no se desalineen.
+const fuenteSchema = z
   .object({
-    montoCentavos: z.number().int().safe(),
-    fecha: z.iso.date(),
-    fuente: z
-      .object({
-        archivo: z.string().trim().min(1),
-        fila: z.number().int().safe().positive(),
-        paginaOficial: urlHttp,
-      })
-      .strict(),
-    fechaVerificacion: z.iso.date(),
-    esCalculo: z.boolean(),
-    formula: z.string().trim().min(1).optional(),
+    archivo: z.string().trim().min(1),
+    fila: z.number().int().safe().positive(),
+    paginaOficial: urlHttp,
   })
-  .strict()
-  .superRefine((d, ctx) => {
-    if (d.esCalculo && d.formula === undefined) {
-      ctx.addIssue({ code: 'custom', path: ['formula'], message: 'obligatoria cuando esCalculo es true' });
-    }
-  });
+  .strict();
+const comunes = { fecha: z.iso.date(), fuente: fuenteSchema, fechaVerificacion: z.iso.date() };
+const calculo = { esCalculo: z.boolean(), formula: z.string().trim().min(1).optional() };
+const exigeFormula = (d: { esCalculo: boolean; formula?: string | undefined }, ctx: z.RefinementCtx) => {
+  if (d.esCalculo && d.formula === undefined) {
+    ctx.addIssue({ code: 'custom', path: ['formula'], message: 'obligatoria cuando esCalculo es true' });
+  }
+};
+
+// Legacy: un monto en centavos.
+const datoBase = z.object({ montoCentavos: z.number().int().safe(), ...comunes, ...calculo }).strict();
+export const datoSchema = datoBase.superRefine(exigeFormula);
+
+// Fila de Gastos (AC / EMAEE): todos los campos obligatorios; dimensiones y montos admiten null.
+const centavos = z.number().int().safe().nullable();
+const dimension = z.string().trim().min(1).nullable();
+const gastoBase = z
+  .object({
+    tipo: z.enum(['AC', 'EMAEE']),
+    ejercicio: z.number().int().safe().positive(),
+    jurisdiccion_codigo: dimension,
+    unidad: dimension,
+    programa: dimension,
+    partida_principal: dimension,
+    finalidad: dimension,
+    funcion: dimension,
+    unidad_monto: z.literal('centavos'),
+    presupuestoVigenteCentavos: centavos,
+    compromisoCentavos: centavos,
+    devengadoCentavos: centavos,
+    pagadoCentavos: centavos,
+    ...comunes,
+    ...calculo,
+  })
+  .strict();
+export const gastoSchema = gastoBase.superRefine(exigeFormula);
+
+// Metadatos del indicador de acumulados devengados: siempre un cálculo, con fórmula.
+const metadataBase = z
+  .object({
+    indicador: z.literal('acumulados-devengado'),
+    paresComparados: z.number().int().safe().nonnegative(),
+    paresSinDevengado: z.number().int().safe().nonnegative(),
+    paresConBaja: z.number().int().safe().nonnegative(),
+    paresConBajaAlCentavo: z.number().int().safe().nonnegative(),
+    valoresNominales: z.literal('Pesos corrientes, sin ajuste por inflación'),
+    ...comunes,
+    esCalculo: z.literal(true),
+    formula: z.string().trim().min(1),
+  })
+  .strict();
+// paresComparados incluye los pares sin devengado (null); paresConBaja es en pesos enteros redondeados.
+export const metadataSchema = metadataBase.superRefine((d, ctx) => {
+  const msg = 'debe cumplir paresConBaja <= paresConBajaAlCentavo <= paresComparados - paresSinDevengado';
+  if (d.paresSinDevengado > d.paresComparados) {
+    ctx.addIssue({ code: 'custom', path: ['paresSinDevengado'], message: 'no puede superar paresComparados' });
+  } else if (d.paresConBaja > d.paresConBajaAlCentavo) {
+    ctx.addIssue({ code: 'custom', path: ['paresConBaja'], message: msg });
+  } else if (d.paresConBajaAlCentavo > d.paresComparados - d.paresSinDevengado) {
+    ctx.addIssue({ code: 'custom', path: ['paresConBajaAlCentavo'], message: msg });
+  }
+});
+
+// Claves propias de cada variante, derivadas de los esquemas (no se reescriben a mano).
+const propias = (shape: object): string[] =>
+  Object.keys(shape).filter((k) => !(k in comunes) && !(k in calculo));
+const CLAVES_GASTO = propias(gastoBase.shape);
+const CLAVES_META = propias(metadataBase.shape);
+
+// La lista de campos monetarios de privacidad debe coincidir con los montos de los esquemas.
+{
+  const esperados = [
+    ...Object.keys(datoBase.shape).filter((k) => k.endsWith('Centavos')),
+    ...Object.keys(gastoBase.shape).filter((k) => k.endsWith('Centavos')),
+  ].sort();
+  if (JSON.stringify(esperados) !== JSON.stringify([...CAMPOS_MONETARIOS].sort())) {
+    throw new Error('CAMPOS_MONETARIOS no coincide con los montos de los esquemas');
+  }
+}
+
+export const registroSchema = z.union([datoSchema, gastoSchema, metadataSchema]);
+
+// Elige la variante por presencia de campos propios (no por valores) para diagnosticar contra una sola.
+export function validarRegistro(r: unknown) {
+  if (typeof r === 'object' && r !== null && !Array.isArray(r)) {
+    const claves = Object.keys(r);
+    if (claves.some((k) => CLAVES_META.includes(k))) return metadataSchema.safeParse(r);
+    if (claves.some((k) => CLAVES_GASTO.includes(k))) return gastoSchema.safeParse(r);
+  }
+  return datoSchema.safeParse(r);
+}
 
 // Diagnóstico seguro: sólo claves del propio esquema y mensajes fijos, nunca valores de entrada.
 function resumir(error: z.ZodError): string[] {
@@ -114,7 +191,8 @@ const datosLoader: Loader = {
         errores.push(`${ref}: archivo JSON inválido`);
         continue;
       }
-      const hallazgos = escanearPrivacidad(texto);
+      // Opt-in: sólo este loader exime enteros seguros en campos monetarios exactos de la raíz del registro.
+      const hallazgos = escanearPrivacidad(texto, { camposMonetarios: CAMPOS_MONETARIOS });
       if (hallazgos.length > 0) {
         for (const h of hallazgos) {
           errores.push(`${ref}, línea ${h.linea}: ${h.tipo === 'cuit' ? 'CUIT de persona física (prefijo 20/23/24/27)' : 'campo de persona no permitido'}`);
@@ -123,7 +201,7 @@ const datosLoader: Loader = {
       }
       const lista = Array.isArray(crudo) ? crudo : [crudo];
       lista.forEach((r, i) => {
-        const res = datoSchema.safeParse(r);
+        const res = validarRegistro(r);
         if (res.success) {
           store.set({ id: `${n}#${i}`, data: res.data, digest: generateDigest(res.data) });
         } else {
@@ -136,5 +214,5 @@ const datosLoader: Loader = {
 };
 
 export const collections = {
-  datos: defineCollection({ loader: datosLoader, schema: datoSchema }),
+  datos: defineCollection({ loader: datosLoader, schema: registroSchema }),
 };

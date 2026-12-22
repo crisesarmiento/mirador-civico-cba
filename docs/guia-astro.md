@@ -97,7 +97,7 @@ La analítica no está en el plan. Si alguna vez se decide, tiene que ser sin co
    - Fechas válidas del calendario como texto ISO `AAAA-MM-DD` (`2026-12-09`), nunca como `Date`: un `new Date('2026-01-01')` se interpreta en UTC y en Córdoba (UTC-3) se ve el día anterior.
    - Cada valor lleva su fuente: archivo, fila y página oficial, más la fecha de verificación. Si es un cálculo, lleva la fórmula.
    - No se escribe ningún campo de persona ni CUIT de persona física.
-4. **Contrato.** Astro lee esos archivos con colecciones de contenido y un esquema Zod. El build falla si falta una fuente, una fecha o la fórmula de un cálculo, o si el formato del dato no cumple el contrato. También rechaza campos de persona y CUIT de prefijos 20, 23, 24 y 27 con o sin guiones. El [README](../README.md#compilar-el-sitio-astro) describe los campos y cómo probar el contrato.
+4. **Contrato.** Astro lee esos archivos con colecciones de contenido y un esquema Zod. El build falla si falta una fuente, una fecha o la fórmula de un cálculo, o si el formato del dato no cumple el contrato. También rechaza campos de persona y CUIT de prefijos 20, 23, 24 y 27 con o sin guiones. La única excepción al patrón numérico es un entero seguro en un campo monetario explícito del contrato; no se aplica a CUIT escritos como texto, claves de persona ni a otros campos numéricos. El [README](../README.md#compilar-el-sitio-astro) describe los campos y cómo probar el contrato.
 5. **Build.** Astro genera una página por vista, por ejercicio y por caso. No se hacen cálculos en el build.
 6. **Actualizar datos.** Se corre el pipeline y el cambio llega como PR, con el diff de filas y de totales por año y los casos que entran y salen. Lo revisa el dueño de producto y lo aprueba Cristian.
 7. **Correcciones.** Si un número está mal, se corrige el pipeline o la fuente, nunca el número. Cada corrección queda en un changelog público con la fecha.
@@ -106,7 +106,7 @@ La analítica no está en el plan. Si alguna vez se decide, tiene que ser sin co
 
 - **Los acumulados no se suman entre cortes.** Se usa el último corte por tipo y ejercicio (vista `v_agregado_ultimo_corte`).
 - **Los valores son nominales**, en pesos corrientes, sin ajuste por inflación.
-- **Acumulados que bajan entre cortes:** en **96 de 16 202 pares** el valor baja. Se reporta, no se corrige ni se oculta.
+- **Acumulados que bajan entre cortes:** se conserva el conteo histórico de **96 de 16 202 pares** al comparar devengados redondeados al peso. El export también reporta **97** bajas al centavo y **3** pares a los que les falta el devengado en uno de los dos cortes (ver [`desvios.md`](desvios.md)). Se reporta, no se corrige ni se oculta.
 - **No se comparan años** entre sí sin aviso.
 
 El pipeline y `site/src/data/` son lo único que puede escribir datos. `site/src/data/` nunca se edita a mano ni con el CMS.

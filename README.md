@@ -53,14 +53,24 @@ La página de inicio usa el layout común con cabecera, pie, enlace «Ir al cont
 
 El contrato Zod de [`site/src/content.config.ts`](site/src/content.config.ts) valida la colección `datos`, leída de los JSON de `site/src/data/`. Cada archivo contiene un registro o una lista de registros. Cada registro exige:
 
-- `montoCentavos`: centavos como número entero seguro de JavaScript, sin decimales ni texto con formato.
 - `fecha` y `fechaVerificacion`: fechas de calendario válidas en texto `AAAA-MM-DD`, como `2026-12-09`; no `Date` ni fechas con hora.
 - `fuente`: `archivo` no vacío, `fila` como entero positivo seguro y `paginaOficial` como URL HTTP(S) de la página oficial.
 - `esCalculo`: booleano. Si es `true`, exige `formula`. Cuando está presente, `formula` debe ser texto no vacío. Los campos ajenos al esquema se rechazan.
 
-El build rechaza los CUIT de persona física de prefijos **20, 23, 24 y 27**, con o sin guiones. También rechaza los campos incluidos en la [lista de privacidad](site/src/lib/privacidad.ts), como `nombre`, `apellido`, `dni`, `persona` y `titular`, y variantes como `nombreCompleto`. Los prefijos 30, 33 y 34 no se bloquean por prefijo. El chequeo es conservador: también rechaza un número que coincida con el patrón aunque no sea un CUIT. No certifica que una fuente sea oficial ni que un archivo esté libre de otros datos personales.
+El registro genérico del paso 3 exige `montoCentavos` como entero seguro de JavaScript. `gastos.json` usa un registro por fila, con las dimensiones de Gastos, `unidad_monto: "centavos"` y cuatro campos monetarios obligatorios (`presupuestoVigenteCentavos`, `compromisoCentavos`, `devengadoCentavos`, `pagadoCentavos`). Cada uno es un entero seguro en centavos o `null` si falta el monto original; `null` no equivale a cero. El export falla si un monto no cabe en el rango entero seguro, en lugar de redondearlo. `gastos-meta.json` ubica el indicador de bajas del devengado en su contexto: todos los cortes, fórmula del conteo y valores nominales en pesos corrientes, sin ajuste por inflación.
 
-Hasta que exista el export del paso 4, el build pasa con `site/src/data/` vacío o ausente. `npm test` ejecuta builds aislados con fixtures marcados como de prueba, sin escribir en el `site/src/data/` del repo.
+El build rechaza los CUIT de persona física de prefijos **20, 23, 24 y 27**, con o sin guiones. También rechaza los campos incluidos en la [lista de privacidad](site/src/lib/privacidad.ts), como `nombre`, `apellido`, `dni`, `persona` y `titular`, y variantes como `nombreCompleto`. Los prefijos 30, 33 y 34 no se bloquean por prefijo. Solo se exceptúan del patrón CUIT los números enteros seguros en los campos monetarios enumerados en `CAMPOS_MONETARIOS`, en la raíz de cada registro de `datos`. No se exceptúan textos, claves ni campos numéricos no monetarios. El chequeo no certifica que una fuente sea oficial ni que un archivo esté libre de otros datos personales.
+
+Para regenerar los datos de Gastos del paso 4, desde la raíz del repo y con las dependencias de Python instaladas:
+
+```bash
+.venv/bin/python scripts/build_db_from_processed.py
+PYTHONPATH=src .venv/bin/python -m gastos_abiertos.export_site
+```
+
+No requiere los ZIP ni acceso a la red. `site/src/data/` contiene solo la salida real del pipeline; no se edita a mano. `npm test` ejecuta builds aislados con fixtures marcados como de prueba, sin escribir en el `site/src/data/` del repo.
+
+El export comprueba que DuckDB y `data/processed/hecho_agregado.csv` coincidan. En cada fila, `fuente.archivo` es el `corrida_id` (identifica el ZIP y el XLSX) y `fuente.fila` es la línea del CSV procesado, con el encabezado en la línea 1: **no** es la fila del XLSX. En la metadata, `fuente` refiere al CSV completo (la línea 2 es el comienzo de los datos) y `fecha` indica el último corte de ese histórico. La `fechaVerificacion` por defecto es la del relevo documentado en [Fuentes](#fuentes), `2026-11-16`; para cortes posteriores al `2026-06-30` hay que indicar una nueva fecha documentada con `--fecha-verificacion AAAA-MM-DD`.
 
 La ficha EPEC del módulo **Empresas públicas** se genera en
 `/empresas-publicas/epec/` ([#40](https://github.com/crisesarmiento/mirador-civico-cba/issues/40), D-006).
@@ -75,7 +85,7 @@ La ficha no se publica con el workflow actual de Pages.
 
 Los workflows [`.github/workflows/ci.yml`](.github/workflows/ci.yml) y [`.github/workflows/astro.yml`](.github/workflows/astro.yml) corren en cada PR a `main` y en cada push a `main`, sin filtros de paths. Entre los dos hay tres jobs:
 
-- **`pytest`**: Python 3.12, uv y las versiones fijadas en `requirements.txt`. Reconstruye `data/processed/gastos.duckdb` con `scripts/build_db_from_processed.py`: ejecuta `docs/schema.sql` (incluidos `hecho_recurso` y la vista `v_agregado_ultimo_corte`, compartidos con `write_db`) y carga los seis CSV de `data/processed/`. Corre `.venv/bin/python -m pytest -q` con `GASTOS_DB=data/processed/gastos.duckdb`. Esperado: **56 passed, 0 skipped**; falla si hay tests salteados.
+- **`pytest`**: Python 3.12, uv y las versiones fijadas en `requirements.txt`. Reconstruye `data/processed/gastos.duckdb` con `scripts/build_db_from_processed.py`: ejecuta `docs/schema.sql` (incluidos `hecho_recurso` y la vista `v_agregado_ultimo_corte`, compartidos con `write_db`) y carga los seis CSV de `data/processed/`. Corre `.venv/bin/python -m pytest -q` con `GASTOS_DB=data/processed/gastos.duckdb`. Esperado: **103 passed, 0 skipped**; falla si hay tests salteados. Las pruebas del export a Astro usan una base temporal, sin escribir en `site/src/data/`.
 - **`chequeos de navegador`**: Node 22, `npm ci --prefix tests/web` y Chromium del runner (`CHROMIUM_PATH=/usr/bin/chromium`). Corre `node tests/web/detalle.check.mjs` y `node tests/web/marcas.check.mjs` (marcas corre aunque Detalle falle) y sube los reportes como artifact `reportes-web`, conservado 14 días.
 - **`astro build`**: Node 24, `npm ci`, `npm run build` y `npm test` dentro de `site/`, sin publicar.
 
@@ -86,7 +96,7 @@ No usan secretos; tienen `permissions: contents: read` y checkout sin persistir 
 2. Poner los ZIP oficiales en `data/raw/zips/` (el sitio dio 403 a requests automáticos; `download-official` existe pero solo se probó con mocks).
 3. `PYTHONPATH=src .venv/bin/python -m gastos_abiertos.cli ingest-official` → `data/processed/` (DuckDB, Parquet, CSV, `validacion.json`).
 4. `PYTHONPATH=src .venv/bin/python -m gastos_abiertos.export_web` y `python3 -m http.server -d web 8000`.
-5. Tests: `.venv/bin/python -m pytest -q` (56 tests, sin red; incluye `PD`, E1 y E2 en centavos, contraste independiente con el CSV procesado y paridad del esquema entre ingesta y CI). E1 y E2 cubren cierres de diciembre al grano de programa, separación por tipo/ejercicio/jurisdicción, casos borde y porcentaje truncado. E1 cubre la regla de nulos: si alguna partida no tiene vigente o devengado, no se evalúa el programa completo; vigente cero sí puede marcar E1. E2 verifica además el umbral documental, partidas sin vigente o devengado, exactamente 50 % y claves y filas publicadas contra el recálculo independiente. Para incluir los tests de la base real, usá `GASTOS_DB=/ruta/a/gastos.duckdb .venv/bin/python -m pytest -q` (56 passed); sin `GASTOS_DB`, los tests de la base real se saltean (54 passed, 2 skipped).
+5. Tests: `.venv/bin/python -m pytest -q` (103 tests, sin red; incluye el export a Astro, `PD`, E1 y E2 en centavos, contraste independiente con el CSV procesado y paridad del esquema entre ingesta y CI). E1 y E2 cubren cierres de diciembre al grano de programa, separación por tipo/ejercicio/jurisdicción, casos borde y porcentaje truncado. E1 cubre la regla de nulos: si alguna partida no tiene vigente o devengado, no se evalúa el programa completo; vigente cero sí puede marcar E1. E2 verifica además el umbral documental, partidas sin vigente o devengado, exactamente 50 % y claves y filas publicadas contra el recálculo independiente. Para incluir las pruebas de `export_web` que requieren la base real, usá `GASTOS_DB=/ruta/a/gastos.duckdb .venv/bin/python -m pytest -q` (103 passed); sin `GASTOS_DB`, esas dos pruebas se saltean (101 passed, 2 skipped).
 
 Chequeo de Detalle en navegador: `npm ci --prefix tests/web && node tests/web/detalle.check.mjs` (usa Chromium del sistema; ruta alternativa con `CHROMIUM_PATH`).
 Chequeo de marcas con `PD`, E1 y E2 publicados y fixtures E1/E2: `npm ci --prefix tests/web && node tests/web/marcas.check.mjs` (conteos de programas y filas E2 por vista, textos literales, cálculo y nota, teclado y mobile; mismo Chromium; reporte configurable con `MARCAS_REPORT`).
@@ -98,7 +108,7 @@ En Detalle, «Ver todas las columnas» se conserva en el enlace con `todas=1` (s
 `inventory`, `ingest-official`: funcionan. `download-official`: implementado, solo con mocks (User-Agent identificable, sin mail; delay 10 s; para ante 403, exit 3). `crawl-api`: **no implementado** (v1 sin API).
 
 ## Validación y desvíos
-Ver `docs/desvios.md`: 80 controles XLSX vs base sin desvíos; 96 de 16 202 pares de acumulados bajan entre cortes (reportados, no corregidos). Los montos de la web se suman en centavos enteros (BigInt).
+Ver [`docs/desvios.md`](docs/desvios.md): 80 controles XLSX vs base sin desvíos. De 16 202 pares de cortes, 96 bajan al comparar el devengado redondeado al peso y 97 al compararlo al centavo; 3 pares tienen el devengado nulo en uno de los dos cortes y no se evalúan como bajas. El export del paso 4 reporta los tres conteos sin corregir montos. Los montos de la web se suman en centavos enteros (BigInt).
 
 ## Pendientes / fuera de v1
 - Microdato por proveedor/CUIT, comprobantes y filtro 3090000 "Publicidad y Propaganda": requieren la API (bajo Disallow, 403 en el sitio) o un pedido formal al portal (Ley 8803). Datos personales: los CUIT de personas físicas (Ley 25.326) exigen decisión antes de mostrarlos.
