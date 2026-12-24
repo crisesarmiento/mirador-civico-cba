@@ -131,6 +131,8 @@ montos decimales válidos en las columnas de pesos explícitas con la unidad dec
 El indicador tiene fórmula y procedencia en `/gastos/indicadores/acumulados-devengado/`.
 Los casos se abren en la ficha de programa: `#e1` y `#e2` para sus marcas únicas por criterio,
 `#pd-<hash>` (diez dígitos hexadecimales de SHA-256 de la clave canónica) para cada fila PD.
+El ancla PD cambia si cambia el texto de la unidad o el programa en esa clave. Las anclas existen
+mientras la marca siga en el último corte: no son un archivo de casos históricos.
 Las fichas de jurisdicción o partida pueden reunir varios programas; usan anclas locales con hash
 para E1 y E2 y enlazan al caso canónico. Las fichas de programa usan `jur_codigo-prog_codigo`;
 si falta un código, `slug-<hash de ocho dígitos>` de la pareja jurisdicción y texto de programa.

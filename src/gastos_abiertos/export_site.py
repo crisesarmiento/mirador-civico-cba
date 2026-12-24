@@ -463,12 +463,13 @@ def _sumas_sql(con):
 
 def _etiquetas_oficiales(con):
     """Nombres oficiales de dim_jurisdiccion (ejercicio, tipo, código) y dim_partida (ejercicio, código, nivel
-    principal), solo para los CSV. Una clave con dos nombres distintos es ambigua y falla."""
+    principal), solo para los CSV. Devuelve {"jurisdicciones": {clave: nombre}, "partidas": {clave: nombre}};
+    una clave repetida con el mismo nombre es válida, con dos nombres distintos es ambigua y falla."""
     jur, par = {}, {}
     consultas = (
-        (jur, "SELECT ejercicio, tipo, codigo, nombre FROM dim_jurisdiccion", 3),
-        (par, "SELECT ejercicio, codigo, nombre FROM dim_partida WHERE nivel = 'principal'", 2))
-    for destino, sql, n in consultas:
+        (jur, "SELECT ejercicio, tipo, codigo, nombre FROM dim_jurisdiccion"),
+        (par, "SELECT ejercicio, codigo, nombre FROM dim_partida WHERE nivel = 'principal'"))
+    for destino, sql in consultas:
         for *clave, nombre in con.execute(sql).fetchall():
             clave = tuple(clave)
             if nombre is not None and type(nombre) is not str:
@@ -706,6 +707,18 @@ def _escribir(grupos):
             Path(tmp).unlink(missing_ok=True)
 
 
+VISTA_POR_ARCHIVO = re.compile(r"(?:gastos|marcas)-(?:ac|emaee)-[0-9]{4}\.csv")
+
+
+def limpiar_vistas_obsoletas(carpeta, generados):
+    """Borra de `carpeta` solo archivos regulares con el patrón exacto gastos|marcas-(ac|emaee)-AAAA.csv que
+    ya no están en `generados`. Cualquier otro archivo (otros CSV, carpetas, enlaces) no se toca."""
+    for viejo in Path(carpeta).iterdir():
+        if (VISTA_POR_ARCHIVO.fullmatch(viejo.name) and viejo.name not in generados
+                and viejo.is_file() and not viejo.is_symlink()):
+            viejo.unlink()
+
+
 def _descargas_por_defecto(out):
     out = Path(out)
     return DESCARGAS_POR_DEFECTO if out.resolve() == SALIDA_POR_DEFECTO.resolve() else out / "descargas"
@@ -723,9 +736,9 @@ def exportar(db=DB_POR_DEFECTO, out=SALIDA_POR_DEFECTO, csv_ruta=None, fecha_ver
     csvs = construir_csvs(filas, meta, marcas, totales, etiquetas)
     descargas = _descargas_por_defecto(out) if descargas is None else Path(descargas)
     _escribir([(Path(out), textos), (descargas, csvs)])
-    for viejo in descargas.glob("*.csv"):  # vistas que ya no existen
-        if viejo.name not in csvs:
-            viejo.unlink()
+    # Solo en la carpeta oficial: en carpetas elegidas con --descargas no se borra nada.
+    if descargas.resolve() == DESCARGAS_POR_DEFECTO.resolve():
+        limpiar_vistas_obsoletas(descargas, csvs)
     return {"filas": len(filas), "marcas": len(marcas), "totales": len(totales), "csv": len(csvs),
             "paresComparados": meta["paresComparados"],
             "paresSinDevengado": meta["paresSinDevengado"], "paresConBaja": meta["paresConBaja"],

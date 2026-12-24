@@ -142,7 +142,22 @@ def test_reproducible_y_out_custom_fuera_del_repo(base_real, salida, tmp_path):
     exportar(db=base_real, out=out)
     assert (out / "descargas").is_dir()  # sin --descargas, junto a --out
     otra = tmp_path / "otras-descargas"
+    otra.mkdir()
+    ajeno, antiguo = otra / "ajeno.csv", otra / "gastos-ac-2019.csv"
+    ajeno.write_text("x\n", encoding="utf-8")
+    antiguo.write_text("y\n", encoding="utf-8")
     exportar(db=base_real, out=tmp_path / "o2", descargas=otra)
+    # En una carpeta elegida con --descargas no se borra nada, ni ajeno ni salida antigua no generada.
+    assert ajeno.read_text(encoding="utf-8") == "x\n" and antiguo.read_text(encoding="utf-8") == "y\n"
+    # Limpieza acotada (solo se usa en la carpeta oficial): únicamente el patrón exacto y ausente.
+    carpeta = tmp_path / "limpieza"
+    carpeta.mkdir()
+    nombres = ["gastos-ac-2019.csv", "marcas-emaee-2018.csv", "gastos-ac-2024.csv", "ajeno.csv", "totales.csv",
+               "gastos-ac-2019.csv.bak", "gastos-xx-2019.csv", "gastos-ac-19.csv", "Gastos-ac-2019.csv"]
+    for n in nombres:
+        (carpeta / n).write_text("z\n", encoding="utf-8")
+    export_site.limpiar_vistas_obsoletas(carpeta, {"gastos-ac-2024.csv": "", "totales.csv": ""})
+    assert {p.name for p in carpeta.iterdir()} == set(nombres) - {"gastos-ac-2019.csv", "marcas-emaee-2018.csv"}
     for p in (salida / "descargas").iterdir():
         assert (out / "descargas" / p.name).read_bytes() == p.read_bytes() == (otra / p.name).read_bytes()
     assert not (RAIZ / "site" / "public" / "gastos" / "descargas").samefile(otra)
