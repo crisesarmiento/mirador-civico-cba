@@ -41,9 +41,11 @@ const enlace = (it: any) => {
               {c.items.map((it: any) => {
                 const href = enlace(it);
                 const nombre = formatoDimension(it.programa.nombre);
+                // Mismo texto con y sin enlace: en PD incluye la partida.
+                const texto = it.id === 'PD' ? `${nombre} · Partida ${it.partida}` : nombre;
                 return (
                   <li>
-                    {href ? <a href={href}>{nombre}{it.id === 'PD' ? ` · Partida ${it.partida}` : ''}</a> : <span>{nombre}</span>}
+                    {href ? <a href={href}>{texto}</a> : <span>{texto}</span>}
                     <span class="cuenta">Jurisdicción: {it.programa.jurisdiccion}</span>
                     <span class="cuenta">{it.marca.calculo}</span>
                   </li>
