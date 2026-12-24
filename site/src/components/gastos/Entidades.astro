@@ -1,0 +1,17 @@
+---
+// Lista de entidades de una dimensión, con enlace a su ficha.
+import { rutaFicha, contar, jurisdiccionDe } from './rutas';
+import { formatoDimension } from '../../modulos/gastos/modelo.mjs';
+
+interface Props { ejercicio: number | string; tipo: string; dimension: string; entidades: any[]; vista?: any }
+const { ejercicio, tipo, dimension, entidades, vista } = Astro.props;
+---
+<ul class="entidades">
+  {entidades.map((e) => (
+    <li>
+      <a href={rutaFicha(ejercicio, tipo, dimension, e.slug)}>{formatoDimension(e.nombre)}</a>
+      {dimension === 'programas' && vista && <span class="cuenta">Jurisdicción: {jurisdiccionDe(vista, e)}</span>}
+      <span class="cuenta"><span class="num" data-filas={String(contar(e.filas))}>{contar(e.filas)}</span> filas</span>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,37 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import Migas from '../../../../../components/gastos/Migas.astro';
+import Procedencia from '../../../../../components/gastos/Procedencia.astro';
+import Entidades from '../../../../../components/gastos/Entidades.astro';
+import { obtenerGastos } from '../../../../../modulos/gastos/datos';
+import { rutaInicio, rutaGastos, rutaEjercicio, rutaTipo, contar, DIMENSIONES, DIMENSION_CLAVES } from '../../../../../components/gastos/rutas';
+import '../../../../../styles/gastos.css';
+
+export async function getStaticPaths() {
+  const { nominales, vistas } = await obtenerGastos();
+  return vistas.flatMap((v) =>
+    DIMENSION_CLAVES.map((d) => ({
+      params: { ejercicio: String(v.ejercicio), tipo: v.tipo.toLowerCase(), dimension: d },
+      props: { nominales, vista: v, dim: d },
+    })),
+  );
+}
+const { nominales, vista, dim } = Astro.props;
+const entidades = vista.entidades[dim];
+const titulo = DIMENSIONES[dim].titulo;
+---
+<Base title={`${titulo} · ${vista.nombre} ${vista.ejercicio} · Gastos`}>
+  <Migas pasos={[
+    { texto: 'Inicio', href: rutaInicio() },
+    { texto: 'Gastos', href: rutaGastos() },
+    { texto: `Ejercicio ${vista.ejercicio}`, href: rutaEjercicio(vista.ejercicio) },
+    { texto: vista.nombre, href: rutaTipo(vista.ejercicio, vista.tipo) },
+    { texto: titulo },
+  ]} />
+  <article class="gastos">
+    <h1>{titulo} · {vista.nombre} · Ejercicio {vista.ejercicio}</h1>
+    <Procedencia corte={vista.corte} fuentes={vista.fuentes} nominales={nominales} />
+    <p class="conteo">Elementos: <span class="num" data-filas={String(contar(entidades))}>{contar(entidades)}</span></p>
+    <Entidades ejercicio={vista.ejercicio} tipo={vista.tipo} dimension={dim} entidades={entidades} vista={vista} />
+  </article>
+</Base>

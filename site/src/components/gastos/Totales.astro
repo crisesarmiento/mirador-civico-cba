@@ -1,0 +1,35 @@
+---
+// Los cuatro totales de una vista y su conteo de filas.
+// Para pruebas de HTML: data-monto (clave del modelo) y data-centavos (entero en texto o «null»)
+// están en cada <dd class="num"> de monto; data-filas (entero) está en el <span class="num"> de «Filas».
+import { formatoMonto } from '../../modulos/gastos/modelo.mjs';
+import { contar } from './rutas';
+
+interface Props { totales: Record<string, number | string | null>; filas: unknown }
+const { totales, filas } = Astro.props;
+const total = contar(filas);
+
+const ROTULOS: [string, string][] = [
+  ['presupuestoVigenteCentavos', 'Presupuesto vigente'],
+  ['compromisoCentavos', 'Compromiso'],
+  ['devengadoCentavos', 'Devengado'],
+  ['pagadoCentavos', 'Pagado'],
+];
+---
+<section class="totales" aria-labelledby="totales-titulo">
+  <h2 id="totales-titulo">Totales</h2>
+  <dl class="montos">
+    {ROTULOS.map(([clave, rotulo]) => {
+      const v = totales[clave];
+      const hay = v !== null && v !== undefined;
+      return (
+        <div class="monto">
+          <dt>{rotulo}</dt>
+          <dd class="num" data-monto={clave} data-centavos={hay ? String(v) : 'null'}>{formatoMonto(hay ? v : null)}</dd>
+        </div>
+      );
+    })}
+  </dl>
+  <p class="conteo">Filas: <span class="num" data-filas={String(total)}>{total}</span></p>
+  <p class="formula">Suma en centavos de los montos informados del último corte, por tipo y ejercicio. Si no hay montos informados, se muestra Sin dato.</p>
+</section>

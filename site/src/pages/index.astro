@@ -1,6 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { rutaGastos } from '../components/gastos/rutas';
+import '../styles/gastos.css';
 ---
 <Base>
   <h1>Mirador Cívico Córdoba</h1>
+  <p>Datos de ejecución presupuestaria de fuentes oficiales de Córdoba.</p>
+  <nav class="modulos" aria-label="Módulos">
+    <ul>
+      <li><a href={rutaGastos()}>Gastos</a></li>
+    </ul>
+  </nav>
 </Base>
