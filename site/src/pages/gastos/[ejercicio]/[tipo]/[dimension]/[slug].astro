@@ -1,0 +1,53 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import Migas from '../../../../../components/gastos/Migas.astro';
+import Procedencia from '../../../../../components/gastos/Procedencia.astro';
+import Filas from '../../../../../components/gastos/Filas.astro';
+import { obtenerGastos } from '../../../../../modulos/gastos/datos';
+import { formatoDimension } from '../../../../../modulos/gastos/modelo.mjs';
+import { rutaInicio, rutaGastos, rutaEjercicio, rutaTipo, rutaLista, contar, jurisdiccionDe, DIMENSIONES, DIMENSION_CLAVES } from '../../../../../components/gastos/rutas';
+import '../../../../../styles/gastos.css';
+
+export async function getStaticPaths() {
+  const { nominales, vistas } = await obtenerGastos();
+  return vistas.flatMap((v) =>
+    DIMENSION_CLAVES.flatMap((d) =>
+      v.entidades[d].map((entidad) => ({
+        params: { ejercicio: String(v.ejercicio), tipo: v.tipo.toLowerCase(), dimension: d, slug: entidad.slug },
+        props: { nominales, vista: v, dim: d, entidad },
+      })),
+    ),
+  );
+}
+const { nominales, vista, dim, entidad } = Astro.props;
+const { titulo, singular } = DIMENSIONES[dim];
+const nombre = formatoDimension(entidad.nombre);
+const fuentes = entidad.fuentes?.length ? entidad.fuentes : vista.fuentes;
+---
+<Base title={`${nombre} · ${vista.nombre} ${vista.ejercicio} · Gastos`}>
+  <Migas pasos={[
+    { texto: 'Inicio', href: rutaInicio() },
+    { texto: 'Gastos', href: rutaGastos() },
+    { texto: `Ejercicio ${vista.ejercicio}`, href: rutaEjercicio(vista.ejercicio) },
+    { texto: vista.nombre, href: rutaTipo(vista.ejercicio, vista.tipo) },
+    { texto: titulo, href: rutaLista(vista.ejercicio, vista.tipo, dim) },
+    { texto: nombre },
+  ]} />
+  <article class="gastos">
+    <p class="modulo">{singular} · {vista.nombre} · Ejercicio {vista.ejercicio}</p>
+    <h1>{nombre}</h1>
+    <Procedencia corte={vista.corte} fuentes={fuentes} nominales={nominales} />
+    {dim === 'programas' && <p class="jurisdiccion"><span class="rotulo">Jurisdicción: </span>{jurisdiccionDe(vista, entidad)}</p>}
+    <p class="conteo">Filas: <span class="num" data-filas={String(contar(entidad.filas))}>{contar(entidad.filas)}</span></p>
+    <p class="nota">
+      «None - (en blanco)» y «None - None» se muestran tal como vienen en la fuente oficial. «Sin dato» es nuestro
+      rótulo para un valor vacío o no informado; no se reemplaza por cero.
+      El porcentaje de ejecución es devengado sobre presupuesto vigente, truncado a 1 decimal.
+      El origen de cada fila es la línea del CSV procesado, no la del archivo original.
+    </p>
+    <section class="bloque" aria-labelledby="filas-titulo">
+      <h2 id="filas-titulo">Filas</h2>
+      <Filas filas={entidad.filas} />
+    </section>
+  </article>
+</Base>

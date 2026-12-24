@@ -79,6 +79,31 @@ fuentes, verificación y privacidad. Después de `npm run build`, `npm test`
 también contrasta el HTML generado con esos datos y con las cifras del issue.
 La ficha no se publica con el workflow actual de Pages.
 
+El paso 5a ([#47](https://github.com/crisesarmiento/mirador-civico-cba/issues/47))
+genera las vistas de **Gastos** en HTML, sin JavaScript:
+
+| Ruta (relativa a `BASE_PATH`) | Contenido |
+|---|---|
+| `/gastos/` | Índice de ejercicios disponibles. |
+| `/gastos/<ejercicio>/` | Cortes de Administración Central y EMAEE, por separado. |
+| `/gastos/<ejercicio>/<ac\|emaee>/` | Totales y cantidad de filas del último corte para ese tipo y ejercicio. |
+| `/gastos/<ejercicio>/<tipo>/<jurisdicciones\|programas\|partidas>/` | Listas de entidades con fichas HTML en `.../<slug>/`. |
+
+Las fichas muestran filas del export, no totales monetarios por entidad. Como
+excepción acotada del paso 5a, la vista de cada tipo y ejercicio suma los montos
+informados con enteros en centavos; una suma sin datos se muestra como «Sin
+dato», no como cero. No se suman cortes, ejercicios ni tipos entre sí. La
+ejecución por fila usa devengado / vigente, truncado a un decimal; queda sin
+porcentaje si falta un monto de esa razón o si el vigente es cero.
+
+Las vistas muestran el corte, la procedencia y la fecha de verificación. Los
+nombres de jurisdicción y partida se consultan en las dimensiones versionadas;
+si no hay nombre, se conserva el código. Los programas se distinguen por
+jurisdicción y texto completo; no se corrigen las etiquetas originales
+`None - (en blanco)` y `None - None` de función. El indicador de bajas no se
+muestra en este paso. Después del build, `npm test` también verifica los
+conteos y el total de cada monto al centavo contra `web/data/gastos.json`.
+
 `site/` todavía no se publica: GitHub Pages sigue sirviendo `web/`.
 
 ## CI

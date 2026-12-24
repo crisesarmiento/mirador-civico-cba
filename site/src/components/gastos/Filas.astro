@@ -1,0 +1,41 @@
+---
+// Filas detalladas como tarjetas semánticas (una sola estructura, responsive por CSS).
+import { formatoMonto, formatoPorcentaje, formatoDimension } from '../../modulos/gastos/modelo.mjs';
+
+interface Props { filas: any[] }
+const { filas } = Astro.props;
+
+const CAMPOS: [string, string][] = [
+  ['jurisdiccion_codigo', 'Jurisdicción'],
+  ['unidad', 'Unidad'],
+  ['programa', 'Programa'],
+  ['partida_principal', 'Partida principal'],
+  ['finalidad', 'Finalidad'],
+  ['funcion', 'Función'],
+];
+const MONTOS: [string, string][] = [
+  ['presupuestoVigenteCentavos', 'Presupuesto vigente'],
+  ['compromisoCentavos', 'Compromiso'],
+  ['devengadoCentavos', 'Devengado'],
+  ['pagadoCentavos', 'Pagado'],
+];
+---
+<ol class="filas">
+  {filas.map((f, i) => (
+    <li class="fila" data-fuente-fila={String(f.fuente?.fila)}>
+      <h3>Fila {i + 1}</h3>
+      <dl class="dimensiones">
+        {CAMPOS.map(([k, r]) => (
+          <div><dt>{r}</dt><dd>{formatoDimension(f[k])}</dd></div>
+        ))}
+      </dl>
+      <dl class="montos">
+        {MONTOS.map(([k, r]) => (
+          <div class="monto"><dt>{r}</dt><dd class="num">{formatoMonto(f[k])}</dd></div>
+        ))}
+        <div class="monto"><dt>Ejecución (devengado / vigente)</dt><dd class="num">{formatoPorcentaje(f.devengadoCentavos, f.presupuestoVigenteCentavos)}</dd></div>
+      </dl>
+      <p class="origen">Origen: corrida <code>{f.fuente?.archivo}</code> (<code>corrida_id</code>: identifica el ZIP y el XLSX de la fuente oficial, no es un archivo del sitio); línea <span class="num">{f.fuente?.fila}</span> de <code>hecho_agregado.csv</code> procesado.</p>
+    </li>
+  ))}
+</ol>

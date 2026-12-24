@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Migas from '../../../components/gastos/Migas.astro';
+import Procedencia from '../../../components/gastos/Procedencia.astro';
+import { obtenerGastos } from '../../../modulos/gastos/datos';
+import { rutaInicio, rutaGastos, rutaTipo, contar } from '../../../components/gastos/rutas';
+import '../../../styles/gastos.css';
+
+export async function getStaticPaths() {
+  const { nominales, vistas } = await obtenerGastos();
+  const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))];
+  return ejercicios.map((e) => ({
+    params: { ejercicio: String(e) },
+    props: { nominales, vistas: vistas.filter((v) => v.ejercicio === e) },
+  }));
+}
+const { ejercicio } = Astro.params;
+const { nominales, vistas } = Astro.props;
+---
+<Base title={`Gastos ${ejercicio}`}>
+  <Migas pasos={[
+    { texto: 'Inicio', href: rutaInicio() },
+    { texto: 'Gastos', href: rutaGastos() },
+    { texto: `Ejercicio ${ejercicio}` },
+  ]} />
+  <article class="gastos">
+    <h1>Gastos · Ejercicio {ejercicio}</h1>
+    <p class="intro">
+      Cada tipo tiene su propio corte. Los valores no se suman entre tipos ni se comparan con otros ejercicios.
+    </p>
+    <ul class="vistas">
+      {vistas.map((v) => (
+        <li>
+          <h2><a href={rutaTipo(v.ejercicio, v.tipo)}>{v.nombre}</a></h2>
+          <p>Filas: <span class="num" data-filas={String(contar(v.filas))}>{contar(v.filas)}</span></p>
+          <Procedencia corte={v.corte} fuentes={v.fuentes} nominales={nominales} />
+        </li>
+      ))}
+    </ul>
+  </article>
+</Base>

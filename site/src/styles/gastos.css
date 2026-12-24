@@ -1,0 +1,80 @@
+/* Gastos. Se apoya en las variables de base.css. Sin JS. */
+.num { white-space: nowrap; }
+
+.migas ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; font-size: 0.875rem; color: var(--texto-suave); }
+.migas li { display: inline-flex; align-items: center; min-height: 44px; }
+.migas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.25rem; }
+
+.gastos .modulo { margin: 0; font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-suave); }
+.gastos h2 a, .gastos h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+.gastos h3 { font-size: 1.125rem; margin: 0 0 0.5rem; }
+
+.bloque, .totales { margin: 1.5rem 0; }
+
+.vistas, .entidades { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.vistas > li, .entidades > li, .procedencia, .fila {
+  border: 1px solid var(--borde);
+  padding: 0.75rem 1rem;
+  background: var(--fondo);
+}
+.vistas > li > a, .entidades > li > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.procedencia { background: var(--fondo-suave); margin: 0 0 1rem; }
+.vistas .procedencia { border: 0; padding: 0; margin: 0; }
+.procedencia p { margin: 0 0 0.5rem; }
+.fuentes { list-style: none; margin: 0; padding: 0; }
+.fuentes li { display: flex; flex-direction: column; align-items: flex-start; margin: 0 0 0.75rem; }
+.fuentes a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+.fuentes code { overflow-wrap: anywhere; }
+.rotulo { font-weight: 700; }
+.cuenta { display: block; color: var(--texto-suave); }
+code { font-size: 0.875rem; overflow-wrap: anywhere; }
+
+.montos { display: grid; gap: 0.5rem; margin: 0 0 1rem; }
+.monto { border-top: 1px solid var(--borde); padding-top: 0.5rem; }
+.monto dt { color: var(--texto-suave); }
+.monto dd { margin: 0; font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.dimensiones { margin: 0 0 1rem; display: grid; gap: 0.5rem; }
+.dimensiones dt { color: var(--texto-suave); font-size: 0.875rem; }
+.dimensiones dd { margin: 0; overflow-wrap: anywhere; }
+
+.filas { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.origen { margin: 0; font-size: 0.875rem; color: var(--texto-suave); }
+.nota, .formula, .nominales { color: var(--texto-suave); }
+
+@media (min-width: 40rem) {
+  .montos { grid-template-columns: repeat(2, 1fr); }
+  .dimensiones { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (forced-colors: active) {
+  .vistas > li, .entidades > li, .procedencia, .fila, .monto { border-color: CanvasText; }
+}
+
+/* Textos largos: nunca más anchos que la pantalla */
+.gastos h1, .gastos h2, .gastos h3, .migas, .migas a, .migas span, .entidades a, .vistas a, .modulos a {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.entidades a, .vistas a { max-width: 100%; }
+.migas li { min-width: 0; }
+.modulos ul { list-style: none; margin: 0; padding: 0; }
+.modulos a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 0.25rem; font-weight: 700; }
+.jurisdiccion { overflow-wrap: anywhere; }
+
+/* Objetivo táctil mínimo de 44 px también de ancho; el flex no los achica */
+.migas a,
+.gastos h2 a,
+.gastos h3 a,
+.vistas > li > a,
+.entidades > li > a,
+.fuentes a {
+  min-width: 44px;
+  flex-shrink: 0;
+}
+.fuentes a,
+.entidades > li > a,
+.vistas > li > a {
+  flex-shrink: 1;
+  max-width: 100%;
+}
