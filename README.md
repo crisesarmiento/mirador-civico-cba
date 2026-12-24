@@ -43,11 +43,21 @@ Usá Node 24 como en CI (Astro requiere Node `>=22.23.4`). Desde la raíz del re
 ```bash
 cd site
 npm ci
-npm run build
+TZ=America/Argentina/Cordoba npm run build
 npm test
 ```
 
 El build estático genera `site/dist/`. Si necesitás configurarlo para un subdirectorio o un dominio, corré por ejemplo `BASE_PATH=/mirador-civico-cba/ SITE_URL=https://example.org npm run build`. Sin esas variables, `base` es `/` y `site` queda sin configurar.
+
+Para correr los chequeos del paso 6 después del build, volvé a la raíz del repo:
+
+```bash
+TZ=America/Argentina/Cordoba BUDGET_REPORT=reports/astro-budget.json node site/scripts/check-budget.mjs
+npm ci --prefix tests/site
+CHROMIUM_PATH=/usr/bin/chromium SITE_A11Y_REPORT=reports/astro-a11y.json node tests/site/accessibility.check.mjs
+```
+
+Si compilaste para un subdirectorio, pasá el mismo `BASE_PATH` a ambos scripts. `CHROMIUM_PATH` permite indicar otro ejecutable de Chromium.
 
 La página de inicio usa el layout común con cabecera, pie, enlace «Ir al contenido», la bajada «Proyecto ciudadano no oficial · Datos públicos de Córdoba» y el aviso «Sitio no oficial. Datos de fuentes públicas oficiales.».
 
@@ -142,13 +152,14 @@ El build rechaza colisiones, en vez de cambiar un enlace según el orden de las 
 
 ## CI
 
-Los workflows [`.github/workflows/ci.yml`](.github/workflows/ci.yml) y [`.github/workflows/astro.yml`](.github/workflows/astro.yml) corren en cada PR a `main` y en cada push a `main`, sin filtros de paths. Entre los dos hay tres jobs:
+Los workflows [`.github/workflows/ci.yml`](.github/workflows/ci.yml) y [`.github/workflows/astro.yml`](.github/workflows/astro.yml) corren en cada PR a `main` y en cada push a `main`, sin filtros de paths. Entre los dos hay cuatro jobs:
 
 - **`pytest`**: Python 3.12, uv y las versiones fijadas en `requirements.txt`. Reconstruye `data/processed/gastos.duckdb` con `scripts/build_db_from_processed.py`: ejecuta `docs/schema.sql` (incluidos `hecho_recurso` y la vista `v_agregado_ultimo_corte`, compartidos con `write_db`) y carga los seis CSV de `data/processed/`. Corre `.venv/bin/python -m pytest -q` con `GASTOS_DB=data/processed/gastos.duckdb`. Esperado: **191 passed, 0 skipped**; falla si hay tests salteados. Las pruebas del export a Astro usan una base temporal, sin escribir en `site/src/data/` ni en `site/public/gastos/descargas/`.
 - **`chequeos de navegador`**: Node 22, `npm ci --prefix tests/web` y Chromium del runner (`CHROMIUM_PATH=/usr/bin/chromium`). Corre `node tests/web/detalle.check.mjs` y `node tests/web/marcas.check.mjs` (marcas corre aunque Detalle falle) y sube los reportes como artifact `reportes-web`, conservado 14 días.
-- **`astro build`**: Node 24, `npm ci`, `npm run build` y `npm test` dentro de `site/`, sin publicar.
+- **`astro build`**: Node 24, `npm ci`, `npm run build` y `npm test` dentro de `site/`, sin publicar. Comparte `site/dist/` con el siguiente job.
+- **`presupuesto y accesibilidad`**: usa el mismo build. Chequea los límites gzip de 102.400 B para HTML+CSS y 30.720 B para JS, los archivos enlazados, las fuentes descargadas y los scripts de terceros en todos los HTML. En Chromium revisa una muestra con axe WCAG 2.1 AA, U5–U7, viewport de 360 × 800 px y lectura con JS apagado. Sube `astro-budget.json` y `astro-a11y.json` en `reportes-astro` por 14 días, también ante fallos. Ver [guía Astro §9](docs/guia-astro.md#9-peso-javascript-accesibilidad-y-formato).
 
-No usan secretos; tienen `permissions: contents: read` y checkout sin persistir credenciales. Los jobs tienen timeout de 10, 15 y 10 minutos, respectivamente. El CI **todavía no es un check obligatorio para mergear**.
+No usan secretos; tienen `permissions: contents: read` y checkout sin persistir credenciales. Los jobs tienen timeout de 10, 15, 10 y 10 minutos, respectivamente. El CI **todavía no es un check obligatorio para mergear**.
 
 ## Cómo correr (completo)
 1. `uv venv .venv && uv pip install -r requirements.txt --python .venv/bin/python`

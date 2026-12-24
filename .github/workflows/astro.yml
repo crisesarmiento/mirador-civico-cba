@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  TZ: America/Argentina/Cordoba
+
 concurrency:
   group: astro-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -33,3 +36,52 @@ jobs:
         working-directory: site
       - run: npm test
         working-directory: site
+      - name: Compartir el build estático
+        uses: actions/upload-artifact@v7
+        with:
+          name: astro-dist
+          path: site/dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  checks:
+    name: presupuesto y accesibilidad
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHROMIUM_PATH: /usr/bin/chromium
+      BUDGET_REPORT: ${{ github.workspace }}/reports/astro-budget.json
+      SITE_A11Y_REPORT: ${{ github.workspace }}/reports/astro-a11y.json
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tests/site/package-lock.json
+      - uses: actions/download-artifact@v7
+        with:
+          name: astro-dist
+          path: site/dist/
+      - name: Medir peso y verificar assets
+        run: node site/scripts/check-budget.mjs
+      - name: Preparar el chequeo de navegador
+        if: ${{ !cancelled() }}
+        id: browser-tools
+        run: |
+          npm ci --prefix tests/site
+          test -x "$CHROMIUM_PATH" && "$CHROMIUM_PATH" --version
+      - name: Verificar accesibilidad en Chromium
+        if: ${{ !cancelled() && steps.browser-tools.outcome == 'success' }}
+        run: node tests/site/accessibility.check.mjs
+      - name: Subir reportes
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reportes-astro
+          path: reports/*.json
+          if-no-files-found: warn
+          retention-days: 14
