@@ -150,6 +150,41 @@ test('informa todo stylesheet y script local faltante, incluso con MIME no ejecu
   assert.ok(r.fallas.some(({ detalle }) => detalle === 'script no.json'));
 });
 
+test('valida otros link locales, admite rutas a páginas e ignora URLs externas no-font y data:', (t) => {
+  const html = pagina(
+    '<link rel=icon href="/mirador/ico%20no.png?v=1">'
+    + '<link rel=preload as=image href=icono.png><link rel=modulepreload href=modulo.js>'
+    + '<link rel=alternate type=text/csv href=d.csv><link rel=icon href="data:image/png;base64,">'
+    + '<link rel=canonical href=/mirador><link rel=alternate href=/mirador/otra>'
+    + '<link rel=alternate href=/mirador/otra/><link rel=alternate href=/mirador/otra/index.html>'
+    + '<link rel=canonical href=https://externo.test/no-existe/>',
+  );
+  const grande = ruido(140000);
+  const r = revisarDist(fixture(t, {
+    'index.html': html.replace('data:image/png;base64,', `data:image/png;base64,${grande}`),
+    'otra/index.html': pagina(),
+    'ico no.png': grande,
+    'icono.png': grande,
+    'modulo.js': grande,
+    'd.csv': grande,
+  }), { base: '/mirador/' });
+  assert.equal(r.ok, true);
+  assert.equal(r.maxHtmlCss, gzipBytes(html));
+  assert.equal(r.maxJs, 0);
+});
+
+test('falla si icon, preload, modulepreload o canonical local no resuelve un archivo', (t) => {
+  const r = revisarDist(fixture(t, {
+    'index.html': pagina('<link rel=icon href=/falta.svg><link rel=preload as=image href=/falta.png?x=1>'
+      + '<link rel=modulepreload href=/falta.js><link rel=canonical href=/sin-index/>'),
+    'sin-index/archivo.txt': 'un directorio sin index no es una página',
+  }));
+  assert.deepEqual(codigos(r), Array(4).fill('archivo-faltante'));
+  assert.deepEqual(r.fallas.map((f) => f.detalle), [
+    'link /falta.svg', 'link /falta.png?x=1', 'link /falta.js', 'link /sin-index/',
+  ]);
+});
+
 test('falla ante script http, https o protocol-relative y stylesheet externo', (t) => {
   const r = revisarDist(fixture(t, { 'index.html': pagina(
     '<link rel=stylesheet href=https://cdn.test/a.css><script src=http://cdn.test/a.js></script>'

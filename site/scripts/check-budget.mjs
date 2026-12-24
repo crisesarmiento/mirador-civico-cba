@@ -89,6 +89,7 @@ const dentroDe = (dist, archivo) => {
 };
 const resolverLocal = (url, dist, base) => {
   const prefijo = base === '/' ? '/' : `${base}/`;
+  if (url.ruta === base) return dist;
   if (!url.ruta.startsWith(prefijo) || /[\0\\]/.test(url.ruta)) return null;
   const candidato = resolve(dist, url.ruta.slice(prefijo.length));
   return dentroDe(dist, candidato) ? candidato : null;
@@ -138,14 +139,14 @@ function analizarCss(css) {
   return { texto: reemplazar(css, cambios), imports, fuentes };
 }
 
-function leerRecurso(dist, candidato, cache) {
+function buscarRecurso(dist, candidato, cache) {
   if (!candidato) return null;
   if (!cache.has(candidato)) {
     let recurso = null;
     try {
       const archivo = realpathSync(candidato);
       if (dentroDe(dist, archivo) && statSync(archivo).isFile()) {
-        recurso = cache.get(archivo) ?? { archivo, contenido: readFileSync(archivo) };
+        recurso = cache.get(archivo) ?? { archivo };
         cache.set(archivo, recurso);
       }
     } catch (error) {
@@ -186,7 +187,7 @@ function analizarPagina(html, ruta, dist, base, cache) {
       falla(`${tipo}-externo`, texto);
       return;
     }
-    const recurso = texto.trim() && leerRecurso(dist, resolverLocal(url, dist, base), cache);
+    const recurso = texto.trim() && buscarRecurso(dist, resolverLocal(url, dist, base), cache);
     if (!recurso) {
       falla('archivo-faltante', `${tipo} ${texto || '(sin URL)'}`);
       return;
@@ -194,12 +195,12 @@ function analizarPagina(html, ruta, dist, base, cache) {
     if (!medir || /\.csv$/i.test(url.ruta)) return;
     if (tipo === 'stylesheet' && !cssEnlazados.has(recurso.archivo)) {
       cssEnlazados.add(recurso.archivo);
-      recurso.css ??= analizarCss(recurso.contenido.toString('utf8'));
+      recurso.css ??= analizarCss(readFileSync(recurso.archivo, 'utf8'));
       css += recurso.cssGzip ??= gzipBytes(recurso.css.texto);
       revisarCss(recurso.css, new URL(texto, referente));
     } else if (tipo === 'script' && !jsEnlazados.has(recurso.archivo)) {
       jsEnlazados.add(recurso.archivo);
-      js += recurso.jsGzip ??= gzipBytes(recurso.contenido);
+      js += recurso.jsGzip ??= gzipBytes(readFileSync(recurso.archivo));
     }
   }
 
@@ -238,7 +239,19 @@ function analizarPagina(html, ruta, dist, base, cache) {
       if (rel.includes('preload') && a.as?.trim().toLowerCase() === 'font') {
         fuentes.add(`preload as=font ${esData(href) ? '(data:)' : href}`.trimEnd());
       }
-      if (rel.includes('stylesheet')) cargar(href, paginaUrl, 'stylesheet');
+      if (rel.includes('stylesheet')) {
+        cargar(href, paginaUrl, 'stylesheet');
+      } else if (href && !esData(href)) {
+        const url = urlRecurso(href, paginaUrl);
+        if (!url.externa) {
+          const candidato = resolverLocal(url, dist, base);
+          const archivo = candidato && (
+            (!url.ruta.endsWith('/') && buscarRecurso(dist, candidato, cache))
+            || buscarRecurso(dist, join(candidato, 'index.html'), cache)
+          );
+          if (!archivo) falla('archivo-faltante', `link ${href}`);
+        }
+      }
     } else if (nombre === 'style') {
       const analisis = analizarCss(html.slice(inicio, fin));
       revisarCss(analisis, paginaUrl);

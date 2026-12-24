@@ -225,7 +225,7 @@ Las 8 reglas del hallazgo 1:
 - **JS:** cada archivo de script enlazado y cada bloque `<script>` inline ejecutable; no cuenta JSON-LD ni otros datos como JS. El JS inline sigue siendo parte del HTML transferido.
 - No se suman las descargas `.csv` ni las cargas de las URI `data:`.
 
-El chequeo falla si se excede un tope, falta un CSS o JS enlazado, hay fuentes descargadas o se enlazan scripts de terceros. Se usan fuentes del sistema.
+El chequeo falla si se excede un tope, falta un recurso local referenciado con `<link href>` o `<script src>`, hay fuentes descargadas o se enlazan scripts de terceros. Verifica que existan los íconos y las precargas locales, pero no suma su peso solo por ese enlace. Se usan fuentes del sistema. Las tablas largas se paginan.
 
 **Gráficos.** Solo si suman, siempre con tabla alternativa, y nunca en la primera pantalla.
 
