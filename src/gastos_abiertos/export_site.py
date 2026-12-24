@@ -542,7 +542,7 @@ COLUMNAS_GASTOS = ("tipo", "ejercicio", "fecha_corte", "jurisdiccion_codigo", "j
                    "unidad", "programa", "partida_principal", "partida_etiqueta", "finalidad", "funcion", *MONTOS_CSV, "unidad_monto",
                    "fecha_verificacion", "fuente_archivo", "fuente_fila", "pagina_oficial")
 COLUMNAS_MARCAS = ("tipo", "ejercicio", "id_marca", "alcance", "clave", "calculo", "nota_metodologica",
-                   "fecha_corte", "corte", "fuente_archivo", "fuente_filas", "fecha_verificacion", "pagina_oficial")
+                   "fecha_corte", "fuente_archivo", "fuente_filas", "fecha_verificacion", "pagina_oficial")
 COLUMNAS_TOTALES = ("tipo", "ejercicio", "fecha_corte", "filas", *MONTOS_CSV, "unidad_monto",
                     "fecha_verificacion", "fuente_archivo", "fuente_fila", "pagina_oficial")
 COLUMNAS_ACUMULADOS = ("indicador", "pares_comparados", "pares_sin_devengado", "pares_con_baja",
@@ -640,7 +640,7 @@ def construir_csvs(filas, meta, marcas, totales, etiquetas):
         marcas_vista[(tipo, int(ejercicio))].append({
             "tipo": tipo, "ejercicio": int(ejercicio), "id_marca": m["id"], "alcance": m["alcance"],
             "clave": m["clave"], "calculo": m["calculo"], "nota_metodologica": NOTA_ANOMALIA,
-            "fecha_corte": m["corte"], "corte": m["corte"], "fuente_archivo": "; ".join(m["fuente"]["archivo"]),
+            "fecha_corte": m["corte"], "fuente_archivo": "; ".join(m["fuente"]["archivo"]),
             "fuente_filas": "; ".join(str(n) for n in m["fuente"]["filas"]),
             "fecha_verificacion": m["fechaVerificacion"], "pagina_oficial": m["fuente"]["paginaOficial"]})
     if set(marcas_vista) - set(vistas):

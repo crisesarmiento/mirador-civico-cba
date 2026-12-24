@@ -115,7 +115,7 @@ respetan `BASE_PATH`. Se descargan sin JS y no cuentan en el presupuesto de peso
 | CSV | Contenido |
 |---|---|
 | `gastos-<ac\|emaee>-<ejercicio>.csv` | Filas del último corte de la vista completa; dimensiones, etiquetas de jurisdicción y partida si constan en la fuente, montos y procedencia por fila. |
-| `marcas-<ac\|emaee>-<ejercicio>.csv` | Casos PD, E1 y E2, clave, cálculo, nota separada y procedencia. `corte` repite `fecha_corte`. Si no hay casos, se descarga solo el encabezado. |
+| `marcas-<ac\|emaee>-<ejercicio>.csv` | Casos PD, E1 y E2, clave, cálculo, nota separada y procedencia, con `fecha_corte` como columna del corte. Si no hay casos, se descarga solo el encabezado. |
 | `totales.csv` | Los seis totales del último corte por tipo y ejercicio y su cantidad de filas. |
 | `acumulados-devengado.csv` | Cuatro conteos del indicador de bajas entre cortes, sin montos. |
 

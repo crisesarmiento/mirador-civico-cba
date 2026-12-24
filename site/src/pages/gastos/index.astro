@@ -6,7 +6,7 @@ import MarcasResumen from '../../components/gastos/MarcasResumen.astro';
 import Descarga from '../../components/gastos/Descarga.astro';
 import { NOTA_ANOMALIA } from '../../modulos/gastos/marcas.mjs';
 import { obtenerGastos } from '../../modulos/gastos/datos';
-import { rutaInicio, rutaEjercicio, rutaTipo, rutaCsvGastos, rutaCsvTotales, rutaCsvAcumulados, rutaIndicador, contar } from '../../components/gastos/rutas';
+import { rutaInicio, rutaEjercicio, rutaTipo, rutaCsvTotales, rutaCsvAcumulados, rutaIndicador, contar } from '../../components/gastos/rutas';
 import '../../styles/gastos.css';
 
 const { nominales, vistas, meta } = await obtenerGastos();

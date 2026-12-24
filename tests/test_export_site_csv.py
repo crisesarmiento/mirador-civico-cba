@@ -123,10 +123,11 @@ def test_marcas_csv_coinciden_con_json_incluso_vacias(salida):
             cab, filas = leer_csv(salida / "descargas" / f"marcas-{tipo.lower()}-{ej}.csv")
             assert tuple(cab) == export_site.COLUMNAS_MARCAS
             propias = [m for m in marcas if m["clave"].startswith(f"{tipo}|{ej}|")]
-            assert [(r["id_marca"], r["alcance"], r["clave"], r["calculo"], r["corte"]) for r in filas] == [
+            assert [(r["id_marca"], r["alcance"], r["clave"], r["calculo"], r["fecha_corte"]) for r in filas] == [
                 (m["id"], m["alcance"], m["clave"], m["calculo"], m["corte"]) for m in propias]
             for r, m in zip(filas, propias):
-                assert r["fecha_corte"] == r["corte"] == m["corte"]
+                assert r["fecha_corte"] == m["corte"]
+                assert "corte" not in r
                 assert r["nota_metodologica"] == "Esto es una anomalía en los datos, no una acusación."
                 assert "anomalía" not in r["calculo"]
                 assert r["fuente_archivo"] == "; ".join(m["fuente"]["archivo"])
