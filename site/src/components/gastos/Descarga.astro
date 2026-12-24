@@ -1,0 +1,20 @@
+---
+// Enlace directo a un CSV estático (atributo `download`, sin JS). Rótulo explícito del alcance +
+// leyenda con formato, moneda y fuente. El CSV se genera en Python; acá solo se enlaza.
+// `tipo` decide qué se dice de la moneda: solo gastos y totales tienen la columna `unidad_monto`.
+import { rotuloNominales } from './rutas';
+
+interface Props { href: string; texto: string; nominales: string; tipo?: 'montos' | 'marcas' | 'conteos'; sinCasos?: boolean }
+const { href, texto, nominales, tipo = 'montos', sinCasos = false } = Astro.props;
+const nombre = href.split('/').pop();
+---
+<p class="descarga">
+  <a href={href} download={nombre}>{texto}</a>
+  <span class="cuenta">
+    CSV · UTF-8 ·
+    {tipo === 'montos' && <>{rotuloNominales(nominales)} (columna <code>unidad_monto</code>: <code>ARS_nominales</code>).</>}
+    {tipo === 'marcas' && <>Los montos que cita el texto de la columna <code>calculo</code> están en pesos nominales (pesos corrientes, sin ajuste por inflación); este archivo no tiene columna de monto.</>}
+    {tipo === 'conteos' && <>Son conteos de pares de cortes, sin columna de monto; los importes que se comparan están en pesos nominales (pesos corrientes, sin ajuste por inflación).</>}
+    Fuente: Portal de Transparencia de la Provincia de Córdoba.{sinCasos && ' Sin casos en este corte: el archivo trae solo el encabezado.'}
+  </span>
+</p>

@@ -3,7 +3,7 @@
 // varias filas del mismo programa; cada fila enlaza acá. El detalle de PD va junto a su fila (Filas.astro).
 import Marca from './Marca.astro';
 import { rutaFicha } from './rutas';
-import { clavePrograma, mesDeCorte, nombreCriterio, plural } from '../../modulos/gastos/marcas.mjs';
+import { clavePrograma, idEn, mesDeCorte, nombreCriterio, plural } from '../../modulos/gastos/marcas.mjs';
 import { formatoDimension } from '../../modulos/gastos/modelo.mjs';
 
 interface Props { vista: any; filas: any[]; dimension: string }
@@ -36,13 +36,9 @@ const unPrograma = dimension === 'programas';
   {programas.map((p) => (
     <div class="marca-programa">
       {!unPrograma && (
-        <h3>
-          {p.items[0].programa.slug
-            ? <a href={rutaFicha(vista.ejercicio, vista.tipo, 'programas', p.items[0].programa.slug)}>{formatoDimension(p.items[0].programa.nombre)}</a>
-            : formatoDimension(p.items[0].programa.nombre)}
-        </h3>
+        <h3><a href={rutaFicha(vista.ejercicio, vista.tipo, 'programas', p.items[0].programa.slug)}>{formatoDimension(p.items[0].programa.nombre)}</a></h3>
       )}
-      {p.items.map((it) => <Marca item={it} umbral={mk.umbral} />)}
+      {p.items.map((it) => <Marca item={it} umbral={mk.umbral} id={idEn(it, dimension)} abierto={unPrograma} />)}
     </div>
   ))}
   {!hay && <p class="sin-marcas">Sin marcas registradas en esta ficha para este corte.</p>}

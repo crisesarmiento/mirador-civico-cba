@@ -29,7 +29,7 @@ Fuentes oficiales (ZIP/XLSX, descarga manual)
 Python: ingest-official  ──►  data/processed/  (DuckDB, Parquet, CSV, validacion.json)
         │
         ▼
-Python: export del sitio  ──►  site/src/data/*.json   (generado; ver §4)
+Python: export del sitio  ──►  site/src/data/*.json y site/public/gastos/descargas/*.csv (ver §4)
         │
         ▼
 Astro (astro build)       ──►  site/dist/   (HTML + CSS + CSV; JS mínimo)
@@ -50,6 +50,7 @@ Estructura propuesta del repo (se confirma en el issue del paso 1):
 | `data/raw/`, `data/processed/` | Entrada oficial y salida del pipeline. | El pipeline |
 | `site/` | Proyecto Astro (se agrega en el paso 1). Mientras dura la migración, `web/` sigue publicado. | Código, con revisión |
 | `site/src/data/` | **Datos generados por el pipeline.** Solo lectura para todo lo demás. | Solo el pipeline |
+| `site/public/gastos/descargas/` | **CSV de Gastos generados por el pipeline.** Astro los copia tal cual a `dist/`. | Solo el pipeline |
 | `site/src/content/` | **Texto editorial** (blog, glosario, metodología, preguntas frecuentes). | Editores, vía Decap |
 | `.github/` | Workflows, CODEOWNERS. | Solo el dueño del repo |
 
@@ -59,7 +60,7 @@ Principios:
 
 1. **Todo lo que se lee sin JavaScript viene en el HTML.** Las listas, las fichas, las marcas y los límites se generan en el build. Los filtros son enlaces o formularios hacia páginas ya generadas.
 2. **Cero JavaScript por defecto.** Astro no envía JS si no se pide. Cualquier mejora con JS es una isla chica que entra en el tope de 30 KB.
-3. **Los números se calculan una sola vez**, en el pipeline, y Astro los muestra. No se recalcula nada en el navegador. El paso 5a tiene una excepción acotada y aprobada en el build, con condiciones estrictas (ver §4, punto 5).
+3. **Los números se calculan en el pipeline**, y Astro los muestra. No se recalcula nada en el navegador. Desde 5c solo queda en el build el porcentaje de ejecución por fila (U9; ver §4, punto 5).
 4. **Nada depende de un proveedor** (ver §10).
 
 ## 3. Plan de migración en pasos chicos
@@ -98,12 +99,11 @@ La analítica no está en el plan. Si alguna vez se decide, tiene que ser sin co
    - Cada valor lleva su fuente: archivo, fila y página oficial, más la fecha de verificación. Si es un cálculo, lleva la fórmula.
    - No se escribe ningún campo de persona ni CUIT de persona física.
    - Para las marcas de Gastos (paso 5b), el mismo comando genera `gastos-marcas.json`. La regla, el cálculo, el corte y las referencias a todas las filas del programa o a la fila marcada salen del pipeline. El umbral de ejecución se publica en `umbral_e2`; Astro asocia por clave y muestra los valores ya exportados.
+   - En el paso 5c, DuckDB calcula los seis totales de `gastos-totales.json` por tipo y ejercicio en la vista del último corte: ignora nulos y mantiene el total nulo si no se informó ningún monto. Astro muestra «Sin dato» en ese caso. El mismo export genera los CSV versionados de filas, marcas, totales e indicador; ver el [formato y las rutas en el README](../README.md#compilar-el-sitio-astro).
 4. **Contrato.** Astro lee esos archivos con colecciones de contenido y un esquema Zod. El build falla si falta una fuente, una fecha o la fórmula de un cálculo, o si el formato del dato no cumple el contrato. También rechaza campos de persona y CUIT de prefijos 20, 23, 24 y 27 con o sin guiones. La única excepción al patrón numérico es un entero seguro en un campo monetario explícito del contrato; no se aplica a CUIT escritos como texto, claves de persona ni a otros campos numéricos. El [README](../README.md#compilar-el-sitio-astro) describe los campos y cómo probar el contrato.
-5. **Build.** Astro genera una página por vista, por ejercicio y por caso. En general no se hacen cálculos en el build. El paso 5a ([#47](https://github.com/crisesarmiento/mirador-civico-cba/issues/47)) tiene una **excepción acotada**, aprobada por Cristian el 23/12/2026 porque el export del paso 4 no trae totales, con estas condiciones:
-   - **Alcance.** Cubre **solo** sumas exactas de centavos enteros (\`BigInt\`) dentro del mismo \`(tipo, ejercicio)\`, sobre el último corte exportado, y el porcentaje de ejecución por fila (\`U9\`, devengado / vigente, 1 decimal truncado). No se suman nulos; si no se informó ningún monto, el total es nulo y se muestra «Sin dato». Si falta un monto de la razón o el vigente es cero, no se muestra porcentaje. Las fichas no suman montos por entidad. La excepción está **siempre** respaldada por un test de paridad al centavo: \`site/tests/gastos.test.mjs\` compara el HTML generado con \`web/data/gastos.json\`, y \`pytest\` (\`test_totales_contra_sql_de_la_vista\`) compara ese export con \`v_agregado_ultimo_corte\` en DuckDB.
-   - **Prohibido** extender esta excepción a las anomalías (\`PD\`, \`E1\`, \`E2\` del paso 5b), a cruces entre cortes o a lógica de negocio nueva: todo eso se calcula 100 % en Python/DuckDB.
-   - **Revisión.** Si \`export_site.py\` se modifica en el paso 5b o 5c, se evalúa mover los 6 totales al export y retirar la excepción.
-   - **Programas.** En AC 2026 hay 321 fichas de programa con clave \`(jurisdicción, programa)\` frente a 317 textos distintos; es correcto para el dominio, porque un mismo programa puede repetirse en distintas jurisdicciones o con distinto texto. Los slugs basados en el nombre son un caso borde a resolver en el paso 5c (enlaces permanentes): si la fuente renombra un programa, cambia su URL.
+5. **Build.** Astro genera las vistas, las fichas y el indicador y muestra los totales del export. Las fichas no suman montos por entidad. `site/tests/gastos.test.mjs` compara los totales exportados y el HTML con `web/data/gastos.json`; `test_totales_contra_sql_de_la_vista` los contrasta con `v_agregado_ultimo_corte`.
+   - **Única excepción de 5a que queda:** el porcentaje U9 por fila. Es una derivación de presentación con los dos montos ya exportados: devengado / vigente, truncado a 1 decimal con enteros exactos. No es una agregación ni un indicador nuevo; si falta un monto o el vigente es cero, no se muestra porcentaje. Las marcas y las comparaciones entre cortes se calculan en el pipeline.
+   - **Programas.** En AC 2026 hay 321 fichas `(jurisdicción, programa)` frente a 317 textos distintos. Desde 5c, la URL usa el código de jurisdicción y el prefijo de tres dígitos de programa, no el texto del nombre. Si falta un código identificable, la alternativa es `slug-` más ocho dígitos hexadecimales del SHA-256 de la pareja `(jurisdicción, texto de programa)`. En esa alternativa un cambio en el texto cambia la URL; si dos fichas de una misma vista resolvieran al mismo slug, el build falla.
 6. **Actualizar datos.** Se corre el pipeline y el cambio llega como PR, con el diff de filas y de totales por año y los casos que entran y salen. Lo revisa el dueño de producto y lo aprueba Cristian.
 7. **Correcciones.** Si un número está mal, se corrige el pipeline o la fuente, nunca el número. Cada corrección queda en un changelog público con la fecha.
 
@@ -114,7 +114,7 @@ La analítica no está en el plan. Si alguna vez se decide, tiene que ser sin co
 - **Acumulados que bajan entre cortes:** se conserva el conteo histórico de **96 de 16 202 pares** al comparar devengados redondeados al peso. El export también reporta **97** bajas al centavo y **3** pares a los que les falta el devengado en uno de los dos cortes (ver [`desvios.md`](desvios.md)). Se reporta, no se corrige ni se oculta.
 - **No se comparan años** entre sí sin aviso.
 
-El pipeline y `site/src/data/` son lo único que puede escribir datos. `site/src/data/` nunca se edita a mano ni con el CMS.
+Solo el pipeline escribe en `site/src/data/` y `site/public/gastos/descargas/`; nunca se editan a mano ni con el CMS.
 
 ## 5. Datos de prueba
 

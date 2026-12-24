@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
-  armarGastos, formatoDimension, formatoFecha, formatoMonto, formatoPorcentaje,
+  armarGastos, formatoDimension, formatoFecha, formatoMonto, formatoPorcentaje, slugPrograma,
 } from '../src/modulos/gastos/modelo.mjs';
 
 const leer = (ruta) => readFileSync(new URL(ruta, import.meta.url), 'utf8');
 const web = JSON.parse(leer('../../web/data/gastos.json'));
 const gastos = JSON.parse(leer('../src/data/gastos.json'));
 const meta = JSON.parse(leer('../src/data/gastos-meta.json'));
+const totales = JSON.parse(leer('../src/data/gastos-totales.json'));
 const campos = {
   presupuestoVigenteCentavos: 'presupuesto_vigente',
   compromisoCentavos: 'compromiso',
@@ -43,12 +44,14 @@ test('Gastos: HTML del último corte y totales coinciden al centavo con web/ en 
       assert.equal(cortes.size, 1);
       const corte = [...cortes][0].split('-').reverse().join('/');
       const pagina = html(vista);
+      const registro = totales.find((t) => t.tipo === tipo && t.ejercicio === ejercicio);
       assert.ok(pagina.includes(corte), vista);
       assert.ok(pagina.includes(`data-filas="${filas.length}"`), vista);
       for (const [campo, columna] of Object.entries(campos)) {
         const nodo = pagina.match(new RegExp(`<[^>]+\\bdata-monto="${campo}"[^>]*>([^<]*)<`));
         assert.ok(nodo, `${vista}: falta ${campo}`);
         const esperado = sumaWeb(filas, columna);
+        assert.equal(String(registro[campo]), esperado, `${vista}: export de ${campo}`);
         assert.ok(nodo[0].includes(`data-centavos="${esperado}"`), `${vista}: ${campo}`);
         const texto = nodo[1].trim();
         if (esperado === 'null') assert.equal(texto, 'Sin dato');
@@ -121,6 +124,12 @@ function filaPrueba(cambios = {}) {
   };
 }
 
+const totalPrueba = (cambios = {}) => ({
+  tipo: 'AC', ejercicio: 2026, fecha: '2026-06-30',
+  presupuestoVigenteCentavos: 0, compromisoCentavos: null, devengadoCentavos: null, pagadoCentavos: null,
+  ...cambios,
+});
+
 test('Gastos: conserva filas con nulos, ceros y negativos; no mezcla cortes dentro de una vista', () => {
   const filas = [
     filaPrueba(),
@@ -128,27 +137,34 @@ test('Gastos: conserva filas con nulos, ceros y negativos; no mezcla cortes dent
     filaPrueba({ tipo: 'EMAEE', presupuestoVigenteCentavos: 50 }),
     filaPrueba({ ejercicio: 2025, fecha: '2025-12-31', presupuestoVigenteCentavos: 100 }),
   ];
-  const { vistas } = armarGastos(filas, meta);
+  const registros = [
+    totalPrueba({ presupuestoVigenteCentavos: 200, compromisoCentavos: -66, devengadoCentavos: -300 }),
+    totalPrueba({ tipo: 'EMAEE', presupuestoVigenteCentavos: 50 }),
+    totalPrueba({ ejercicio: 2025, fecha: '2025-12-31', presupuestoVigenteCentavos: 100 }),
+  ];
+  const { vistas } = armarGastos(filas, meta, registros);
   const ac26 = vistas.find(({ tipo, ejercicio }) => tipo === 'AC' && ejercicio === 2026);
   assert.equal(vistas.length, 3);
   assert.equal(ac26.filas.length, 2);
   assert.deepEqual(ac26.totales, {
-    presupuestoVigenteCentavos: 200n, compromisoCentavos: -66n, devengadoCentavos: -300n, pagadoCentavos: null,
+    presupuestoVigenteCentavos: 200, compromisoCentavos: -66, devengadoCentavos: -300, pagadoCentavos: null,
   });
-  assert.throws(() => armarGastos([filaPrueba(), filaPrueba({ fecha: '2026-03-31' })], meta), /corte/i);
+  assert.throws(() => armarGastos([filaPrueba(), filaPrueba({ fecha: '2026-03-31' })], meta, [totalPrueba()]), /corte/i);
+  assert.throws(() => armarGastos(filas, meta, registros.slice(1)), /totales/i);
+  assert.throws(() => armarGastos([filaPrueba()], meta, [totalPrueba({ fecha: '2026-03-31' })]), /total.*corte/i);
 });
 
 test('Gastos: slugs únicos y estables con dimensiones vacías, nombres largos y programas repetidos', () => {
   const filas = [
     filaPrueba(),
-    filaPrueba({ programa: '001 - Pruebá' }),
+    filaPrueba({ programa: '002 - Pruebá' }),
     filaPrueba({ jurisdiccion_codigo: '102' }),
     filaPrueba({ jurisdiccion_codigo: null, partida_principal: null, programa: null }),
-    filaPrueba({ programa: '001 - ' + 'a'.repeat(400) }),
-    filaPrueba({ programa: '001 - ' + 'a'.repeat(400) + 'b' }),
+    filaPrueba({ programa: 'a'.repeat(400) }),
+    filaPrueba({ programa: 'a'.repeat(400) + 'b' }),
   ];
   const comprobar = (entrada) => {
-    const { vistas: [{ entidades }] } = armarGastos(entrada, meta);
+    const { vistas: [{ entidades }] } = armarGastos(entrada, meta, [totalPrueba()]);
     return Object.fromEntries(Object.entries(entidades).map(([categoria, fichas]) => {
       const slugs = fichas.map(({ slug }) => slug);
       assert.equal(slugs.length, new Set(slugs).size, categoria);
@@ -161,7 +177,13 @@ test('Gastos: slugs únicos y estables con dimensiones vacías, nombres largos y
   assert.equal(slugs.jurisdicciones.length, 3);
   assert.equal(slugs.partidas.length, 2);
   assert.deepEqual(comprobar([...filas].reverse()), slugs);
-  for (const vista of armarGastos(gastos, meta).vistas) {
+  assert.equal(slugPrograma('101', '001 - Prueba'), '101-001');
+  assert.equal(slugPrograma('101', '001 - Nombre cambiado'), '101-001');
+  assert.notEqual(slugPrograma('102', '001 - Prueba'), '101-001');
+  assert.match(slugPrograma(null, '001 - Prueba'), /^slug-[a-f0-9]{8}$/);
+  assert.match(slugPrograma('101', 'Prueba sin código'), /^slug-[a-f0-9]{8}$/);
+  assert.throws(() => comprobar([filaPrueba(), filaPrueba({ programa: '001 - Otro texto en el mismo corte' })]), /colisión/i);
+  for (const vista of armarGastos(gastos, meta, totales).vistas) {
     for (const fichas of Object.values(vista.entidades)) {
       assert.equal(new Set(fichas.map(({ slug }) => slug)).size, fichas.length);
     }

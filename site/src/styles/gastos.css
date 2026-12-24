@@ -120,3 +120,13 @@ code { font-size: 0.875rem; overflow-wrap: anywhere; }
 @media (forced-colors: active) {
   .mk > summary, .casos > summary, .formula-marca > summary, .det { border-color: CanvasText; }
 }
+
+/* ---- Descargas CSV y enlaces permanentes (paso 5c) ---- */
+.descarga { margin: 0 0 0.75rem; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.descarga a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; font-weight: 700; overflow-wrap: anywhere; }
+.descarga .cuenta { font-size: 0.875rem; }
+.permalink a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.bloque > p > .ver, .bloque .ver { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; font-weight: 700; overflow-wrap: anywhere; }
+/* El caso al que apunta el enlace se distingue sin color: contorno grueso */
+.mk:target > summary, .fila:target { outline: 3px solid var(--foco); outline-offset: 2px; }
+.mk, .fila { scroll-margin-top: 1rem; }

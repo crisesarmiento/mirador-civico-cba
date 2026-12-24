@@ -5,6 +5,7 @@ import { lstat, readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { CAMPOS_MONETARIOS, contieneCuitPersonaFisica, escanearPrivacidad } from './lib/privacidad';
+import { validarDescargasGastos } from './lib/descargas-gastos';
 
 // Contrato de la colección `datos` (guía Astro, paso 3).
 const urlHttp = z.string().refine((s) => {
@@ -38,6 +39,12 @@ export const datoSchema = datoBase.superRefine(exigeFormula);
 
 // Fila de Gastos (AC / EMAEE): todos los campos obligatorios; dimensiones y montos admiten null.
 const centavos = z.number().int().safe().nullable();
+const montosGastos = {
+  presupuestoVigenteCentavos: centavos,
+  compromisoCentavos: centavos,
+  devengadoCentavos: centavos,
+  pagadoCentavos: centavos,
+};
 const dimension = z.string().trim().min(1).nullable();
 const gastoBase = z
   .object({
@@ -50,15 +57,20 @@ const gastoBase = z
     finalidad: dimension,
     funcion: dimension,
     unidad_monto: z.literal('centavos'),
-    presupuestoVigenteCentavos: centavos,
-    compromisoCentavos: centavos,
-    devengadoCentavos: centavos,
-    pagadoCentavos: centavos,
+    ...montosGastos,
     ...comunes,
     ...calculo,
   })
   .strict();
 export const gastoSchema = gastoBase.superRefine(exigeFormula);
+
+const totalesSchema = gastoBase.pick({ tipo: true, ejercicio: true, unidad_monto: true }).extend({
+  indicador: z.literal('totales-gastos'),
+  ...montosGastos,
+  ...comunes,
+  esCalculo: z.literal(true),
+  formula: z.string().trim().min(1),
+});
 
 // Metadatos del indicador de acumulados devengados: siempre un cálculo, con fórmula.
 const metadataBase = z
@@ -148,7 +160,7 @@ const CLAVES_META = propias(metadataBase.shape);
   }
 }
 
-export const registroSchema = z.union([datoSchema, gastoSchema, metadataSchema, marcasSchema]);
+export const registroSchema = z.union([datoSchema, gastoSchema, metadataSchema, marcasSchema, totalesSchema]);
 
 // Elige la variante por presencia de campos propios (no por valores) para diagnosticar contra una sola.
 export function validarRegistro(r: unknown) {
@@ -157,6 +169,7 @@ export function validarRegistro(r: unknown) {
     if (('indicador' in r && r.indicador === 'marcas-gastos') || 'marcas' in r || 'umbral_e2' in r) {
       return marcasSchema.safeParse(r);
     }
+    if ('indicador' in r && r.indicador === 'totales-gastos') return totalesSchema.safeParse(r);
     if (claves.some((k) => CLAVES_META.includes(k))) return metadataSchema.safeParse(r);
     if (claves.some((k) => CLAVES_GASTO.includes(k))) return gastoSchema.safeParse(r);
   }
@@ -198,6 +211,7 @@ async function listar(dir: string, base: string, out: string[], errores: string[
 const datosLoader: Loader = {
   name: 'datos-json',
   async load({ store, config, generateDigest }) {
+    await validarDescargasGastos(fileURLToPath(new URL('./gastos/descargas/', config.publicDir)));
     const base = fileURLToPath(new URL('./data', config.srcDir));
     store.clear();
     let st;

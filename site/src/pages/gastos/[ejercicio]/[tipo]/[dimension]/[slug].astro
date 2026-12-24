@@ -2,11 +2,12 @@
 import Base from '../../../../../layouts/Base.astro';
 import Migas from '../../../../../components/gastos/Migas.astro';
 import Procedencia from '../../../../../components/gastos/Procedencia.astro';
+import Descarga from '../../../../../components/gastos/Descarga.astro';
 import Filas from '../../../../../components/gastos/Filas.astro';
 import MarcasFicha from '../../../../../components/gastos/MarcasFicha.astro';
 import { obtenerGastos } from '../../../../../modulos/gastos/datos';
 import { formatoDimension } from '../../../../../modulos/gastos/modelo.mjs';
-import { rutaInicio, rutaGastos, rutaEjercicio, rutaTipo, rutaLista, contar, jurisdiccionDe, DIMENSIONES, DIMENSION_CLAVES } from '../../../../../components/gastos/rutas';
+import { rutaInicio, rutaGastos, rutaEjercicio, rutaTipo, rutaLista, rutaCsvGastos, contar, jurisdiccionDe, DIMENSIONES, DIMENSION_CLAVES } from '../../../../../components/gastos/rutas';
 import '../../../../../styles/gastos.css';
 
 export async function getStaticPaths() {
@@ -46,10 +47,12 @@ const fuentes = entidad.fuentes?.length ? entidad.fuentes : vista.fuentes;
       El porcentaje de ejecución es devengado sobre presupuesto vigente, truncado a 1 decimal.
       El origen de cada fila es la línea del CSV procesado, no la del archivo original.
     </p>
+    <Descarga href={rutaCsvGastos(vista)} nominales={nominales}
+      texto={`Descargar CSV de la vista completa: ${vista.nombre} ${vista.ejercicio} (todas las filas del corte, no solo esta ficha)`} />
     <MarcasFicha vista={vista} filas={entidad.filas} dimension={dim} />
     <section class="bloque" aria-labelledby="filas-titulo">
       <h2 id="filas-titulo">Filas</h2>
-      <Filas filas={entidad.filas} vista={vista} />
+      <Filas filas={entidad.filas} vista={vista} dimension={dim} />
     </section>
   </article>
 </Base>

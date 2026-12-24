@@ -2,9 +2,10 @@
 import Base from '../../../../../layouts/Base.astro';
 import Migas from '../../../../../components/gastos/Migas.astro';
 import Procedencia from '../../../../../components/gastos/Procedencia.astro';
+import Descarga from '../../../../../components/gastos/Descarga.astro';
 import Entidades from '../../../../../components/gastos/Entidades.astro';
 import { obtenerGastos } from '../../../../../modulos/gastos/datos';
-import { rutaInicio, rutaGastos, rutaEjercicio, rutaTipo, contar, DIMENSIONES, DIMENSION_CLAVES } from '../../../../../components/gastos/rutas';
+import { rutaInicio, rutaGastos, rutaEjercicio, rutaTipo, rutaCsvGastos, contar, DIMENSIONES, DIMENSION_CLAVES } from '../../../../../components/gastos/rutas';
 import '../../../../../styles/gastos.css';
 
 export async function getStaticPaths() {
@@ -32,6 +33,8 @@ const titulo = DIMENSIONES[dim].titulo;
     <h1>{titulo} · {vista.nombre} · Ejercicio {vista.ejercicio}</h1>
     <Procedencia corte={vista.corte} fuentes={vista.fuentes} nominales={nominales} />
     <p class="conteo">Elementos: <span class="num" data-filas={String(contar(entidades))}>{contar(entidades)}</span></p>
+    <Descarga href={rutaCsvGastos(vista)} nominales={nominales}
+      texto={`Descargar CSV de la vista completa: ${vista.nombre} ${vista.ejercicio} (todas las filas del corte, no solo esta lista)`} />
     <Entidades ejercicio={vista.ejercicio} tipo={vista.tipo} dimension={dim} entidades={entidades} vista={vista} />
   </article>
 </Base>

@@ -143,6 +143,14 @@ ok('Gastos con nulos, EMAEE, montos con forma de CUIT en campos monetarios, meta
   ],
   'm.json': meta(),
   'marcas.json': { indicador: 'marcas-gastos', umbral_e2: 50, marcas: [] },
+  'totales.json': ['AC', 'EMAEE'].map((tipo) => ({
+    tipo, ejercicio: 2026, indicador: 'totales-gastos', unidad_monto: 'centavos',
+    presupuestoVigenteCentavos: tipo === 'AC' ? 20000000201 : 100,
+    compromisoCentavos: tipo === 'AC' ? 24000000101 : 50,
+    devengadoCentavos: tipo === 'AC' ? 23000000081 : 40,
+    pagadoCentavos: tipo === 'AC' ? 27000000061 : 30,
+    ...comunes(), esCalculo: true, formula: 'Suma de prueba.',
+  })),
   'l.json': [legacy(), { ...legacy(), montoCentavos: 20000000001 }],
 });
 
