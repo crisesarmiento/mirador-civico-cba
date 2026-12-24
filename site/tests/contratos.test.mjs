@@ -43,7 +43,7 @@ before(() => { root = mkdtempSync(join(tmpdir(), 'mirador-contratos-')); });
 after(() => { if (root) rmSync(root, { recursive: true, force: true }); });
 
 // files: null => sin src/data; {} => vacía; {nombre: texto|objeto}.
-function build(files) {
+function build(files, descargas = {}) {
   const dir = join(root, `caso-${++n}`);
   mkdirSync(dir);
   for (const f of ['astro.config.mjs', 'package.json', 'package-lock.json']) {
@@ -62,12 +62,38 @@ function build(files) {
       writeFileSync(join(dir, 'src', 'data', nombre), typeof v === 'string' ? v : JSON.stringify(v));
     }
   }
+  for (const [nombre, texto] of Object.entries(descargas)) {
+    const carpeta = join(dir, 'public/gastos/descargas');
+    mkdirSync(carpeta, { recursive: true });
+    writeFileSync(join(carpeta, nombre), texto);
+  }
   const r = spawnSync(process.execPath, [join(SITE, 'node_modules', 'astro', 'bin', 'astro.mjs'), 'build'], {
     cwd: dir, encoding: 'utf8', timeout: 120_000,
     env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', CI: '1', NO_COLOR: '1' },
   });
   return { status: r.status, signal: r.signal, out: `${r.stdout ?? ''}\n${r.stderr ?? ''}`, dir };
 }
+
+test('Descargas de Gastos: mismo bloqueo de privacidad en el build y montos decimales acotados', () => {
+  const r = build(null, {
+    'gastos-ac-2024.csv': 'presupuesto_vigente_pesos,unidad_monto\n-20000000000.01,ARS_nominales\n',
+    'gastos-ac-2025.csv': `presupuesto_vigente_pesos,unidad_monto\n${cuitInv(23, 0)},ARS_nominales\n`,
+  });
+  assert.notEqual(r.status, 0);
+  assert.match(r.out, /archivo 2: registro 1: monto sin formato o unidad válidos/);
+  assert.doesNotMatch(r.out, /archivo 1:/);
+  assert.ok(!r.out.includes(cuitInv(23, 0)));
+  const campo = build(null, { 'marcas-ac-2024.csv': 'tipo,numeroDni\nAC,\n' });
+  assert.notEqual(campo.status, 0);
+  assert.match(campo.out, /campo de persona o CUIT de persona física en el encabezado/);
+  for (const [i, prefijo] of [20, 23, 24, 27].entries()) {
+    const valor = i % 2 ? conGuiones(cuitInv(prefijo, 0)) : cuitInv(prefijo, 0);
+    const texto = build(null, { 'marcas-ac-2024.csv': `tipo,calculo\nAC,"prueba,\n${valor}"\n` });
+    assert.notEqual(texto.status, 0);
+    assert.match(texto.out, /registro 1: CUIT de persona física/);
+    assert.ok(!texto.out.includes(valor));
+  }
+});
 
 function ok(nombre, files) {
   test(`válido: ${nombre}`, () => {
@@ -177,6 +203,11 @@ test('Gastos: detalle de programa con umbral del export, dos corridas y fallback
       paresConBaja: 0, paresConBajaAlCentavo: 0, valoresNominales: 'Pesos corrientes, sin ajuste por inflación',
       fuente: { ...filas[0].fuente, archivo: 'fixture.csv' }, esCalculo: true, formula: 'Fórmula de prueba.',
     },
+    'gastos-totales.json': [{
+      ...comunesGasto, indicador: 'totales-gastos', tipo: 'AC', ejercicio: 2024, unidad_monto: 'centavos',
+      presupuestoVigenteCentavos: 100000, devengadoCentavos: 2, compromisoCentavos: null, pagadoCentavos: null,
+      fuente: { ...filas[0].fuente, archivo: 'fixture.csv' }, esCalculo: true, formula: 'Suma de prueba.',
+    }],
     'gastos-marcas.json': {
       ...marcasPrueba([
         { ...comunMarca, id: 'E2', clave: 'AC|2024|001|101 - Fixture', calculo: e2, filasPrograma: 2,

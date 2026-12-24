@@ -19,6 +19,23 @@ export const rutaLista = (e: number | string, tipo: string, d: string) =>
 export const rutaFicha = (e: number | string, tipo: string, d: string, slug: string) =>
   `${raiz}/gastos/${e}/${tipo.toLowerCase()}/${d}/${slug}/`;
 
+export const rutaEpec = () => `${raiz}/empresas-publicas/epec/`;
+
+// Descargas CSV (generadas por export_site.py, fuera del peso de las páginas) e indicador.
+export const rutaDescargas = (nombre: string) => `${raiz}/gastos/descargas/${nombre}`;
+const sufijo = (v: { tipo: string; ejercicio: number | string }) => `${v.tipo.toLowerCase()}-${v.ejercicio}`;
+export const rutaCsvGastos = (v: { tipo: string; ejercicio: number | string }) => rutaDescargas(`gastos-${sufijo(v)}.csv`);
+export const rutaCsvMarcas = (v: { tipo: string; ejercicio: number | string }) => rutaDescargas(`marcas-${sufijo(v)}.csv`);
+export const rutaCsvTotales = () => rutaDescargas('totales.csv');
+export const rutaCsvAcumulados = () => rutaDescargas('acumulados-devengado.csv');
+export const rutaIndicador = () => `${raiz}/gastos/indicadores/acumulados-devengado/`;
+
+/** Enlace permanente de un caso: ficha de su programa + ancla determinista (#e1, #e2, #pd-<hash>). */
+export const rutaMarca = (item: any): string => {
+  const [tipo, ejercicio] = String(item.marca.clave).split('|');
+  return `${rutaFicha(ejercicio, tipo, 'programas', item.programa.slug)}#${item.ancla}`;
+};
+
 // Cantidad: acepta lista de filas o un número ya contado.
 export const contar = (x: unknown): number => (Array.isArray(x) ? x.length : Number(x) || 0);
 
@@ -36,3 +53,6 @@ export const jurisdiccionDe = (vista: any, entidad: any): string => {
   const hallada = vista.entidades.jurisdicciones.find((j: any) => j.nombre === c || String(j.nombre).startsWith(`${c} · `));
   return hallada ? hallada.nombre : c;
 };
+
+/** Entero con puntos de miles: 16202 -> «16.202». */
+export const conMiles = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');

@@ -111,6 +111,12 @@ function slugConSufijo(amigable, clave) {
 // Un código ya en minúsculas y alfanumérico es su propio slug; cualquier otro lleva sufijo.
 const slugDeCodigo = (codigo) => (codigo === null ? 'sin-dato' : /^[a-z0-9]{1,80}$/.test(codigo) ? codigo : slugConSufijo(codigo, codigo));
 
+export function slugPrograma(jurisdiccion, programa) {
+  const codigo = /^([0-9]{3})(?:\s+-\s+|$)/.exec(programa ?? '')?.[1];
+  if (jurisdiccion && codigo) return `${slugDeCodigo(jurisdiccion)}-${codigo}`;
+  return `slug-${hash(JSON.stringify([jurisdiccion, programa])).slice(0, 8)}`;
+}
+
 // ---------- Armado ----------
 
 const fuenteDe = (f) => ({ archivo: f.fuente.archivo, paginaOficial: f.fuente.paginaOficial, fechaVerificacion: f.fechaVerificacion });
@@ -145,29 +151,14 @@ function entidades(filas, identidad) {
   return lista.map((g) => ({ slug: g.slug, nombre: g.nombre, filas: g.filas, fuentes: fuentesUnicas(g.filas) }));
 }
 
-function totales(filas) {
-  const out = {};
-  for (const k of MONTOS) {
-    let suma = 0n;
-    let hay = false;
-    for (const f of filas) {
-      const v = f[k];
-      if (v === null || v === undefined) continue;
-      suma += BigInt(v);
-      hay = true;
-    }
-    out[k] = hay ? suma : null;
-  }
-  return out;
-}
-
 /**
  * filas: filas de Gastos validadas (shape original, con fuente.fila).
  * meta: registro gastos-meta. Sin metadatos no se publican vistas (no hay datos "de verdad" sin su aclaración).
+ * totalesExportados: registros de totales validados, uno por vista y corte.
  * dimensiones: { jurisdicciones: [{ejercicio,codigo,nombre,tipo}], partidas: [{ejercicio,codigo,nombre,nivel}] },
  * opcional; si falta una entrada o su nombre está vacío, la etiqueta es el código.
  */
-export function armarGastos(filas, meta, dimensiones = {}) {
+export function armarGastos(filas, meta, totalesExportados = [], dimensiones = {}) {
   const nominales = meta?.valoresNominales;
   if (!Array.isArray(filas) || filas.length === 0 || typeof nominales !== 'string' || nominales.trim() === '') {
     return { nominales: '', vistas: [] };
@@ -182,12 +173,16 @@ export function armarGastos(filas, meta, dimensiones = {}) {
     if (!porVista.has(k)) porVista.set(k, []);
     porVista.get(k).push(f);
   }
+  const totalesPorVista = indexar(totalesExportados, ['tipo', 'ejercicio']);
+  if (totalesPorVista.size !== porVista.size) throw new Error('Gastos: los totales exportados no cubren las vistas.');
   const vistas = [...porVista.values()]
     .sort((a, b) => (a[0].tipo < b[0].tipo ? -1 : a[0].tipo > b[0].tipo ? 1 : a[0].ejercicio - b[0].ejercicio))
     .map((fs) => {
       const { tipo, ejercicio } = fs[0];
       const corte = fs[0].fecha;
       if (fs.some((f) => f.fecha !== corte)) throw new Error(`Gastos: ${tipo} ${ejercicio} mezcla cortes distintos.`);
+      const total = totalesPorVista.get(JSON.stringify([tipo, String(ejercicio)]));
+      if (!total || total.fecha !== corte) throw new Error(`Gastos: falta el total de ${tipo} ${ejercicio} para su corte.`);
       const porCodigo = (codigo, buscar) =>
         codigo === null
           ? { clave: '', vacia: 1, nombre: SIN_DATO, slug: 'sin-dato' }
@@ -199,15 +194,15 @@ export function armarGastos(filas, meta, dimensiones = {}) {
         corte,
         fuentes: fuentesUnicas(fs),
         filas: fs,
-        totales: totales(fs),
+        totales: Object.fromEntries(MONTOS.map((k) => [k, total[k]])),
         entidades: {
           jurisdicciones: entidades(fs, (f) => porCodigo(f.jurisdiccion_codigo, (c) => jurs.get(JSON.stringify([String(ejercicio), tipo, c])))),
-          // Un mismo código de programa se repite entre jurisdicciones: identidad = jurisdicción + texto completo.
+          // La agrupación conserva el dato de origen; la URL usa la identidad codificada.
           programas: entidades(fs, (f) => {
             const clave = JSON.stringify([f.jurisdiccion_codigo, f.programa]);
             return {
               clave, vacia: f.programa === null ? 1 : 0, nombre: formatoDimension(f.programa),
-              slug: slugConSufijo(`${f.jurisdiccion_codigo ?? 'sin-dato'}-${f.programa ?? 'sin-dato'}`, clave),
+              slug: slugPrograma(f.jurisdiccion_codigo, f.programa),
             };
           }),
           partidas: entidades(fs, (f) => porCodigo(f.partida_principal, (c) => parts.get(JSON.stringify([String(ejercicio), c])))),

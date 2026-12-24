@@ -36,8 +36,18 @@ export const claveFila = (f) =>
 export const clavePrograma = (f) => [f.tipo, f.ejercicio, f.jurisdiccion_codigo, f.programa].map(t).join('|');
 
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
-/** Ancla de navegación dentro de la propia ficha (id del <details>); no es una URL pública. */
-export const anclaMarca = (id, clave, linea) => `m-${id.toLowerCase()}-${hash(`${id}|${clave}|${linea ?? ''}`)}`;
+/**
+ * Anclas de un caso. Todas salen de la clave canónica, nunca de la línea del CSV ni de un índice.
+ *  - `ancla` (canónica, enlace permanente en la ficha de su programa): `pd-<hash de la clave>`, `e1`, `e2`.
+ *  - `local` (única en cualquier ficha): PD igual que la canónica; E1/E2 `e1-<hash>` / `e2-<hash>`,
+ *    porque una ficha de jurisdicción o de partida puede reunir varios programas.
+ */
+export const anclaCaso = (id, clave) => {
+  const h = hash(clave);
+  return id === 'PD' ? { ancla: `pd-${h}`, local: `pd-${h}` } : { ancla: id.toLowerCase(), local: `${id.toLowerCase()}-${h}` };
+};
+/** Id que lleva el caso dentro de la ficha que lo muestra: el canónico solo en la ficha de su programa. */
+export const idEn = (item, dimension) => (dimension === 'programas' ? item.ancla : item.anchor);
 export const anclaFila = (f) => `fila-${f.fuente?.fila}`;
 
 // ---------- Textos ----------
@@ -114,6 +124,7 @@ export function asociarMarcas(vistas, registro) {
     marcas: { umbral, cierre: String(v.corte).slice(5, 7) === '12', pd: [], e1: [], e2: [], filasE1: 0, filasE2: 0, porFila: {}, porPrograma: {} },
   }]));
   const usadas = new Set();
+  const anclas = new Map(); // `${vista}|${ancla local}` -> clave: dos claves distintas con el mismo hash se rechazan
 
   registro.marcas.forEach((m, i) => {
     const n = `marca ${i + 1}`;
@@ -144,13 +155,19 @@ export function asociarMarcas(vistas, registro) {
 
     const f0 = filas[0];
     const ficha = c.fichas.get(clavePrograma(f0))?.[0];
+    if (!ficha?.slug) fallar(`${n}: no hay una ficha de programa para publicar el caso.`);
+    const { ancla, local } = anclaCaso(m.id, m.clave);
+    const claveAncla = `${tipo}|${ejercicio}|${local}`;
+    if (anclas.has(claveAncla)) fallar(`${n}: el identificador ${local} ya lo usa otro caso (colisión de hash).`);
+    anclas.set(claveAncla, m.clave);
     const item = {
       id: m.id,
       marca: m,
       etiqueta: etiquetaMarca(m, umbral),
-      anchor: anclaMarca(m.id, m.clave, esPrograma ? '' : f0.fuente.fila),
+      ancla, // canónica: se combina con la ruta de la ficha del programa (ver rutaMarca en rutas.ts)
+      anchor: local, // id dentro de cualquier otra ficha (jurisdicción, partida)
       programa: {
-        slug: ficha?.slug ?? null,
+        slug: ficha.slug,
         nombre: typeof f0.programa === 'string' && f0.programa.trim() ? f0.programa : 'Sin dato',
         jurisdiccion: f0.jurisdiccion_codigo == null ? 'Sin dato' : (c.etiquetas.jur[f0.jurisdiccion_codigo] ?? String(f0.jurisdiccion_codigo)),
         filas: filas.length,

@@ -3,12 +3,13 @@ import Base from '../../layouts/Base.astro';
 import Migas from '../../components/gastos/Migas.astro';
 import Procedencia from '../../components/gastos/Procedencia.astro';
 import MarcasResumen from '../../components/gastos/MarcasResumen.astro';
+import Descarga from '../../components/gastos/Descarga.astro';
 import { NOTA_ANOMALIA } from '../../modulos/gastos/marcas.mjs';
 import { obtenerGastos } from '../../modulos/gastos/datos';
-import { rutaInicio, rutaEjercicio, rutaTipo, contar } from '../../components/gastos/rutas';
+import { rutaInicio, rutaEjercicio, rutaTipo, rutaCsvGastos, rutaCsvTotales, rutaCsvAcumulados, rutaIndicador, contar } from '../../components/gastos/rutas';
 import '../../styles/gastos.css';
 
-const { nominales, vistas } = await obtenerGastos();
+const { nominales, vistas, meta } = await obtenerGastos();
 const hayMarcas = vistas.some((v) => v.marcas.pd.length + v.marcas.e1.length + v.marcas.e2.length > 0);
 const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
 ---
@@ -25,6 +26,22 @@ const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
       <p>Cada vista resume sus marcas de dato, con el cálculo y la fuente de cada caso en su ficha. Las observaciones por programa se evalúan solo en cierres de diciembre.</p>
       <p class="nota">{NOTA_ANOMALIA}</p>
     )}
+    {meta && (
+      <section class="bloque" aria-labelledby="indicadores">
+        <h2 id="indicadores">Indicadores</h2>
+        <p><a class="ver" href={rutaIndicador()}>Acumulados de devengado que bajan entre cortes</a></p>
+        <p class="cuenta">Cuenta cuántas veces un acumulado bajó de un corte al siguiente. Incluye todos los cortes, no solo el último.</p>
+      </section>
+    )}
+    {vistas.length > 0 && (
+      <section class="bloque" aria-labelledby="descargas">
+        <h2 id="descargas">Descargas</h2>
+        <Descarga href={rutaCsvTotales()} nominales={nominales}
+          texto="Descargar CSV consolidado de totales (las seis vistas: un registro por tipo y ejercicio)" />
+        {meta && <Descarga href={rutaCsvAcumulados()} nominales={nominales} tipo="conteos" texto="Descargar CSV del indicador de acumulados de devengado" />}
+        <p class="cuenta">Cada vista tiene además su propio CSV de filas y de marcas, en su página.</p>
+      </section>
+    )}
     {ejercicios.map((e) => (
       <section class="bloque" aria-labelledby={`ej-${e}`}>
         <h2 id={`ej-${e}`}><a href={rutaEjercicio(e)}>Ejercicio {e}</a></h2>
@@ -34,7 +51,7 @@ const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
               <h3><a href={rutaTipo(v.ejercicio, v.tipo)}>{v.nombre}</a></h3>
               <p>Filas: <span class="num" data-filas={String(contar(v.filas))}>{contar(v.filas)}</span></p>
               <Procedencia corte={v.corte} fuentes={v.fuentes} nominales={nominales} />
-              <MarcasResumen vista={v} />
+              <MarcasResumen vista={v} nominales={nominales} />
             </li>
           ))}
         </ul>

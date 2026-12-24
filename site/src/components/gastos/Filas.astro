@@ -4,10 +4,10 @@
 // PD va junto a su fila; las marcas de programa enlazan al detalle único de la ficha.
 import Marca from './Marca.astro';
 import { formatoMonto, formatoPorcentaje, formatoDimension } from '../../modulos/gastos/modelo.mjs';
-import { anclaFila } from '../../modulos/gastos/marcas.mjs';
+import { anclaFila, idEn } from '../../modulos/gastos/marcas.mjs';
 
-interface Props { filas: any[]; vista?: any }
-const { filas, vista } = Astro.props;
+interface Props { filas: any[]; vista?: any; dimension?: string }
+const { filas, vista, dimension = '' } = Astro.props;
 const mk = vista?.marcas;
 const et = vista?.etiquetas ?? { jur: {}, part: {} };
 
@@ -47,11 +47,11 @@ const valor = (f: any, k: string) =>
           ))}
           <div class="monto"><dt>Ejecución (devengado / vigente)</dt><dd class="num">{formatoPorcentaje(f.devengadoCentavos, f.presupuestoVigenteCentavos)}</dd></div>
         </dl>
-        {marcas?.pd && <div class="marcas-fila"><Marca item={marcas.pd} umbral={mk.umbral} /></div>}
+        {marcas?.pd && <div class="marcas-fila"><Marca item={marcas.pd} umbral={mk.umbral} id={idEn(marcas.pd, dimension)} abierto={dimension === 'programas'} /></div>}
         {marcas && marcas.programa.length > 0 && (
           <ul class="marcas-fila enlaces-marca">
             {marcas.programa.map((it: any) => (
-              <li><a href={`#${it.anchor}`}><span class="sr-only">Ver el detalle de la marca: </span>{it.etiqueta}</a></li>
+              <li><a href={`#${idEn(it, dimension)}`}><span class="sr-only">Ver el detalle de la marca: </span>{it.etiqueta}</a></li>
             ))}
           </ul>
         )}

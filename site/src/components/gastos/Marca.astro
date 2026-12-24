@@ -6,14 +6,18 @@ import {
   ANCLAS, NOTA_ANOMALIA, NOTA_PD_PREFIJO, NOTA_PD_SUFIJO, URL_CRITERIOS, URL_ISSUES,
   archivosDe, criterioMarca, plural,
 } from '../../modulos/gastos/marcas.mjs';
+import { rutaMarca } from './rutas';
 
-interface Props { item: any; umbral: number }
-const { item, umbral } = Astro.props;
-const { marca, etiqueta, anchor, programa } = item;
+// `id`: identificador en la ficha que lo muestra (canónico solo en la ficha del programa).
+// `abierto`: en la ficha del programa el caso viene abierto, así el cálculo y la nota se leen sin JS ni clic.
+interface Props { item: any; umbral: number; id?: string; abierto?: boolean }
+const { item, umbral, id, abierto = false } = Astro.props;
+const { marca, etiqueta, programa } = item;
+const ancla = id ?? item.anchor;
 const esPrograma = marca.alcance === 'programa';
 const lineas: number[] = [...(marca.fuente?.filas ?? [])].sort((a, b) => a - b);
 ---
-<details class={`mk mk-${marca.id.toLowerCase()}`} id={anchor} data-id={marca.id}>
+<details class={`mk mk-${marca.id.toLowerCase()}`} id={ancla} data-id={marca.id} open={abierto}>
   <summary><span class="sr-only">Marca: </span><span aria-hidden="true">ⓘ </span>{etiqueta}</summary>
   <div class="det">
     {esPrograma && (
@@ -25,6 +29,7 @@ const lineas: number[] = [...(marca.fuente?.filas ?? [])].sort((a, b) => a - b);
     {marca.id === 'PD'
       ? <p class="nota">{NOTA_PD_PREFIJO} <span class="anomalia">{NOTA_ANOMALIA}</span> {NOTA_PD_SUFIJO}</p>
       : <p class="nota">{NOTA_ANOMALIA}</p>}
+    <p class="permalink"><a href={rutaMarca(item)}>Enlace permanente a este caso</a></p>
     <p>¿Algo no coincide? <a href={URL_ISSUES} rel="noopener noreferrer">Avisá en Issues</a></p>
     <p class="verificacion">Verificado el <time datetime={marca.fechaVerificacion}><span class="num">{formatoFecha(marca.fechaVerificacion)}</span></time>. Corte <time datetime={marca.corte}><span class="num">{formatoFecha(marca.corte)}</span></time>.</p>
     <details class="formula-marca">

@@ -111,20 +111,30 @@ def test_campos_exactos_y_totales_contra_recalculo_independiente(salida):
 
 
 def test_totales_contra_sql_de_la_vista(base_real, salida):
+    """gastos-totales.json (SUM de DuckDB) contra una consulta SQL independiente y contra gastos.json."""
+    totales = json.loads((salida / "gastos-totales.json").read_text(encoding="utf-8"))
     filas, _ = leer(salida)
     with duckdb.connect(str(base_real), read_only=True) as con:
         sql = con.execute("""
-            SELECT tipo, ejercicio, count(*),
+            SELECT tipo, ejercicio, max(fecha_corte),
                    sum(CAST(presupuesto_vigente * 100 AS HUGEINT)), sum(CAST(compromiso * 100 AS HUGEINT)),
                    sum(CAST(devengado * 100 AS HUGEINT)), sum(CAST(pagado * 100 AS HUGEINT))
             FROM v_agregado_ultimo_corte GROUP BY 1, 2 ORDER BY 1, 2""").fetchall()
-    grupos = defaultdict(lambda: [0, 0, 0, 0, 0])
-    for f in filas:
-        g = grupos[(f["tipo"], f["ejercicio"])]
-        g[0] += 1
-        for i, m in enumerate(MONTOS):
-            g[1 + i] += f[SALIDA_JSON[m]] or 0
-    assert [(t, e, *grupos[(t, e)]) for t, e, *_ in sql] == [tuple(x if x is not None else 0 for x in r) for r in sql]
+    assert len(totales) == len(sql) == 6
+    campos = tuple(SALIDA_JSON.values())
+    for t, (tipo, ejercicio, corte, *montos) in zip(totales, sql):
+        assert (t["tipo"], t["ejercicio"], t["fecha"]) == (tipo, ejercicio, corte.isoformat())
+        assert [t[c] for c in campos] == montos
+        propias = [f for f in filas if (f["tipo"], f["ejercicio"]) == (tipo, ejercicio)]
+        for c in campos:
+            vals = [f[c] for f in propias if f[c] is not None]
+            assert t[c] == (sum(vals) if vals else None)
+        assert t["indicador"] == "totales-gastos" and t["unidad_monto"] == "centavos" and t["esCalculo"] is True
+        assert t["fuente"]["archivo"] == "data/processed/hecho_agregado.csv"
+        assert t["fuente"]["fila"] == min(f["fuente"]["fila"] for f in propias)
+        assert t["fuente"]["paginaOficial"] == export_site.PAGINA_OFICIAL and t["formula"].strip()
+        assert all(t[c] is None or type(t[c]) is int and abs(t[c]) <= 2**53 - 1 for c in campos)
+    assert totales[3]["compromisoCentavos"] is None  # EMAEE: sin compromiso en ninguna fila
 
 
 def test_nulos_dimensiones_y_tipos(salida):
@@ -220,7 +230,18 @@ def test_determinista_y_sin_residuos(base_real, salida, tmp_path):
     marcas_versionado = RAIZ / "site" / "src" / "data" / "gastos-marcas.json"
     assert marcas_versionado.is_file(), f"Falta {marcas_versionado}: correr el export del paso 5b"
     assert marcas_versionado.read_bytes() == (out / "gastos-marcas.json").read_bytes()
-    assert sorted(p.name for p in out.iterdir()) == ["gastos-marcas.json", "gastos-meta.json", "gastos.json"]
+    assert (out / "gastos-totales.json").read_bytes() == (salida / "gastos-totales.json").read_bytes()
+    totales_versionado = RAIZ / "site" / "src" / "data" / "gastos-totales.json"
+    assert totales_versionado.is_file(), f"Falta {totales_versionado}: correr el export del paso 5c"
+    assert totales_versionado.read_bytes() == (out / "gastos-totales.json").read_bytes()
+    assert sorted(p.name for p in out.iterdir()) == [
+        "descargas", "gastos-marcas.json", "gastos-meta.json", "gastos-totales.json", "gastos.json"]
+    for csv_ in (out / "descargas").iterdir():
+        assert csv_.read_bytes() == (salida / "descargas" / csv_.name).read_bytes()
+        versionado_csv = RAIZ / "site" / "public" / "gastos" / "descargas" / csv_.name
+        assert versionado_csv.read_bytes() == csv_.read_bytes()
+    assert sorted(p.name for p in (out / "descargas").iterdir()) == sorted(
+        p.name for p in (RAIZ / "site" / "public" / "gastos" / "descargas").iterdir())
 
 
 def test_export_con_tz_cordoba_identico(base_real, salida, tmp_path):

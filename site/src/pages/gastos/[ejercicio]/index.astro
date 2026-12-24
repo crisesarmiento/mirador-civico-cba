@@ -1,9 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Migas from '../../../components/gastos/Migas.astro';
+import Descarga from '../../../components/gastos/Descarga.astro';
 import Procedencia from '../../../components/gastos/Procedencia.astro';
 import { obtenerGastos } from '../../../modulos/gastos/datos';
-import { rutaInicio, rutaGastos, rutaTipo, contar } from '../../../components/gastos/rutas';
+import { rutaInicio, rutaGastos, rutaTipo, rutaCsvGastos, contar } from '../../../components/gastos/rutas';
 import '../../../styles/gastos.css';
 
 export async function getStaticPaths() {
@@ -34,6 +35,7 @@ const { nominales, vistas } = Astro.props;
           <h2><a href={rutaTipo(v.ejercicio, v.tipo)}>{v.nombre}</a></h2>
           <p>Filas: <span class="num" data-filas={String(contar(v.filas))}>{contar(v.filas)}</span></p>
           <Procedencia corte={v.corte} fuentes={v.fuentes} nominales={nominales} />
+          <Descarga href={rutaCsvGastos(v)} nominales={nominales} texto={`Descargar CSV de la vista completa: ${v.nombre} ${v.ejercicio} (todas las filas del corte)`} />
         </li>
       ))}
     </ul>

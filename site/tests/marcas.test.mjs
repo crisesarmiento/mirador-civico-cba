@@ -88,7 +88,7 @@ test('Marcas: el modelo asocia códigos, nunca usa la línea CSV para desempatar
   assert.equal(claveProgramaModelo(f), 'AC|2025|099|001 - Fixture');
   const asociar = (fs, marcas) => {
     const meta = { valoresNominales: 'Pesos corrientes, sin ajuste por inflación' };
-    return asociarMarcas(armarGastos(fs, meta).vistas, { indicador: 'marcas-gastos', umbral_e2, marcas });
+    return asociarMarcas(armarGastos(fs, meta, [f]).vistas, { indicador: 'marcas-gastos', umbral_e2, marcas });
   };
   const pd = {
     id: 'PD', alcance: 'fila', clave: claveFilaModelo(f), corte: f.fecha, fechaVerificacion: f.fechaVerificacion,

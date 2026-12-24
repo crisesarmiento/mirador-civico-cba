@@ -1,0 +1,74 @@
+---
+// Indicador de acumulados de devengado que bajan entre cortes (gastos-meta.json).
+// Ruta estable: /gastos/indicadores/acumulados-devengado/. Solo se publica si hay metadatos y vistas.
+import Base from '../../../../layouts/Base.astro';
+import Migas from '../../../../components/gastos/Migas.astro';
+import Descarga from '../../../../components/gastos/Descarga.astro';
+import { obtenerGastos } from '../../../../modulos/gastos/datos';
+import { NOTA_ANOMALIA } from '../../../../modulos/gastos/marcas.mjs';
+import { formatoFecha } from '../../../../modulos/gastos/modelo.mjs';
+import { rutaInicio, rutaGastos, rutaCsvAcumulados, rotuloNominales, conMiles } from '../../../../components/gastos/rutas';
+import '../../../../styles/gastos.css';
+
+export async function getStaticPaths() {
+  const { vistas, meta } = await obtenerGastos();
+  if (!meta || vistas.length === 0) return [];
+  return [{ params: { indicador: 'acumulados-devengado' }, props: { meta } }];
+}
+const { meta } = Astro.props;
+---
+<Base title="Acumulados de devengado entre cortes · Gastos">
+  <Migas pasos={[
+    { texto: 'Inicio', href: rutaInicio() },
+    { texto: 'Gastos', href: rutaGastos() },
+    { texto: 'Indicador: acumulados de devengado' },
+  ]} />
+  <article class="gastos" id="acumulados-devengado">
+    <p class="modulo">Indicador · Gastos</p>
+    <h1>Acumulados de devengado que bajan entre cortes</h1>
+    <p class="intro">
+      Un acumulado de devengado no debería bajar entre dos cortes del mismo ejercicio. El indicador
+      considera todos los pares de cortes en orden cronológico, no solo los consecutivos. No se corrige ni se oculta ningún valor.
+    </p>
+
+    <section class="bloque" aria-labelledby="numeros">
+      <h2 id="numeros">Números</h2>
+      <dl class="montos">
+        <div class="monto"><dt>Pares de cortes comparados</dt><dd class="num" data-pares="paresComparados" data-valor={String(meta.paresComparados)}>{conMiles(meta.paresComparados)}</dd></div>
+        <div class="monto"><dt>Excluidos por devengado sin dato</dt><dd class="num" data-pares="paresSinDevengado" data-valor={String(meta.paresSinDevengado)}>{conMiles(meta.paresSinDevengado)}</dd></div>
+        <div class="monto"><dt>Bajas al redondear a pesos enteros</dt><dd class="num" data-pares="paresConBaja" data-valor={String(meta.paresConBaja)}>{conMiles(meta.paresConBaja)}</dd></div>
+        <div class="monto"><dt>Bajas comparando al centavo</dt><dd class="num" data-pares="paresConBajaAlCentavo" data-valor={String(meta.paresConBajaAlCentavo)}>{conMiles(meta.paresConBajaAlCentavo)}</dd></div>
+      </dl>
+      <p>
+        {conMiles(meta.paresConBaja)} de {conMiles(meta.paresComparados)} pares con baja al peso entero
+        ({conMiles(meta.paresConBajaAlCentavo)} al centavo). {conMiles(meta.paresSinDevengado)} pares
+        no se evalúan por devengado sin dato: sin dato no es cero.
+      </p>
+      <p class="nota">{NOTA_ANOMALIA}</p>
+    </section>
+
+    <section class="bloque" aria-labelledby="formula-titulo">
+      <h2 id="formula-titulo">Cómo se calcula</h2>
+      <p class="formula">{meta.formula}</p>
+    </section>
+
+    <section class="bloque" aria-labelledby="fuente-titulo">
+      <h2 id="fuente-titulo">Fuente y fecha</h2>
+      <p class="nominales">{rotuloNominales(meta.valoresNominales)}.</p>
+      <ul class="fuentes">
+        <li>
+          <span class="rotulo">Fuente oficial:</span>
+          <a href={meta.fuente.paginaOficial} rel="noopener noreferrer">{meta.fuente.paginaOficial}</a>
+          <span><span class="rotulo">Procesado: </span><code>{meta.fuente.archivo}</code></span>
+          <span><span class="rotulo">Último corte considerado: </span><time datetime={meta.fecha}><span class="num">{formatoFecha(meta.fecha)}</span></time></span>
+          <span><span class="rotulo">Verificación: </span><time datetime={meta.fechaVerificacion}><span class="num">{formatoFecha(meta.fechaVerificacion)}</span></time></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="bloque" aria-labelledby="descarga-titulo">
+      <h2 id="descarga-titulo">Descarga</h2>
+      <Descarga href={rutaCsvAcumulados()} nominales={meta.valoresNominales} tipo="conteos" texto="Descargar CSV del indicador de acumulados de devengado" />
+    </section>
+  </article>
+</Base>

@@ -20,10 +20,11 @@ async function leerDimension(archivo: string): Promise<Record<string, string>[]>
 
 async function cargar() {
   const entradas = (await getCollection('datos')).map((e) => e.data as Record<string, unknown>);
-  const filas = entradas.filter((d) => 'tipo' in d && 'ejercicio' in d) as Fila[];
+  const filas = entradas.filter((d) => 'tipo' in d && !('indicador' in d)) as Fila[];
   const meta = entradas.find((d) => d.indicador === 'acumulados-devengado');
+  const totales = entradas.filter((d) => d.indicador === 'totales-gastos');
   // Sin filas o sin metadatos el modelo no publica vistas; tampoco se leen dimensiones.
-  if (filas.length === 0 || !meta) return armarGastos([], undefined);
+  if (filas.length === 0 || !meta) return { ...armarGastos([], undefined), meta: undefined };
   // Con filas reales las marcas son obligatorias: un archivo ausente o repetido no se pasa por alto.
   // (Sin filas, como en los fixtures vacíos, no hay vistas y tampoco se exigen.)
   const registrosMarcas = entradas.filter((d) => d.indicador === 'marcas-gastos');
@@ -37,12 +38,12 @@ async function cargar() {
   for (const d of [...jurisdicciones, ...partidas]) {
     if (contieneCuitPersonaFisica(String(d.nombre))) throw new Error('Gastos: nombre de dimensión con CUIT de persona física.');
   }
-  const base = armarGastos(filas, meta, { jurisdicciones, partidas });
-  return { nominales: base.nominales, vistas: asociarMarcas(base.vistas, registrosMarcas[0]) };
+  const base = armarGastos(filas, meta, totales, { jurisdicciones, partidas });
+  return { nominales: base.nominales, vistas: asociarMarcas(base.vistas, registrosMarcas[0]), meta };
 }
 
 let memo: ReturnType<typeof cargar> | undefined;
-/** { nominales, vistas }; se calcula una vez por build. */
+/** { nominales, vistas, meta }; se carga una vez por build. */
 export function obtenerGastos() {
   memo ??= cargar();
   return memo;

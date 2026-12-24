@@ -1,0 +1,7 @@
+tipo,ejercicio,fecha_corte,filas,presupuesto_vigente_pesos,compromiso_pesos,devengado_pesos,pagado_pesos,unidad_monto,fecha_verificacion,fuente_archivo,fuente_fila,pagina_oficial
+AC,2024,2024-12-31,1018,7099629334000.00,6611032973965.72,6611032973965.72,5844240005828.39,ARS_nominales,2026-11-16,data/processed/hecho_agregado.csv,1276,https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/
+AC,2025,2025-12-31,1030,10746541711000.00,10069005555250.05,10069005555250.05,9326777024055.20,ARS_nominales,2026-11-16,data/processed/hecho_agregado.csv,2,https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/
+AC,2026,2026-06-30,1056,12177690513000.00,6602428556392.12,5606148794212.92,4884864272038.02,ARS_nominales,2026-11-16,data/processed/hecho_agregado.csv,5139,https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/
+EMAEE,2024,2024-12-31,251,4585397823220.03,,3931682196956.94,2561508129968.23,ARS_nominales,2026-11-16,data/processed/hecho_agregado.csv,2294,https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/
+EMAEE,2025,2025-12-31,244,7516402906587.82,,6798196873352.91,4430024356961.90,ARS_nominales,2026-11-16,data/processed/hecho_agregado.csv,1032,https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/
+EMAEE,2026,2026-06-30,250,8836581597420.00,,4165861939896.67,2585141398729.40,ARS_nominales,2026-11-16,data/processed/hecho_agregado.csv,6195,https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/

@@ -1,0 +1,2 @@
+indicador,pares_comparados,pares_sin_devengado,pares_con_baja,pares_con_baja_al_centavo,valores_nominales,fecha_corte,fecha_verificacion,fuente_archivo,fuente_fila,pagina_oficial
+acumulados-devengado,16202,3,96,97,"Pesos corrientes, sin ajuste por inflación",2026-06-30,2026-11-16,data/processed/hecho_agregado.csv,2,https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/

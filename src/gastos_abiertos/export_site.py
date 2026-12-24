@@ -4,19 +4,30 @@ Salidas (el contrato Zod las valida en el build de Astro):
 - gastos.json: lista con una fila por cada fila del último corte por (tipo, ejercicio)
   (vista v_agregado_ultimo_corte). Montos en centavos enteros, nulos conservados.
 - gastos-meta.json: un registro con el conteo de acumulados de devengado que bajan entre cortes.
+- gastos-totales.json: 6 registros planos (uno por (tipo, ejercicio)) con SUM de DuckDB exacta en centavos
+  sobre v_agregado_ultimo_corte; nulos conservados (un total sin ningún dato es nulo, nunca 0).
 - gastos-marcas.json: {indicador, umbral_e2, marcas} con las marcas PD, E1 y E2 del último corte, calculadas
   con las funciones de export_web (centavos enteros) más corte, fuente y fórmula. Si una marca apunta a una
   clave compartida por más de una fila o programa, el export falla antes de escribir.
 
-No usa red ni float. No cambia el esquema DuckDB ni escribe nada si algo falla.
+- Descargas CSV (RFC 4180, UTF-8, LF, montos en pesos decimales exactos) por vista, de marcas, de totales y
+  de acumulados-devengado, en site/public/gastos/descargas/ (--descargas).
+
+No usa red ni float. No cambia el esquema DuckDB. Toda validación (cruces con el CSV, sumas, privacidad,
+formato de los CSV) ocurre antes de escribir; si falla, no se escribe nada. La escritura va por archivos
+temporales y os.replace: cada archivo se reemplaza de forma atómica, pero el conjunto no es una transacción
+(si el proceso muere entre dos reemplazos puede quedar una mezcla de archivos nuevos y viejos; regenerar
+lo corrige).
 """
 import argparse
 import csv
+import io
 import json
 import os
 import re
 import sys
 import tempfile
+import unicodedata
 from collections import Counter, defaultdict, deque
 from datetime import date
 from decimal import Decimal, localcontext
@@ -29,6 +40,7 @@ from gastos_abiertos import export_web
 RAIZ = Path(__file__).resolve().parents[2]
 DB_POR_DEFECTO = RAIZ / "data" / "processed" / "gastos.duckdb"
 SALIDA_POR_DEFECTO = RAIZ / "site" / "src" / "data"
+DESCARGAS_POR_DEFECTO = RAIZ / "site" / "public" / "gastos" / "descargas"
 
 PAGINA_OFICIAL = "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/"
 ARCHIVO_CSV = "data/processed/hecho_agregado.csv"
@@ -39,6 +51,8 @@ CORTE_CUBIERTO_POR_RELEVO = date(2026, 6, 30)
 VALORES_NOMINALES = "Pesos corrientes, sin ajuste por inflación"
 INDICADOR_ACUMULADOS = "acumulados-devengado"
 INDICADOR_MARCAS = "marcas-gastos"
+INDICADOR_TOTALES = "totales-gastos"
+NOTA_ANOMALIA = "Esto es una anomalía en los datos, no una acusación."
 MAX_SEGURO = 2**53 - 1
 
 DIMENSIONES = ("jurisdiccion_codigo", "unidad", "programa", "partida_principal", "finalidad", "funcion")
@@ -235,6 +249,11 @@ def construir(db, csv_ruta, fecha_verificacion=None):
 
 def construir_todo(db, csv_ruta, fecha_verificacion=None):
     """Devuelve (filas, meta, marcas) listos para serializar. No escribe nada."""
+    return construir_completo(db, csv_ruta, fecha_verificacion)[:3]
+
+
+def construir_completo(db, csv_ruta, fecha_verificacion=None):
+    """Devuelve (filas, meta, marcas, totales, etiquetas) listos para serializar. No escribe nada."""
     if fecha_verificacion is not None:
         validar_fecha_iso(fecha_verificacion, "fecha_verificacion")
     con = _abrir(db)
@@ -243,6 +262,8 @@ def construir_todo(db, csv_ruta, fecha_verificacion=None):
             filas_db = _filas(con)
             historicas = _filas(con, "hecho_agregado")
             pares, ultimo = _pares(con)
+            sumas = _sumas_sql(con)
+            etiquetas = _etiquetas_oficiales(con)
         except duckdb.Error:
             raise ExportError(
                 "La base no tiene hecho_agregado / v_agregado_ultimo_corte con las columnas esperadas; "
@@ -276,6 +297,7 @@ def construir_todo(db, csv_ruta, fecha_verificacion=None):
         )
     filas = []
     registros = []
+    primera_linea = {}
     for (tipo, ejercicio, mes, fecha, *resto) in filas_db:
         dims, montos, corrida = resto[:6], resto[6:10], resto[10]
         fecha_iso = _fecha_corte(fecha)
@@ -287,6 +309,7 @@ def construir_todo(db, csv_ruta, fecha_verificacion=None):
                 "de más); la base y el CSV no son de la misma corrida. No se escribió nada."
             )
         linea = candidatas.popleft()
+        primera_linea[(tipo, ejercicio)] = min(linea, primera_linea.get((tipo, ejercicio), linea))
         fila = {"tipo": tipo, "ejercicio": ejercicio, **dict(zip(DIMENSIONES, dims)),
                 "unidad_monto": "centavos"}
         for nombre, m in zip(MONTOS, montos):
@@ -311,7 +334,8 @@ def construir_todo(db, csv_ruta, fecha_verificacion=None):
         "esCalculo": True,
         "formula": FORMULA_PARES,
     }
-    return filas, meta, construir_marcas(registros, fecha_verificacion)
+    totales = _construir_totales(sumas, filas, primera_linea, fecha_verificacion)
+    return filas, meta, construir_marcas(registros, fecha_verificacion), totales, etiquetas
 
 
 # ---------------------------------------------------------------- marcas (PD, E1, E2)
@@ -416,39 +440,294 @@ def construir_marcas(registros, fecha_verificacion):
     return pd + e1 + e2
 
 
-def _serializar(filas, meta, marcas=None):
+# ---------------------------------------------------------------- totales por (tipo, ejercicio)
+
+FORMULA_TOTALES = (
+    "Suma exacta, calculada en DuckDB (SUM exacta de cada monto en DECIMAL(38,2), convertida a centavos enteros), de todas las filas de "
+    "la vista v_agregado_ultimo_corte del (tipo, ejercicio), que son las del último corte. Un monto nulo no "
+    "suma (sin dato ≠ cero) y si todos los montos de la columna son nulos el total es nulo. Es la misma fuente "
+    "que gastos.json y los CSV de descargas. fuente.fila es la primera línea de "
+    f"{ARCHIVO_CSV} (1 = encabezado) que aporta a este total; el resto de las filas del corte están citadas "
+    "una por una en gastos.json."
+)
+
+
+def _sumas_sql(con):
+    """SUM en DuckDB (DECIMAL(38,2), exacto) por (tipo, ejercicio) de v_agregado_ultimo_corte, en pesos."""
+    sumas = ", ".join(f"sum(CAST({m} AS DECIMAL(38, 2)))" for m in MONTOS)
+    return con.execute(f"""
+        SELECT tipo, ejercicio, min(fecha_corte), max(fecha_corte), count(*), {sumas}
+        FROM v_agregado_ultimo_corte GROUP BY tipo, ejercicio ORDER BY tipo, ejercicio
+    """).fetchall()
+
+
+def _etiquetas_oficiales(con):
+    """Nombres oficiales de dim_jurisdiccion (ejercicio, tipo, código) y dim_partida (ejercicio, código, nivel
+    principal), solo para los CSV. Una clave con dos nombres distintos es ambigua y falla."""
+    jur, par = {}, {}
+    consultas = (
+        (jur, "SELECT ejercicio, tipo, codigo, nombre FROM dim_jurisdiccion", 3),
+        (par, "SELECT ejercicio, codigo, nombre FROM dim_partida WHERE nivel = 'principal'", 2))
+    for destino, sql, n in consultas:
+        for *clave, nombre in con.execute(sql).fetchall():
+            clave = tuple(clave)
+            if nombre is not None and type(nombre) is not str:
+                raise ExportError("Una dimensión oficial trae un nombre con un tipo inesperado.")
+            if destino.get(clave, nombre) != nombre:
+                raise ExportError("Una dimensión oficial (jurisdicción o partida) tiene dos nombres para la misma clave.")
+            destino[clave] = nombre
+    return {"jurisdicciones": jur, "partidas": par}
+
+
+def _construir_totales(sumas, filas, primera_linea, fecha_verificacion):
+    """Registros planos de gastos-totales.json; verifica los SUM de DuckDB contra las filas exportadas."""
+    por_grupo = defaultdict(lambda: [0, 0, 0, 0, 0])
+    for f in filas:
+        g = por_grupo[(f["tipo"], f["ejercicio"])]
+        g[0] += 1
+        for i, m in enumerate(MONTOS):
+            c = f[CAMPO_MONTO[m]]
+            if c is not None:
+                g[1 + i] += c
+    totales = []
+    for tipo, ejercicio, minimo, maximo, n, *montos in sumas:
+        montos = [centavos_exactos(m) for m in montos]
+        if type(tipo) is not str or type(ejercicio) is not int or minimo != maximo:
+            raise ExportError("La vista v_agregado_ultimo_corte no tiene un único corte por (tipo, ejercicio).")
+        registro = {"indicador": INDICADOR_TOTALES, "tipo": tipo, "ejercicio": ejercicio,
+                    "unidad_monto": "centavos"}
+        con_dato = [any(f[CAMPO_MONTO[m]] is not None for f in filas
+                        if (f["tipo"], f["ejercicio"]) == (tipo, ejercicio)) for m in MONTOS]
+        for i, (m, suma) in enumerate(zip(MONTOS, montos)):
+            if suma is not None and (type(suma) is not int or abs(suma) > MAX_SEGURO):
+                raise ExportError(
+                    f"El total de «{m}» no es un entero seguro de JavaScript (2^53 - 1 centavos): no se "
+                    "puede exportar sin perder precisión. No se escribió ningún archivo.")
+            if (suma is not None) != con_dato[i] or (suma or 0) != por_grupo[(tipo, ejercicio)][1 + i]:
+                raise ExportError("Un total de DuckDB no coincide con la suma de las filas exportadas. "
+                                  "No se escribió ningún archivo.")
+            registro[CAMPO_MONTO[m]] = suma
+        if n != por_grupo[(tipo, ejercicio)][0]:
+            raise ExportError("La cantidad de filas de un total no coincide con las filas exportadas.")
+        registro.update(fecha=_fecha_corte(maximo), fechaVerificacion=fecha_verificacion,
+                        fuente=_registro_fuente(ARCHIVO_CSV, primera_linea[(tipo, ejercicio)]),
+                        esCalculo=True, formula=FORMULA_TOTALES)
+        totales.append(registro)
+    return totales
+
+
+# ---------------------------------------------------------------- CSV de descargas (RFC 4180)
+
+# Misma política que site/src/lib/privacidad.ts (palabras, sufijos, normalización y patrón de CUIT).
+_PALABRAS = ("nombre", "nombres", "apellido", "apellidos", "dni", "persona", "personas", "titular", "titulares")
+_SUFIJOS = ("completo", "fisica", "humana", "juridica", "legal", "pila")
+_PEGADA = re.compile(rf"(?:nro|num|numero|id)?(?:{'|'.join(_PALABRAS)})(?:{'|'.join(_SUFIJOS)}|[0-9]+)?")
+_CUIT_PERSONA = re.compile(r"(?<![0-9])(?:20|23|24|27)[-\s.]?[0-9]{8}[-\s.]?[0-9](?![0-9])")
+
+
+def clave_de_persona(clave):
+    """Un encabezado de persona (palabras sueltas, camelCase, pegadas con prefijo/sufijo, con tildes)."""
+    base = "".join(c for c in unicodedata.normalize("NFD", clave) if not unicodedata.combining(c))
+    partes = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", base))
+    partes = [p for p in re.split(r"[^a-z0-9]+", partes.lower()) if p]
+    pegada = re.sub(r"[^a-z0-9]", "", base.lower())
+    return any(p in _PALABRAS for p in partes) or _PEGADA.fullmatch(pegada) is not None
+
+
+_TIPO_SEGURO = re.compile(r"[A-Za-z0-9]+")
+
+MONTOS_CSV = tuple(f"{m}_pesos" for m in MONTOS)  # encabezados explícitos y exclusivos de montos
+COLUMNAS_GASTOS = ("tipo", "ejercicio", "fecha_corte", "jurisdiccion_codigo", "jurisdiccion_etiqueta",
+                   "unidad", "programa", "partida_principal", "partida_etiqueta", "finalidad", "funcion", *MONTOS_CSV, "unidad_monto",
+                   "fecha_verificacion", "fuente_archivo", "fuente_fila", "pagina_oficial")
+COLUMNAS_MARCAS = ("tipo", "ejercicio", "id_marca", "alcance", "clave", "calculo", "nota_metodologica",
+                   "fecha_corte", "corte", "fuente_archivo", "fuente_filas", "fecha_verificacion", "pagina_oficial")
+COLUMNAS_TOTALES = ("tipo", "ejercicio", "fecha_corte", "filas", *MONTOS_CSV, "unidad_monto",
+                    "fecha_verificacion", "fuente_archivo", "fuente_fila", "pagina_oficial")
+COLUMNAS_ACUMULADOS = ("indicador", "pares_comparados", "pares_sin_devengado", "pares_con_baja",
+                       "pares_con_baja_al_centavo", "valores_nominales", "fecha_corte", "fecha_verificacion",
+                       "fuente_archivo", "fuente_fila", "pagina_oficial")
+UNIDAD_MONTO_CSV = "ARS_nominales"
+
+
+class Monto(int):
+    """Centavos enteros que el CSV escribe como pesos decimales con punto (sin float)."""
+
+
+def pesos_decimales(centavos):
+    if centavos is None:
+        return ""
+    signo = "-" if centavos < 0 else ""
+    pesos, resto = divmod(abs(centavos), 100)
+    return f"{signo}{pesos}.{resto:02d}"
+
+
+def _ignorable_al_inicio(c):
+    return c.isspace() or unicodedata.category(c) in ("Cc", "Cf", "Zs", "Zl", "Zp")
+
+
+def proteger_texto(valor):
+    """Neutraliza fórmulas de planilla en textos con prefijo « ' »: si empieza con tabulación, CR o LF (aun
+    sin operador), o si tras espacios, controles o espacios Unicode iniciales viene = + - @. Solo se usa en
+    columnas de texto; los montos y números no pasan por acá."""
+    if not valor:
+        return valor
+    if valor[0] in "\t\r\n":
+        return "'" + valor
+    for c in valor:
+        if not _ignorable_al_inicio(c):
+            return "'" + valor if c in "=+-@" else valor
+    return valor
+
+
+def validar_privacidad_csv(columnas, filas_texto):
+    """Falla (sin imprimir claves ni valores) si hay encabezados de persona o CUITs de persona física."""
+    for i, c in enumerate(columnas, 1):
+        if clave_de_persona(c) or _CUIT_PERSONA.search(c):
+            raise ExportError(f"El encabezado {i} de un CSV es un campo de persona o un CUIT: no se exporta.")
+    for fila in filas_texto:
+        for i, (c, v) in enumerate(fila.items(), 1):
+            if isinstance(v, str) and _CUIT_PERSONA.search(v):
+                raise ExportError(f"Una celda de la columna {i} de un CSV contiene un CUIT de persona física: "
+                                  "no se exporta. No se escribió ningún archivo.")
+
+
+def _csv_texto(columnas, filas, numericas=()):
+    """filas: dicts. Montos/cantidades llegan como Monto/int (no se protegen); el resto es texto protegido."""
+    validar_privacidad_csv(columnas, [{c: v for c, v in f.items() if c not in numericas} for f in filas])
+    salida = io.StringIO(newline="")
+    escritor = csv.writer(salida, lineterminator="\n")
+    escritor.writerow(columnas)
+    for f in filas:
+        celdas = []
+        for c in columnas:
+            v = f[c]
+            if c in numericas:
+                celdas.append(pesos_decimales(v) if isinstance(v, Monto) or v is None else str(v))
+            else:
+                celdas.append(proteger_texto("" if v is None else str(v)))
+        escritor.writerow(celdas)
+    return salida.getvalue()
+
+
+def nombre_vista(prefijo, tipo, ejercicio):
+    if not _TIPO_SEGURO.fullmatch(tipo):
+        raise ExportError("Un tipo de gasto tiene caracteres no permitidos para un nombre de archivo.")
+    return f"{prefijo}-{tipo.lower()}-{ejercicio}.csv"
+
+
+def construir_csvs(filas, meta, marcas, totales, etiquetas):
+    """{nombre de archivo: texto CSV}. Una vista por (tipo, ejercicio), aunque no tenga marcas."""
+    csvs = {}
+    vistas = sorted({(f["tipo"], f["ejercicio"]) for f in filas})
+    por_vista = defaultdict(list)
+    for f in filas:
+        r = {"tipo": f["tipo"], "ejercicio": f["ejercicio"], "fecha_corte": f["fecha"],
+             **{d: f[d] for d in DIMENSIONES},
+             "jurisdiccion_etiqueta": etiquetas["jurisdicciones"].get(
+                 (f["ejercicio"], f["tipo"], f["jurisdiccion_codigo"])),
+             "partida_etiqueta": etiquetas["partidas"].get((f["ejercicio"], f["partida_principal"])),
+             **{c: Monto(f[CAMPO_MONTO[m]]) if f[CAMPO_MONTO[m]] is not None else None
+               for m, c in zip(MONTOS, MONTOS_CSV)},
+             "unidad_monto": UNIDAD_MONTO_CSV, "fecha_verificacion": f["fechaVerificacion"],
+             "fuente_archivo": f["fuente"]["archivo"], "fuente_fila": f["fuente"]["fila"],
+             "pagina_oficial": f["fuente"]["paginaOficial"]}
+        por_vista[(f["tipo"], f["ejercicio"])].append(r)
+    marcas_vista = defaultdict(list)
+    for m in marcas:
+        tipo, ejercicio = m["clave"].split("|", 2)[:2]
+        marcas_vista[(tipo, int(ejercicio))].append({
+            "tipo": tipo, "ejercicio": int(ejercicio), "id_marca": m["id"], "alcance": m["alcance"],
+            "clave": m["clave"], "calculo": m["calculo"], "nota_metodologica": NOTA_ANOMALIA,
+            "fecha_corte": m["corte"], "corte": m["corte"], "fuente_archivo": "; ".join(m["fuente"]["archivo"]),
+            "fuente_filas": "; ".join(str(n) for n in m["fuente"]["filas"]),
+            "fecha_verificacion": m["fechaVerificacion"], "pagina_oficial": m["fuente"]["paginaOficial"]})
+    if set(marcas_vista) - set(vistas):
+        raise ExportError("Una marca apunta a un (tipo, ejercicio) que no está en las vistas exportadas.")
+    for tipo, ejercicio in vistas:
+        csvs[nombre_vista("gastos", tipo, ejercicio)] = _csv_texto(
+            COLUMNAS_GASTOS, por_vista[(tipo, ejercicio)], numericas={"ejercicio", "fuente_fila", *MONTOS_CSV})
+        csvs[nombre_vista("marcas", tipo, ejercicio)] = _csv_texto(
+            COLUMNAS_MARCAS, marcas_vista[(tipo, ejercicio)], numericas={"ejercicio"})
+    n_filas = Counter((f["tipo"], f["ejercicio"]) for f in filas)
+    filas_totales = [{
+        "tipo": t["tipo"], "ejercicio": t["ejercicio"], "fecha_corte": t["fecha"],
+        "filas": n_filas[(t["tipo"], t["ejercicio"])],
+        **{c: Monto(t[CAMPO_MONTO[m]]) if t[CAMPO_MONTO[m]] is not None else None
+           for m, c in zip(MONTOS, MONTOS_CSV)},
+        "unidad_monto": UNIDAD_MONTO_CSV, "fecha_verificacion": t["fechaVerificacion"],
+        "fuente_archivo": t["fuente"]["archivo"], "fuente_fila": t["fuente"]["fila"],
+        "pagina_oficial": t["fuente"]["paginaOficial"]} for t in totales]
+    csvs["totales.csv"] = _csv_texto(COLUMNAS_TOTALES, filas_totales,
+                                     numericas={"ejercicio", "filas", "fuente_fila", *MONTOS_CSV})
+    csvs["acumulados-devengado.csv"] = _csv_texto(COLUMNAS_ACUMULADOS, [{
+        "indicador": meta["indicador"], "pares_comparados": meta["paresComparados"],
+        "pares_sin_devengado": meta["paresSinDevengado"], "pares_con_baja": meta["paresConBaja"],
+        "pares_con_baja_al_centavo": meta["paresConBajaAlCentavo"],
+        "valores_nominales": meta["valoresNominales"], "fecha_corte": meta["fecha"],
+        "fecha_verificacion": meta["fechaVerificacion"], "fuente_archivo": meta["fuente"]["archivo"],
+        "fuente_fila": meta["fuente"]["fila"], "pagina_oficial": meta["fuente"]["paginaOficial"]}],
+        numericas={"pares_comparados", "pares_sin_devengado", "pares_con_baja", "pares_con_baja_al_centavo",
+                   "fuente_fila"})
+    return csvs
+
+
+def _serializar(filas, meta, marcas=None, totales=None):
     def linea(o):
         return json.dumps(o, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     gastos = "[\n" + ",\n".join(linea(f) for f in filas) + "\n]\n"
     meta_texto = json.dumps(meta, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     if marcas is None:
         return gastos, meta_texto
+    totales_texto = "[\n" + ",\n".join(linea(t) for t in totales) + "\n]\n"
     envoltorio = {"indicador": INDICADOR_MARCAS, "umbral_e2": export_web.umbral_e2, "marcas": marcas}
-    return gastos, meta_texto, json.dumps(envoltorio, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    return (gastos, meta_texto, json.dumps(envoltorio, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+            totales_texto)
 
 
-def exportar(db=DB_POR_DEFECTO, out=SALIDA_POR_DEFECTO, csv_ruta=None, fecha_verificacion=None):
-    """Escribe gastos.json, gastos-meta.json y gastos-marcas.json en `out`. Devuelve un resumen."""
-    csv_ruta = Path(db).parent / "hecho_agregado.csv" if csv_ruta is None else csv_ruta
-    filas, meta, marcas = construir_todo(db, csv_ruta, fecha_verificacion)
-    gastos, meta_texto, marcas_texto = _serializar(filas, meta, marcas)
-    textos = {"gastos.json": gastos, "gastos-meta.json": meta_texto, "gastos-marcas.json": marcas_texto}
-    out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
+def _escribir(grupos):
+    """Escribe temporales de todos los archivos y recién después los reemplaza con os.replace. Cada reemplazo
+    es atómico, el conjunto no: un fallo al crear temporales no toca nada, pero un corte entre reemplazos
+    puede dejar archivos nuevos y viejos mezclados."""
     pendientes = []
     try:
-        for nombre, texto in textos.items():
-            fd, tmp = tempfile.mkstemp(dir=out, prefix=f".{nombre}.", suffix=".tmp")
-            pendientes.append((tmp, out / nombre))
-            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
-                f.write(texto)
+        for carpeta, textos in grupos:
+            carpeta.mkdir(parents=True, exist_ok=True)
+            for nombre, texto in textos.items():
+                fd, tmp = tempfile.mkstemp(dir=carpeta, prefix=f".{nombre}.", suffix=".tmp")
+                pendientes.append((tmp, carpeta / nombre))
+                with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+                    f.write(texto)
         for tmp, destino in pendientes:
             os.replace(tmp, destino)
         pendientes = []
     finally:
         for tmp, _ in pendientes:
             Path(tmp).unlink(missing_ok=True)
-    return {"filas": len(filas), "marcas": len(marcas), "paresComparados": meta["paresComparados"],
+
+
+def _descargas_por_defecto(out):
+    out = Path(out)
+    return DESCARGAS_POR_DEFECTO if out.resolve() == SALIDA_POR_DEFECTO.resolve() else out / "descargas"
+
+
+def exportar(db=DB_POR_DEFECTO, out=SALIDA_POR_DEFECTO, csv_ruta=None, fecha_verificacion=None,
+             descargas=None):
+    """Escribe los 4 JSON en `out` y los CSV en `descargas` (por defecto site/public/gastos/descargas si
+    `out` es el por defecto, si no `out/descargas`). Devuelve un resumen."""
+    csv_ruta = Path(db).parent / "hecho_agregado.csv" if csv_ruta is None else csv_ruta
+    filas, meta, marcas, totales, etiquetas = construir_completo(db, csv_ruta, fecha_verificacion)
+    gastos, meta_texto, marcas_texto, totales_texto = _serializar(filas, meta, marcas, totales)
+    textos = {"gastos.json": gastos, "gastos-meta.json": meta_texto, "gastos-marcas.json": marcas_texto,
+              "gastos-totales.json": totales_texto}
+    csvs = construir_csvs(filas, meta, marcas, totales, etiquetas)
+    descargas = _descargas_por_defecto(out) if descargas is None else Path(descargas)
+    _escribir([(Path(out), textos), (descargas, csvs)])
+    for viejo in descargas.glob("*.csv"):  # vistas que ya no existen
+        if viejo.name not in csvs:
+            viejo.unlink()
+    return {"filas": len(filas), "marcas": len(marcas), "totales": len(totales), "csv": len(csvs),
+            "paresComparados": meta["paresComparados"],
             "paresSinDevengado": meta["paresSinDevengado"], "paresConBaja": meta["paresConBaja"],
             "paresConBajaAlCentavo": meta["paresConBajaAlCentavo"], "fecha": meta["fecha"]}
 
@@ -458,13 +737,16 @@ def main(argv=None):
                                 description="Exporta Gastos desde DuckDB a site/src/data/*.json")
     p.add_argument("--db", default=str(DB_POR_DEFECTO))
     p.add_argument("--out", default=str(SALIDA_POR_DEFECTO))
+    p.add_argument("--descargas", default=None,
+                   help="carpeta de los CSV (por defecto site/public/gastos/descargas con la --out por defecto; "
+                        "con otra --out, <out>/descargas)")
     p.add_argument("--csv", default=None, help="hecho_agregado.csv (por defecto, junto a la base)")
     p.add_argument("--fecha-verificacion", default=None,
                    help=f"AAAA-MM-DD; sin indicarla se usa {FECHA_VERIFICACION_RELEVO} "
                         f"solo si no hay cortes posteriores al {CORTE_CUBIERTO_POR_RELEVO.isoformat()}")
     args = p.parse_args(argv)
     try:
-        r = exportar(args.db, args.out, args.csv, args.fecha_verificacion)
+        r = exportar(args.db, args.out, args.csv, args.fecha_verificacion, args.descargas)
     except ExportError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
@@ -476,6 +758,7 @@ def main(argv=None):
     print(f"gastos.json: {r['filas']} filas · gastos-meta.json: {r['paresConBaja']} de "
           f"{r['paresComparados']} pares con baja ({r['paresConBajaAlCentavo']} al centavo, "
           f"{r['paresSinDevengado']} sin devengado) · gastos-marcas.json: {r['marcas']} marcas · "
+          f"gastos-totales.json: {r['totales']} totales · {r['csv']} CSV · "
           f"último corte {r['fecha']} · salida {destino}")
     return 0
 
