@@ -51,13 +51,15 @@ El build estático genera `site/dist/`. Si necesitás configurarlo para un subdi
 
 La página de inicio usa el layout común con cabecera, pie, enlace «Ir al contenido», la bajada «Proyecto ciudadano no oficial · Datos públicos de Córdoba» y el aviso «Sitio no oficial. Datos de fuentes públicas oficiales.».
 
-El contrato Zod de [`site/src/content.config.ts`](site/src/content.config.ts) valida la colección `datos`, leída de los JSON de `site/src/data/`. Cada archivo contiene un registro o una lista de registros. Cada registro exige:
+El contrato Zod de [`site/src/content.config.ts`](site/src/content.config.ts) valida la colección `datos`, leída de los JSON de `site/src/data/`. Cada archivo contiene un registro o una lista de registros. El registro genérico, las filas de Gastos y la metadata de acumulados exigen:
 
 - `fecha` y `fechaVerificacion`: fechas de calendario válidas en texto `AAAA-MM-DD`, como `2026-12-09`; no `Date` ni fechas con hora.
 - `fuente`: `archivo` no vacío, `fila` como entero positivo seguro y `paginaOficial` como URL HTTP(S) de la página oficial.
 - `esCalculo`: booleano. Si es `true`, exige `formula`. Cuando está presente, `formula` debe ser texto no vacío. Los campos ajenos al esquema se rechazan.
 
 El registro genérico del paso 3 exige `montoCentavos` como entero seguro de JavaScript. `gastos.json` usa un registro por fila, con las dimensiones de Gastos, `unidad_monto: "centavos"` y cuatro campos monetarios obligatorios (`presupuestoVigenteCentavos`, `compromisoCentavos`, `devengadoCentavos`, `pagadoCentavos`). Cada uno es un entero seguro en centavos o `null` si falta el monto original; `null` no equivale a cero. El export falla si un monto no cabe en el rango entero seguro, en lugar de redondearlo. `gastos-meta.json` ubica el indicador de bajas del devengado en su contexto: todos los cortes, fórmula del conteo y valores nominales en pesos corrientes, sin ajuste por inflación.
+
+`gastos-marcas.json` (paso 5b, [#49](https://github.com/crisesarmiento/mirador-civico-cba/issues/49)) contiene `indicador: "marcas-gastos"`, `umbral_e2` y la lista `marcas` (puede estar vacía). Cada marca exige `id`, `alcance`, `clave`, `calculo` sin la nota, `corte`, `fechaVerificacion`, `formula` y `fuente`. La fuente cita los `corrida_id` en `archivo`, las líneas del CSV procesado en `filas` y la `paginaOficial`; para una marca de programa se publica además `filasPrograma`. El pipeline en Python calcula todas las marcas con las [reglas y claves documentadas](docs/criterios-observaciones.md); Astro solo asocia por clave y muestra el cálculo y su procedencia.
 
 El build rechaza los CUIT de persona física de prefijos **20, 23, 24 y 27**, con o sin guiones. También rechaza los campos incluidos en la [lista de privacidad](site/src/lib/privacidad.ts), como `nombre`, `apellido`, `dni`, `persona` y `titular`, y variantes como `nombreCompleto`. Los prefijos 30, 33 y 34 no se bloquean por prefijo. Solo se exceptúan del patrón CUIT los números enteros seguros en los campos monetarios enumerados en `CAMPOS_MONETARIOS`, en la raíz de cada registro de `datos`. No se exceptúan textos, claves ni campos numéricos no monetarios. El chequeo no certifica que una fuente sea oficial ni que un archivo esté libre de otros datos personales.
 
@@ -92,7 +94,9 @@ genera las vistas de **Gastos** en HTML, sin JavaScript:
 Las fichas muestran filas del export, no totales monetarios por entidad. Como
 excepción acotada del paso 5a, la vista de cada tipo y ejercicio suma los montos
 informados con enteros en centavos; una suma sin datos se muestra como «Sin
-dato», no como cero. No se suman cortes, ejercicios ni tipos entre sí. La
+dato», no como cero. Para el Pagado de EMAEE se aclara que la suma es parcial
+si solo algunas filas informan el monto, y se cuentan las filas nulas del corte exportado. No se
+suman cortes, ejercicios ni tipos entre sí. La
 ejecución por fila usa devengado / vigente, truncado a un decimal; queda sin
 porcentaje si falta un monto de esa razón o si el vigente es cero.
 
@@ -102,7 +106,8 @@ si no hay nombre, se conserva el código. Los programas se distinguen por
 jurisdicción y texto completo; no se corrigen las etiquetas originales
 `None - (en blanco)` y `None - None` de función. El indicador de bajas no se
 muestra en este paso. Después del build, `npm test` también verifica los
-conteos y el total de cada monto al centavo contra `web/data/gastos.json`.
+conteos y el total de cada monto al centavo contra `web/data/gastos.json`,
+y las marcas y sus cálculos contra `web/data/marcas.json`.
 
 `site/` todavía no se publica: GitHub Pages sigue sirviendo `web/`.
 
@@ -110,7 +115,7 @@ conteos y el total de cada monto al centavo contra `web/data/gastos.json`.
 
 Los workflows [`.github/workflows/ci.yml`](.github/workflows/ci.yml) y [`.github/workflows/astro.yml`](.github/workflows/astro.yml) corren en cada PR a `main` y en cada push a `main`, sin filtros de paths. Entre los dos hay tres jobs:
 
-- **`pytest`**: Python 3.12, uv y las versiones fijadas en `requirements.txt`. Reconstruye `data/processed/gastos.duckdb` con `scripts/build_db_from_processed.py`: ejecuta `docs/schema.sql` (incluidos `hecho_recurso` y la vista `v_agregado_ultimo_corte`, compartidos con `write_db`) y carga los seis CSV de `data/processed/`. Corre `.venv/bin/python -m pytest -q` con `GASTOS_DB=data/processed/gastos.duckdb`. Esperado: **103 passed, 0 skipped**; falla si hay tests salteados. Las pruebas del export a Astro usan una base temporal, sin escribir en `site/src/data/`.
+- **`pytest`**: Python 3.12, uv y las versiones fijadas en `requirements.txt`. Reconstruye `data/processed/gastos.duckdb` con `scripts/build_db_from_processed.py`: ejecuta `docs/schema.sql` (incluidos `hecho_recurso` y la vista `v_agregado_ultimo_corte`, compartidos con `write_db`) y carga los seis CSV de `data/processed/`. Corre `.venv/bin/python -m pytest -q` con `GASTOS_DB=data/processed/gastos.duckdb`. Esperado: **120 passed, 0 skipped**; falla si hay tests salteados. Las pruebas del export a Astro usan una base temporal, sin escribir en `site/src/data/`.
 - **`chequeos de navegador`**: Node 22, `npm ci --prefix tests/web` y Chromium del runner (`CHROMIUM_PATH=/usr/bin/chromium`). Corre `node tests/web/detalle.check.mjs` y `node tests/web/marcas.check.mjs` (marcas corre aunque Detalle falle) y sube los reportes como artifact `reportes-web`, conservado 14 días.
 - **`astro build`**: Node 24, `npm ci`, `npm run build` y `npm test` dentro de `site/`, sin publicar.
 
@@ -121,7 +126,7 @@ No usan secretos; tienen `permissions: contents: read` y checkout sin persistir 
 2. Poner los ZIP oficiales en `data/raw/zips/` (el sitio dio 403 a requests automáticos; `download-official` existe pero solo se probó con mocks).
 3. `PYTHONPATH=src .venv/bin/python -m gastos_abiertos.cli ingest-official` → `data/processed/` (DuckDB, Parquet, CSV, `validacion.json`).
 4. `PYTHONPATH=src .venv/bin/python -m gastos_abiertos.export_web` y `python3 -m http.server -d web 8000`.
-5. Tests: `.venv/bin/python -m pytest -q` (103 tests, sin red; incluye el export a Astro, `PD`, E1 y E2 en centavos, contraste independiente con el CSV procesado y paridad del esquema entre ingesta y CI). E1 y E2 cubren cierres de diciembre al grano de programa, separación por tipo/ejercicio/jurisdicción, casos borde y porcentaje truncado. E1 cubre la regla de nulos: si alguna partida no tiene vigente o devengado, no se evalúa el programa completo; vigente cero sí puede marcar E1. E2 verifica además el umbral documental, partidas sin vigente o devengado, exactamente 50 % y claves y filas publicadas contra el recálculo independiente. Para incluir las pruebas de `export_web` que requieren la base real, usá `GASTOS_DB=/ruta/a/gastos.duckdb .venv/bin/python -m pytest -q` (103 passed); sin `GASTOS_DB`, esas dos pruebas se saltean (101 passed, 2 skipped).
+5. Tests: `.venv/bin/python -m pytest -q` (120 tests, sin red; incluye el export a Astro, `PD`, E1 y E2 en centavos, contraste independiente con el CSV procesado y paridad del esquema entre ingesta y CI). E1 y E2 cubren cierres de diciembre al grano de programa, separación por tipo/ejercicio/jurisdicción, casos borde y porcentaje truncado. Si alguna partida no tiene vigente o devengado, no se evalúa el programa completo; vigente cero sí puede marcar E1. E2 verifica además el umbral documental, la igualdad exacta con el umbral y las claves y filas publicadas contra el recálculo independiente. Para incluir las pruebas de `export_web` que requieren la base real, usá `GASTOS_DB=/ruta/a/gastos.duckdb .venv/bin/python -m pytest -q` (120 passed); sin `GASTOS_DB`, esas dos pruebas se saltean (118 passed, 2 skipped).
 
 Chequeo de Detalle en navegador: `npm ci --prefix tests/web && node tests/web/detalle.check.mjs` (usa Chromium del sistema; ruta alternativa con `CHROMIUM_PATH`).
 Chequeo de marcas con `PD`, E1 y E2 publicados y fixtures E1/E2: `npm ci --prefix tests/web && node tests/web/marcas.check.mjs` (conteos de programas y filas E2 por vista, textos literales, cálculo y nota, teclado y mobile; mismo Chromium; reporte configurable con `MARCAS_REPORT`).

@@ -1,0 +1,3375 @@
+{
+  "indicador": "marcas-gastos",
+  "umbral_e2": 50,
+  "marcas": [
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|109|219 - Ministerio De Ambiente Y Economía Circular|556 - Ambiente- Recursos Afectados|02|30000|30100",
+      "calculo": "Pagado $ 76.816.275,35 − devengado $ 76.816.275,34 = $ 0,01 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1297
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|109|219 - Ministerio De Ambiente Y Economía Circular|556 - Ambiente- Recursos Afectados|11|30000|30100",
+      "calculo": "Pagado $ 16.852.234,94 − devengado $ 16.852.234,93 = $ 0,01 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1299
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|115|45 - Ministerio De Economía Y Gestión Pública|016 - Aportes Agencia Para La Competitividad De Córdoba - S.E.M.|10|40000|40600",
+      "calculo": "Pagado $ 4.195.759,33 − devengado $ 4.195.759,32 = $ 0,01 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1506
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|115|45 - Ministerio De Economía Y Gestión Pública|041 - Infraestructura Tecnológica|11|10000|10300",
+      "calculo": "Pagado $ 8.600.093,02 − devengado $ 8.600.093,00 = $ 0,02 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1494
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|115|45 - Ministerio De Economía Y Gestión Pública|160 - Contaduría General|02|10000|10500",
+      "calculo": "Pagado $ 619.807,31 − devengado $ 619.807,29 = $ 0,02 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1470
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|115|45 - Ministerio De Economía Y Gestión Pública|166 - Legal Y Técnica|11|10000|10300",
+      "calculo": "Pagado $ 6.741.381,47 − devengado $ 6.741.381,45 = $ 0,02 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1524
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|115|70 - Secretaría General De La Gobernación|206 - Coordinación|02|10000|10300",
+      "calculo": "Pagado $ 11.671.308,25 − devengado $ 11.671.308,22 = $ 0,03 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1407
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|125|176 - Ministerio De Bioagroindustria|266 - Programa Para El Desarrollo Forestal Y Ambiental De Córdoba - Ley N° 10.467|02|40000|40500",
+      "calculo": "Pagado $ 56.343.557,16 − devengado $ 56.343.557,14 = $ 0,02 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1567
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|135|60 - Ministerio de Educacion|010 - Aportes Universidad Provincial De Córdoba|10|30000|30400",
+      "calculo": "Pagado $ 11.988.502.891,37 − devengado $ 11.988.502.891,36 = $ 0,01 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1582
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|135|60 - Ministerio de Educacion|367 - Plan De Apoyo A Educación Inicial, Primaria Y Modalidades|02|30000|30400",
+      "calculo": "Pagado $ 29.281.444,87 − devengado $ 29.281.444,86 = $ 0,01 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1612
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|140|35 - Servicio Penitenciario|412 - (C.E.) Trabajos Penitenciarios - Cuenta Especial|11|20000|20200",
+      "calculo": "Pagado $ 1.755.154,68 − devengado $ 1.755.154,67 = $ 0,01 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1651
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|140|40 - Ministerio De Justicia Y Trabajo|406 - (C.E.) Tasas Oficina  Móvil Del Registro Civil - Cuenta Especial Ley 9138|02|10000|10300",
+      "calculo": "Pagado $ 2.983.827,61 − devengado $ 2.983.827,58 = $ 0,03 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1668
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|145|65 - Ministerio de Salud|461 - Centros Asistenciales De Salud Mental|11|30000|30100",
+      "calculo": "Pagado $ 12.854.492,63 − devengado $ 12.854.492,60 = $ 0,03 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1736
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|145|65 - Ministerio de Salud|462 - Programa Sumar - Ex-Plan Nacer -Resolucion Nº 00425/05|03|30000|30100",
+      "calculo": "Pagado $ 425.285.373,65 − devengado $ 425.285.373,62 = $ 0,03 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1780
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|160|228 - Ministerio De Desarrollo Humano|678 - (C.E.) Centro De Cuidado Infantil Y Promoción De La Familia - Cuenta Especial Ley 8665|02|30000|30200",
+      "calculo": "Pagado $ 32.886.848,85 − devengado $ 32.886.848,78 = $ 0,07 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1909
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|165|198 - Secretaría General De Desarrollo Social|135 - Consejos Barriales|06|30000|30200",
+      "calculo": "Pagado $ 2.504.740,01 − devengado $ 2.504.740,00 = $ 0,01 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2030
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2024|170|85 - Ministerio De Economía Y Gestión Pública|708 - Gastos Generales  De La Administración|02|10000|10500",
+      "calculo": "Pagado $ 98.106.991,71 − devengado $ 98.106.991,69 = $ 0,02 · corte 31/12/2024",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2051
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|101|209 - Fuerza Policial Antinarcotráfico|002 - Fuerza Policial Antinarcotráfico|11|20000|20100",
+      "calculo": "Pagado $ 534.349.844,81 − devengado $ 534.349.844,80 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          10
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|101|209 - Fuerza Policial Antinarcotráfico|011 - (C.E) - Fuerza Policial Antinarcotráfico - Cuenta Especial Ley 10.067|02|20000|20100",
+      "calculo": "Pagado $ 13.528.645,30 − devengado $ 13.528.645,24 = $ 0,06 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          11
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|109|219 - Ministerio De Ambiente Y Economía Circular|555 - Ministerio De Ambiente Y Economía Circular|10|30000|30100",
+      "calculo": "Pagado $ 174.133.333,32 − devengado $ 174.133.333,30 = $ 0,02 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          39
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|109|219 - Ministerio De Ambiente Y Economía Circular|568 - Policía Ambiental|11|40000|40100",
+      "calculo": "Pagado $ 15.745.416,02 − devengado $ 15.745.416,00 = $ 0,02 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          25
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|109|219 - Ministerio De Ambiente Y Economía Circular|570 - Gestión Ambiental|11|30000|30100",
+      "calculo": "Pagado $ 12.581.693,01 − devengado $ 12.581.693,00 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          53
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|115|193 - Secretaría De Transporte|602 - Boleto Educativo Cordobés|02|30000|30400",
+      "calculo": "Pagado $ 15.207.228,97 − devengado $ 15.207.228,96 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          115
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|115|45 - Ministerio De Economía Y Gestión Pública|082 - Estadística Provincial|11|10000|10700",
+      "calculo": "Pagado $ 90.907.690,19 − devengado $ 90.907.690,18 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          172
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|115|45 - Ministerio De Economía Y Gestión Pública|159 - Administración Financiera|02|10000|10500",
+      "calculo": "Pagado $ 1.162.592,66 − devengado $ 1.162.592,60 = $ 0,06 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          201
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|115|45 - Ministerio De Economía Y Gestión Pública|167 - Coordinación Integral De Modernización Administrativa|02|10000|10500",
+      "calculo": "Pagado $ 2.813.123,92 − devengado $ 2.813.123,91 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          239
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|125|176 - Ministerio De Bioagroindustria|258 - Politicas Activas Para El Desarrollo Agropecuario|02|40000|40500",
+      "calculo": "Pagado $ 38.387.992,43 − devengado $ 38.387.992,39 = $ 0,04 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          274
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|125|176 - Ministerio De Bioagroindustria|261 - Producción Agropecuaria Familiar|02|40000|40500",
+      "calculo": "Pagado $ 49.884.467,30 − devengado $ 49.884.467,25 = $ 0,05 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          279
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|125|176 - Ministerio De Bioagroindustria|267 - Desarrollo Agropecuario Cordoba - Fda|03|40000|40300",
+      "calculo": "Pagado $ 479.717.522,74 − devengado $ 479.717.522,71 = $ 0,03 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          305
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|135|60 - Ministerio de Educacion|367 - Apoyo A La Gestión Y El Bienestar En La Educación Obligatoria Y Modalidades|02|30000|30400",
+      "calculo": "Pagado $ 82.443.586,63 − devengado $ 82.443.586,56 = $ 0,07 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          369
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|140|40 - Ministerio De Justicia Y Trabajo|402 - Org., Coord.Y Prom. Del Saneamiento De Tít. Y La Inscr.De Parcelas Urbanas, Rurales Y Semirurales|02|40000|40900",
+      "calculo": "Pagado $ 2.464.609,86 − devengado $ 2.464.609,85 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          394
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|140|40 - Ministerio De Justicia Y Trabajo|430 - Sistema De Control Disciplinario De Las Fuerzas De Seguridad Pública Y Ciudadana|11|20000|20300",
+      "calculo": "Pagado $ 10.208.152,54 − devengado $ 10.208.152,53 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          427
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|140|40 - Ministerio De Justicia Y Trabajo|801 - Convenio Con Superintendencia De Riesgos Del Trabajo|02|30000|30600",
+      "calculo": "Pagado $ 9.792.434,56 − devengado $ 9.792.434,55 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          414
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|145|65 - Ministerio de Salud|462 - Programa Sumar - Ex-Plan Nacer -Resolucion Nº 00425/05|02|30000|30100",
+      "calculo": "Pagado $ 819.421.833,19 − devengado $ 819.421.833,14 = $ 0,05 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          503
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|145|65 - Ministerio de Salud|462 - Programa Sumar - Ex-Plan Nacer -Resolucion Nº 00425/05|03|30000|30100",
+      "calculo": "Pagado $ 1.026.722.369,70 − devengado $ 1.026.722.369,62 = $ 0,08 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          504
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|155|75 - Ministerio De Infraestructura Y Servicios Públicos|500 - Secretaria De Coordinación De Infraestructura - Actividades Comunes|02|10000|10300",
+      "calculo": "Pagado $ 2.243.875,12 − devengado $ 2.243.875,08 = $ 0,04 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          577
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|155|75 - Ministerio De Infraestructura Y Servicios Públicos|506 - Arquitectura|12|30000|30200",
+      "calculo": "Pagado $ 52.599.733,11 − devengado $ 52.599.733,10 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          552
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|160|228 - Ministerio De Desarrollo Humano|675 - Coordinación Y Fortalecimiento Familiar-Actividades Comunes|11|30000|30200",
+      "calculo": "Pagado $ 26.282.850,01 − devengado $ 26.282.850,00 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          640
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|175|199 - Policia De La Provincia|756 - Mantenimiento De La Seguridad Ciudadana Y El Orden Y Lucha Contra Siniestros|02|20000|20100",
+      "calculo": "Pagado $ 9.816.235.356,51 − devengado $ 9.816.235.356,48 = $ 0,03 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          797
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|175|220 - Ministerio De Seguridad|754 - (C.E.) Agencias Privadas De Seguridad - Cuenta Especial Ley 10.571|11|20000|20100",
+      "calculo": "Pagado $ 808.490,01 − devengado $ 808.490,00 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          866
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|175|220 - Ministerio De Seguridad|764 - Prevención Y Lucha Contra El Fuego - Ley 8751|10|20000|20100",
+      "calculo": "Pagado $ 293.830.110,01 − devengado $ 293.830.110,00 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          839
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|175|220 - Ministerio De Seguridad|773 - Fondo De Seguridad Ciudadana Y Mejoramiento De Los Servicios Públicos Y Sociales|11|20000|20100",
+      "calculo": "Pagado $ 265.469.462,51 − devengado $ 265.469.462,50 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          869
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|175|220 - Ministerio De Seguridad|774 - Administración De Los Servicios Policiales - Art.59 Ley Nº 10.954|02|20000|20100",
+      "calculo": "Pagado $ 331.283.197,23 − devengado $ 331.283.197,20 = $ 0,03 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          859
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|185|196 - Ministerio De Producción, Ciencia E Innovación Tecnológica|858 - (C.E.) Fondo Minero Provincial - Cuenta Especial Leyes 7059 Y 7071|02|40000|40100",
+      "calculo": "Pagado $ 8.443.320,06 − devengado $ 8.443.319,97 = $ 0,09 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          911
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|185|196 - Ministerio De Producción, Ciencia E Innovación Tecnológica|861 - Consumidor Informado|11|40000|40700",
+      "calculo": "Pagado $ 18.685.656,60 − devengado $ 18.685.656,58 = $ 0,02 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          916
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|200|95 - Poder Legislativo|900 - Funcionamiento De La Legislatura De La Provincia De Córdoba - Actividades Centrales|11|10000|10100",
+      "calculo": "Pagado $ 50.574.414,92 − devengado $ 50.574.414,90 = $ 0,02 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          951
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|300|100 - Poder Judicial|921 - Ministerio Público|02|10000|10200",
+      "calculo": "Pagado $ 238.077.086,54 − devengado $ 238.077.086,53 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          972
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|400|105 - Defensoria Del Pueblo|947 - Instituto De Equidad E Inclusion Social|02|20000|20400",
+      "calculo": "Pagado $ 1.600.000,01 − devengado $ 1.600.000,00 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1007
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2025|400|105 - Defensoria Del Pueblo|952 - Instituto De Prevención De Adicciones Del Defensor Del Pueblo (Ipadep)|02|20000|20400",
+      "calculo": "Pagado $ 1.628.168,52 − devengado $ 1.628.168,51 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1004
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|115|193 - Secretaría De Transporte|602 - Boleto Educativo Cordobés|02|30000|30400",
+      "calculo": "Pagado $ 5.796.836,09 − devengado $ 5.796.836,08 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5229
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|115|45 - Ministerio De Economía Y Gestión Pública|153 - Catastro Territorial|02|10000|10500",
+      "calculo": "Pagado $ 3.943.450,02 − devengado $ 3.943.450,00 = $ 0,02 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5298
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|115|45 - Ministerio De Economía Y Gestión Pública|156 - Inteligencia Fiscal|02|10000|10500",
+      "calculo": "Pagado $ 3.013.957,86 − devengado $ 3.013.957,84 = $ 0,02 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5324
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|125|176 - Ministerio De Bioagroindustria|258 - Politicas Activas Para El Desarrollo Agropecuario|02|40000|40500",
+      "calculo": "Pagado $ 23.039.121,75 − devengado $ 23.039.121,71 = $ 0,04 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5392
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|135|219 - Secretaría General De Ambiente, Economía Circular Y Biociudadanía|554 - Ordenamiento Territorial|02|30000|30100",
+      "calculo": "Pagado $ 5.746.600,03 − devengado $ 5.746.600,00 = $ 0,03 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5517
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|135|60 - Ministerio De Educacion|367 - Apoyo A La Gestión Y El Bienestar En La Educación Obligatoria Y Modalidades|02|30000|30400",
+      "calculo": "Pagado $ 59.314.237,41 − devengado $ 59.314.237,40 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5484
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|140|40 - Ministerio De Justicia Y Trabajo|401 - Asistencia A La Victima Del Delito|02|30000|30200",
+      "calculo": "Pagado $ 615.839,29 − devengado $ 615.839,28 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5600
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|140|40 - Ministerio De Justicia Y Trabajo|402 - Org., Coord.Y Prom. Del Saneamiento De Tít. Y La Inscr.De Parcelas Urbanas, Rurales Y Semirurales|02|40000|40900",
+      "calculo": "Pagado $ 797.124,04 − devengado $ 797.124,00 = $ 0,04 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5558
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|140|40 - Ministerio De Justicia Y Trabajo|415 - (C.E.) Mediación Extrajudicial - Cuenta Especial Ley 10.543|02|20000|20400",
+      "calculo": "Pagado $ 4.628.265,66 − devengado $ 4.628.265,61 = $ 0,05 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5569
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|165|192 - Ministerio De Desarrollo Social Y Promoción Del Empleo|664 - Regularización Dominial Y Escrituración Social|03|30000|30700",
+      "calculo": "Pagado $ 27.577.010,01 − devengado $ 27.577.010,00 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5856
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|751 - Defensa Civil|02|20000|20100",
+      "calculo": "Pagado $ 8.458.484,42 − devengado $ 8.458.484,38 = $ 0,04 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5937
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|751 - Defensa Civil|03|20000|20100",
+      "calculo": "Pagado $ 51.445.056,41 − devengado $ 51.445.056,39 = $ 0,02 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5938
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|753 - (C.E.) Seguridad Náutica - Cuenta Especial Ley 5040|02|20000|20100",
+      "calculo": "Pagado $ 8.265.699,04 − devengado $ 8.265.698,99 = $ 0,05 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5939
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|755 - (C.E.) Seguridad Vial Y Prevención - Cuenta Especial Ley 8560|02|20000|20100",
+      "calculo": "Pagado $ 982.197.175,01 − devengado $ 982.197.175,00 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5943
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|760 - Tribunal De Conducta Policial|02|20000|20300",
+      "calculo": "Pagado $ 1.104.777,92 − devengado $ 1.104.777,90 = $ 0,02 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5948
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|764 - Prevención Y Lucha Contra El Fuego - Ley 8751|11|20000|20100",
+      "calculo": "Pagado $ 23.266.033,83 − devengado $ 23.266.033,82 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5961
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|766 - Participación Ciudadana En Políticas De Seguridad|03|20000|20100",
+      "calculo": "Pagado $ 77.281.640,01 − devengado $ 77.281.640,00 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5963
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|767 - Prevención De Catástrofes (Etac)|02|20000|20100",
+      "calculo": "Pagado $ 30.608.040,78 − devengado $ 30.608.040,65 = $ 0,13 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5965
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|175|220 - Ministerio De Seguridad|773 - Fondo De Seguridad Ciudadana Y Mejoramiento De Los Servicios Públicos Y Sociales|11|20000|20100",
+      "calculo": "Pagado $ 63.210.470,01 − devengado $ 63.210.470,00 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          5989
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|185|196 - Ministerio De Producción, Ciencia E Innovación Tecnológica|254 - Autorización Y Vigilancia Alimentaria|02|40000|40600",
+      "calculo": "Pagado $ 994.208,17 − devengado $ 994.208,14 = $ 0,03 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          6045
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|185|196 - Ministerio De Producción, Ciencia E Innovación Tecnológica|872 - Fortalecimiento De Parques Industriales|02|40000|40700",
+      "calculo": "Pagado $ 202.055,17 − devengado $ 202.055,15 = $ 0,02 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          6034
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "AC|2026|300|100 - Poder Judicial|921 - Ministerio Público|11|10000|10200",
+      "calculo": "Pagado $ 71.008.099,09 − devengado $ 71.008.099,08 = $ 0,01 · corte 30/06/2026",
+      "corte": "2026-06-30",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Junio-2026::Gastos Administración Central - Acumulado Junio 2026.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          6137
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "EMAEE|2025|610|222 - Agencia Conectividad Córdoba S.E.|610 - Agencia Conectividad Córdoba S.E.|03|40000|40200",
+      "calculo": "Pagado $ 7.006.417.679,51 − devengado $ 7.006.417.679,50 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos EMAEE - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1058
+        ]
+      }
+    },
+    {
+      "id": "PD",
+      "alcance": "fila",
+      "clave": "EMAEE|2025|865|184 - Ceprocor|996 - Proyectos Estratégicos De Investigación, Desarrollo E Innovación|11|30000|30500",
+      "calculo": "Pagado $ 5.234.063,30 − devengado $ 5.234.063,29 = $ 0,01 · corte 31/12/2025",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; si falta pagado o devengado no se marca (sin dato ≠ cero). Criterio: docs/criterios-observaciones.md#pagado-mayor-que-devengado.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos EMAEE - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1244
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|109|557 - Fondo De Asistencia Ambiental De Cuencas - Ley 10.941",
+      "calculo": "Al cierre de 2024, este programa devengó el 15,3 % de su presupuesto vigente ($ 130.208.590,32 de $ 850.834.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1317,
+          1318,
+          1319
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|109|560 - (C.E) Fondo Para La Gestión De Residuos Sólidos Urbanos Ley N° 9088 - Cuenta Especial",
+      "calculo": "Al cierre de 2024, este programa devengó el 15,2 % de su presupuesto vigente ($ 14.703.800,01 de $ 96.676.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1313,
+          1314,
+          1315,
+          1316
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|109|561 - Ordenamiento De Bosques Nativos",
+      "calculo": "Al cierre de 2024, este programa devengó el 6,3 % de su presupuesto vigente ($ 122.794.376,68 de $ 1.939.450.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1300,
+          1301,
+          1302,
+          1303
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|109|569 - Fondo De Protección Ambiental Provincial (Fopap) - Ley 10208",
+      "calculo": "Al cierre de 2024, este programa devengó el 39,7 % de su presupuesto vigente ($ 58.175.843,89 de $ 146.200.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1310,
+          1311,
+          1312
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|110|772 - (C.E) Partidos Políticos- Ley 9572 - Cuenta Especial",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 64.821.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1329
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|113|132 - Información Pública",
+      "calculo": "Al cierre de 2024, este programa devengó el 39,1 % de su presupuesto vigente ($ 5.574.182.771,73 de $ 14.246.505.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1344
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|115|606 - Fondo Compensador Del Transporte Ley 9832",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 2.649.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1369
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|115|611 - Asistencia Al Transporte Público",
+      "calculo": "Al cierre de 2024, este programa devengó el 41,6 % de su presupuesto vigente ($ 14.524.106.488,13 de $ 34.872.061.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1374
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|115|168 - Innovación Y Modernización De Municipios Y Comunas",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 551.401.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1481,
+          1482,
+          1483,
+          1484,
+          1485
+        ]
+      },
+      "filasPrograma": 5
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|115|169 - Innovación Y Modernización - Inspección De Personas Jurídicas",
+      "calculo": "Al cierre de 2024, este programa devengó el 46,4 % de su presupuesto vigente ($ 230.148.245,22 de $ 495.738.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1529,
+          1530
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|115|171 - Idecor - Infraestructura De Datos Espaciales De La Provincia De Córdoba",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 200.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1531
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|125|257 - Programas Agropecuarios Financiados Con Recursos Nacionales",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 503.367.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1537,
+          1538,
+          1539
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|135|351 - (C.E.) Fondos Caducos De Quiebras - Cuenta Especial Ley Nº 9268",
+      "calculo": "Al cierre de 2024, este programa devengó el 28,0 % de su presupuesto vigente ($ 16.036.998,34 de $ 57.160.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1588,
+          1589,
+          1590
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|135|353 - Infraestructura Escuelas",
+      "calculo": "Al cierre de 2024, este programa devengó el 5,4 % de su presupuesto vigente ($ 362.773.489,50 de $ 6.697.387.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1597,
+          1598,
+          1599,
+          1600
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|135|368 - Mejora Continua De La Calidad De La Educación Técnico Profesional (Inet)",
+      "calculo": "Al cierre de 2024, este programa devengó el 13,0 % de su presupuesto vigente ($ 207.058.986,82 de $ 1.590.735.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1615,
+          1616,
+          1617,
+          1618,
+          1619
+        ]
+      },
+      "filasPrograma": 5
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|135|371 - Programa Provincial De Formación Docente (Infod)",
+      "calculo": "Al cierre de 2024, este programa devengó el 18,6 % de su presupuesto vigente ($ 40.500.482,38 de $ 217.390.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1620,
+          1621,
+          1622
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|135|378 - Programa De Reparación, Ampliación Y Construcción De Escuelas",
+      "calculo": "Al cierre de 2024, este programa devengó el 39,7 % de su presupuesto vigente ($ 6.604.306.914,05 de $ 16.596.792.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1636
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|135|385 - Conectar Igualdad",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 112.611.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1638,
+          1639
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|140|415 - (C.E.) Mediación Extrajudicial - Cuenta Especial Ley 10.543",
+      "calculo": "Al cierre de 2024, este programa devengó el 44,7 % de su presupuesto vigente ($ 15.299.561,99 de $ 34.169.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1672,
+          1673,
+          1674
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|140|761 - (C.E) Comisión Provincial De Tránsito Y Seguridad Vial - Cuenta Especial Ley 8560",
+      "calculo": "Al cierre de 2024, este programa devengó menos del 0,1 % de su presupuesto vigente ($ 417.797,20 de $ 433.374.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1683,
+          1684,
+          1685
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|145|451 - Actividades De Fiscalización, Evaluación Y Registro - Ley 6222 Y Modificatorias",
+      "calculo": "Al cierre de 2024, este programa devengó el 37,6 % de su presupuesto vigente ($ 78.539.174,11 de $ 208.822.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1784,
+          1785,
+          1786,
+          1787
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|145|463 - Programas Nacionales Varios",
+      "calculo": "Al cierre de 2024, este programa devengó el 46,2 % de su presupuesto vigente ($ 202.522.653,64 de $ 437.755.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1773,
+          1774,
+          1775,
+          1776,
+          1777,
+          1778
+        ]
+      },
+      "filasPrograma": 6
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|145|470 - Desarrollo De Infraestructura Y Equipamiento Hospitalario",
+      "calculo": "Al cierre de 2024, este programa devengó el 45,6 % de su presupuesto vigente ($ 9.712.989.288,71 de $ 21.291.870.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1752,
+          1753,
+          1754,
+          1755
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|145|471 - Integración Sanitaria",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 5.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1756
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|145|658 - Protección Integral De Personas Con Discapacidad",
+      "calculo": "Al cierre de 2024, este programa devengó el 45,7 % de su presupuesto vigente ($ 90.798.318,61 de $ 198.588.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1757,
+          1758,
+          1759,
+          1760,
+          1761
+        ]
+      },
+      "filasPrograma": 5
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|155|510 - Mantenimiento De Bienes Del Estado",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 272.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1819
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|155|512 - Coordinación De Obras Públicas",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 68.746.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1820,
+          1821,
+          1822
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|155|564 - Aportes A La Unidad Ejecutora Biprovincial, Acueducto Interprovincial Santa Fe-Córdoba",
+      "calculo": "Al cierre de 2024, este programa devengó el 39,3 % de su presupuesto vigente ($ 1.510.890.694,60 de $ 3.844.360.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1853,
+          1854
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|165|143 - Formación Profesional Y Desarrollo Regional",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 1.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1981
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|165|642 - (C.E.) Programa De Fortalecimiento De La Economía Familiar - Cta Esp. Ley 8665 Y Convenios",
+      "calculo": "Al cierre de 2024, este programa devengó el 45,7 % de su presupuesto vigente ($ 712.642.148,87 de $ 1.557.950.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1962,
+          1963,
+          1964,
+          1965,
+          1966
+        ]
+      },
+      "filasPrograma": 5
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|165|208 - Fondo Permanente Para La Atención De Situaciones De Desastres",
+      "calculo": "Al cierre de 2024, este programa devengó el 47,2 % de su presupuesto vigente ($ 4.794.767.954,91 de $ 10.147.526.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2006,
+          2007,
+          2008
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|165|518 - Plan Lotengo",
+      "calculo": "Al cierre de 2024, este programa devengó el 4,0 % de su presupuesto vigente ($ 2.423.931,28 de $ 60.270.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1919,
+          1920
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|170|718 - Vinculación Estratégica",
+      "calculo": "Al cierre de 2024, este programa devengó el 40,3 % de su presupuesto vigente ($ 5.989.921.208,55 de $ 14.854.228.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2062,
+          2063,
+          2064
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|170|719 - Conexión A Internet Estudiantil Gratuito",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 1.694.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2060,
+          2061
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|170|705 - Crédito Adicional",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 158.641.946.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2049
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|170|712 - Actualización E Intereses Por Mora  - Administración Central",
+      "calculo": "Al cierre de 2024, este programa devengó menos del 0,1 % de su presupuesto vigente ($ 20.520,64 de $ 47.677.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2056,
+          2057
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|170|780 - Proyectos Estratégicos",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 823.950.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2059
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|175|758 - (C.E.) Policía De La Provincia - Seguridad Vial Y Prevención - Cuenta Especial Ley 8560",
+      "calculo": "Al cierre de 2024, este programa devengó el 48,0 % de su presupuesto vigente ($ 1.668.999.088,04 de $ 3.470.072.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2074,
+          2075,
+          2076
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|175|113 - Automotor Seguro",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 25.277.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2080,
+          2081
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|175|752 - (Ce) Descontaminación Y Compactación De Vehículos - Ley 10207 - Cuenta Especial",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 17.405.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2125,
+          2126
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|175|766 - Participación Ciudadana En Políticas De Seguridad",
+      "calculo": "Al cierre de 2024, este programa devengó el 42,4 % de su presupuesto vigente ($ 11.691.729,37 de $ 27.527.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2107,
+          2108,
+          2109,
+          2110
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|175|768 - Fondo Permanente Para La Atención De Situaciones De Desastre - Ampliación (Etac)",
+      "calculo": "Al cierre de 2024, este programa devengó el 42,0 % de su presupuesto vigente ($ 1.226.879.015,00 de $ 2.915.426.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2115,
+          2116,
+          2117
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|175|769 - Fondos Nacionales - Servicio Nacional De Manejo Del Fuego",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 58.590.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2118
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|175|774 - Administración De Los Servicios Policiales - Art.59 Ley Nº 10.954",
+      "calculo": "Al cierre de 2024, este programa devengó el 22,4 % de su presupuesto vigente ($ 793.572.000,00 de $ 3.530.150.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2130,
+          2131,
+          2132,
+          2133
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|185|310 - Planificación Y Despliegue De Políticas Para La Promoción De La Economía Del Conocimiento Y Nuevas Tecnologías",
+      "calculo": "Al cierre de 2024, este programa devengó el 1,4 % de su presupuesto vigente ($ 599.168,39 de $ 40.600.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2147,
+          2148,
+          2149
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|185|316 - Promoción Científica",
+      "calculo": "Al cierre de 2024, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 100.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2156
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|185|855 - Defensa Del Consumidor Y Lealtad Comercial",
+      "calculo": "Al cierre de 2024, este programa devengó el 40,7 % de su presupuesto vigente ($ 2.080.516,11 de $ 5.100.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2175,
+          2176
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|185|870 - (C.E.) Registro Industrial - Siic (Sistema De Inform. Industrial De La Pcia De Cba) - Ley 10.240 -Cuenta Especial",
+      "calculo": "Al cierre de 2024, este programa devengó el 45,3 % de su presupuesto vigente ($ 10.797.940,00 de $ 23.800.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2194,
+          2195
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|200|906 - Comisiones No Permanentes Del Poder Legislativo Y Comisiones Especiales",
+      "calculo": "Al cierre de 2024, este programa devengó menos del 0,1 % de su presupuesto vigente ($ 69.200,96 de $ 74.098.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2223,
+          2224,
+          2225
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|300|925 - (C.E.) Descontaminación Y Compactación De Vehículos- Ley 10207 - Cuenta Especial",
+      "calculo": "Al cierre de 2024, este programa devengó el 11,9 % de su presupuesto vigente ($ 1.311.500,00 de $ 11.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2248,
+          2249,
+          2250
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2024|500|981 - (C.E.) Fondo De Perfeccionamiento Y Modernización Institucional Y De Convenios Especiales - Cuenta Especial",
+      "calculo": "Al cierre de 2024, este programa devengó el 32,9 % de su presupuesto vigente ($ 10.099.725,50 de $ 30.691.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos Administración Central - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2290,
+          2291,
+          2292,
+          2293
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|109|561 - Ordenamiento De Bosques Nativos",
+      "calculo": "Al cierre de 2025, este programa devengó el 45,6 % de su presupuesto vigente ($ 768.589.195,04 de $ 1.685.324.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|110|772 - (C.E) Partidos Políticos- Ley 9572 - Cuenta Especial",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 64.821.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          64
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|115|606 - Fondo Compensador Del Transporte Ley 9832",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 2.649.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          101
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|115|158 - Infraestructura Y Mantenimiento Edilicio Del Ministerio",
+      "calculo": "Al cierre de 2025, este programa devengó el 40,1 % de su presupuesto vigente ($ 39.274.237,44 de $ 97.940.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          229,
+          230,
+          231,
+          232
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|115|168 - Fondo De Innovación Y Modernización En La Gestión Tributaria De Municipios Y Comunas",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 2.113.146.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          264,
+          265,
+          266,
+          267,
+          268
+        ]
+      },
+      "filasPrograma": 5
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|115|169 - Innovación Y Modernización - Inspección De Personas Jurídicas",
+      "calculo": "Al cierre de 2025, este programa devengó el 7,6 % de su presupuesto vigente ($ 107.289.151,20 de $ 1.400.267.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          242,
+          243
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|115|171 - Idecor -Infraestructura De Datos Espaciales De La Provincia De Córdoba",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 2.590.422.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          269,
+          270,
+          271
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|125|257 - Programas Agropecuarios Financiados Con Recursos Nacionales",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 3.100.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          272,
+          273
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|135|353 - Infraestructura Escuelas",
+      "calculo": "Al cierre de 2025, este programa devengó el 7,6 % de su presupuesto vigente ($ 312.992.356,31 de $ 4.077.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          332,
+          333,
+          334,
+          335
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|135|368 - Mejora Continua De La Calidad De La Educación Técnico Profesional (Inet)",
+      "calculo": "Al cierre de 2025, este programa devengó el 30,2 % de su presupuesto vigente ($ 1.021.624.126,04 de $ 3.380.618.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          337,
+          338,
+          339,
+          340,
+          341
+        ]
+      },
+      "filasPrograma": 5
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|135|385 - Conectar Igualdad",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 23.264.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          350
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|140|401 - Asistencia A La Victima Del Delito",
+      "calculo": "Al cierre de 2025, este programa devengó el 39,0 % de su presupuesto vigente ($ 21.464.518,69 de $ 55.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          436,
+          437,
+          438,
+          439
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|140|406 - (C.E.) Tasas Oficina  Móvil Del Registro Civil - Cuenta Especial Ley 9138",
+      "calculo": "Al cierre de 2025, este programa devengó el 38,5 % de su presupuesto vigente ($ 205.068.777,34 de $ 532.511.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          401,
+          402,
+          403,
+          404
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|140|413 - Convenio Con El Registro Nacional De Las Personas",
+      "calculo": "Al cierre de 2025, este programa devengó el 47,0 % de su presupuesto vigente ($ 289.509.037,49 de $ 615.625.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          420,
+          421,
+          422,
+          423
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|140|415 - (C.E.) Mediación Extrajudicial - Cuenta Especial Ley 10.543",
+      "calculo": "Al cierre de 2025, este programa devengó el 44,9 % de su presupuesto vigente ($ 46.645.124,41 de $ 103.725.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          405,
+          406,
+          407
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|145|471 - Integración Sanitaria",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 318.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          482
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|155|571 - Programa Para El Financiamiento Y El Desarrollo De Infraestructura De Saneamiento",
+      "calculo": "Al cierre de 2025, este programa devengó el 13,4 % de su presupuesto vigente ($ 442.104.757,72 de $ 3.275.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          589,
+          590,
+          591
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|165|136 - Articulación Territorial",
+      "calculo": "Al cierre de 2025, este programa devengó el 2,2 % de su presupuesto vigente ($ 159.276.529,60 de $ 7.119.738.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          712,
+          713,
+          714
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|165|143 - Formación Profesional Y Desarrollo Regional",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 1.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          696
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|165|643 - Programa De Fortalecimiento Habitacional",
+      "calculo": "Al cierre de 2025, este programa devengó el 9,6 % de su presupuesto vigente ($ 5.132.160.682,36 de $ 53.242.650.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          670,
+          671,
+          672,
+          673,
+          674,
+          675,
+          676,
+          677
+        ]
+      },
+      "filasPrograma": 8
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|165|208 - Fondo Permanente Para La Atención De Situaciones De Desastres",
+      "calculo": "Al cierre de 2025, este programa devengó el 9,1 % de su presupuesto vigente ($ 912.262.871,21 de $ 10.005.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          732,
+          733,
+          734
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|165|645 - Desarrollo Regional Del Noroeste",
+      "calculo": "Al cierre de 2025, este programa devengó el 21,3 % de su presupuesto vigente ($ 42.654.160,00 de $ 200.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          735,
+          736
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|165|503 - Viviendas, Infraestructura, Equipamiento Comunitario Y Regularización Dominial",
+      "calculo": "Al cierre de 2025, este programa devengó el 3,8 % de su presupuesto vigente ($ 64.994.067,93 de $ 1.679.008.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          655,
+          656
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|165|517 - Escrituración De Viviendas",
+      "calculo": "Al cierre de 2025, este programa devengó el 29,2 % de su presupuesto vigente ($ 165.961.443,71 de $ 568.320.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          646
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|165|518 - Plan Lotengo",
+      "calculo": "Al cierre de 2025, este programa devengó menos del 0,1 % de su presupuesto vigente ($ 2.635.323,02 de $ 14.486.469.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          647,
+          648,
+          649
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|170|719 - Conexión A Internet Estudiantil Gratuito",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 39.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          791,
+          792
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|170|705 - Crédito Adicional",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 74.779.294.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          779
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|175|752 - (Ce) Descontaminación Y Compactación De Vehículos - Ley 10207 - Cuenta Especial",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 31.438.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          857
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|175|754 - (C.E.) Agencias Privadas De Seguridad - Cuenta Especial Ley 10.571",
+      "calculo": "Al cierre de 2025, este programa devengó el 20,8 % de su presupuesto vigente ($ 30.274.654,10 de $ 145.183.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          864,
+          865,
+          866
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|175|761 - (C.E) Comisión Provincial De Tránsito Y Seguridad Vial - Cuenta Especial Ley 8560",
+      "calculo": "Al cierre de 2025, este programa devengó el 7,8 % de su presupuesto vigente ($ 87.714.900,00 de $ 1.120.632.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          827,
+          828,
+          829,
+          830
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|175|766 - Participación Ciudadana En Políticas De Seguridad",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,5 % de su presupuesto vigente ($ 420.000,00 de $ 71.957.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          841,
+          842,
+          843
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|175|768 - Fondo Permanente Para La Atención De Situaciones De Desastre - Ampliación (Etac)",
+      "calculo": "Al cierre de 2025, este programa devengó el 13,8 % de su presupuesto vigente ($ 125.500.800,00 de $ 907.100.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          848,
+          849
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|175|769 - Fondos Nacionales - Servicio Nacional De Manejo Del Fuego",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 25.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          850
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|175|773 - Fondo De Seguridad Ciudadana Y Mejoramiento De Los Servicios Públicos Y Sociales",
+      "calculo": "Al cierre de 2025, este programa devengó el 22,7 % de su presupuesto vigente ($ 3.202.189.275,55 de $ 14.068.982.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          867,
+          868,
+          869
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|185|315 - Vinculación Institucional Y Sectorial",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 15.500.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          883,
+          884
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|185|853 - Registro, Fiscalización Y Prevención Industrial",
+      "calculo": "Al cierre de 2025, este programa devengó el 41,4 % de su presupuesto vigente ($ 2.742.598,43 de $ 6.616.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          896,
+          897,
+          898
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|300|924 - Funcionamiento Del Fuero Electoral De La Provincia",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 10.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          982,
+          983
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|300|925 - (C.E.) Descontaminación Y Compactación De Vehículos- Ley 10207 - Cuenta Especial",
+      "calculo": "Al cierre de 2025, este programa devengó el 1,6 % de su presupuesto vigente ($ 227.592,76 de $ 13.696.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          984,
+          985,
+          986
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "AC|2025|500|981 - (C.E.) Fondo De Perfeccionamiento Y Modernización Institucional Y De Convenios Especiales - Cuenta Especial",
+      "calculo": "Al cierre de 2025, este programa devengó el 19,1 % de su presupuesto vigente ($ 8.306.012,36 de $ 43.468.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos Administración Central - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1029,
+          1030,
+          1031
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2024|605|839 - Ppa - Programa De Proyectos De Agroindustria",
+      "calculo": "Al cierre de 2024, este programa devengó el 46,6 % de su presupuesto vigente ($ 2.208.701.613,42 de $ 4.736.350.671,42). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos EMAEE - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2301,
+          2302,
+          2303,
+          2304
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2024|605|840 - Infraestructura De Conectividad Vial: Autovía Alternativa A La Ruta Nacional Nº 38 (Aarn38)",
+      "calculo": "Al cierre de 2024, este programa devengó el 47,2 % de su presupuesto vigente ($ 39.148.707.907,51 de $ 82.869.895.833,70). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos EMAEE - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2305,
+          2306
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2024|730|730 - Programa Acueducto Interprovincial Santa Fe - Córdoba",
+      "calculo": "Al cierre de 2024, este programa devengó el 7,7 % de su presupuesto vigente ($ 4.206.420.800,80 de $ 54.434.195.000,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos EMAEE - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2449,
+          2450,
+          2451,
+          2452
+        ]
+      },
+      "filasPrograma": 4
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2024|855|990 - Redes De Acceso A Córdoba (R.A.C.)",
+      "calculo": "Al cierre de 2024, este programa devengó el 29,5 % de su presupuesto vigente ($ 120.889.590.883,54 de $ 408.912.415.605,00). El criterio marca menos del 50 %.",
+      "corte": "2024-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Ejecucion-Presupuestaria-Diciembre-2024::Gastos EMAEE - Acumulado Diciembre 2024.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          2479,
+          2480,
+          2481,
+          2482,
+          2483,
+          2484,
+          2485,
+          2486,
+          2487
+        ]
+      },
+      "filasPrograma": 9
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2025|605|839 - Ppa - Programa De Proyectos De Agroindustria",
+      "calculo": "Al cierre de 2025, este programa devengó el 40,6 % de su presupuesto vigente ($ 7.928.416.867,20 de $ 19.513.583.822,60). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos EMAEE - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1040,
+          1041,
+          1042
+        ]
+      },
+      "filasPrograma": 3
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2025|610|613 - Conectividad Y Redes - Recursos Afectados",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 82.110.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos EMAEE - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1061
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2025|625|628 - Cultura I.N.C.A.A. - Recursos Afectados",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 6.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos EMAEE - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1100
+        ]
+      },
+      "filasPrograma": 1
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2025|630|867 - Inversiones Y Calidad Turística - Recursos Afectados",
+      "calculo": "Al cierre de 2025, este programa devengó el 0,0 % de su presupuesto vigente ($ 0,00 de $ 2.000.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos EMAEE - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1101,
+          1102
+        ]
+      },
+      "filasPrograma": 2
+    },
+    {
+      "id": "E2",
+      "alcance": "programa",
+      "clave": "EMAEE|2025|730|730 - Programa Acueducto Interprovincial Santa Fe - Córdoba",
+      "calculo": "Al cierre de 2025, este programa devengó el 14,7 % de su presupuesto vigente ($ 5.548.766.999,74 de $ 37.743.521.000,00). El criterio marca menos del 50 %.",
+      "corte": "2025-12-31",
+      "fechaVerificacion": "2026-11-16",
+      "formula": "Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y devengado * 100 < vigente * 50. Si alguna partida no tiene vigente o devengado el programa no se evalúa. Criterio: docs/criterios-observaciones.md#e2.",
+      "fuente": {
+        "archivo": [
+          "Datos-Abiertos-Cuenta-de-Inversion-2025::Gastos EMAEE - Acumulado Diciembre 2025.xlsx"
+        ],
+        "paginaOficial": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+        "filas": [
+          1174,
+          1175,
+          1176,
+          1177
+        ]
+      },
+      "filasPrograma": 4
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import Base from '../../../../layouts/Base.astro';
 import Migas from '../../../../components/gastos/Migas.astro';
 import Procedencia from '../../../../components/gastos/Procedencia.astro';
 import Totales from '../../../../components/gastos/Totales.astro';
+import MarcasResumen from '../../../../components/gastos/MarcasResumen.astro';
 import { obtenerGastos } from '../../../../modulos/gastos/datos';
 import { rutaInicio, rutaGastos, rutaEjercicio, rutaLista, contar, DIMENSIONES, DIMENSION_CLAVES } from '../../../../components/gastos/rutas';
 import '../../../../styles/gastos.css';
@@ -26,7 +27,8 @@ const { nominales, vista } = Astro.props;
   <article class="gastos">
     <h1>{vista.nombre} · Ejercicio {vista.ejercicio}</h1>
     <Procedencia corte={vista.corte} fuentes={vista.fuentes} nominales={nominales} />
-    <Totales totales={vista.totales} filas={vista.filas} />
+    <Totales totales={vista.totales} filas={vista.filas} tipo={vista.tipo} />
+    <MarcasResumen vista={vista} casos />
     <section class="bloque" aria-labelledby="listas">
       <h2 id="listas">Listas</h2>
       <ul class="vistas">

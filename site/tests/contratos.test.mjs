@@ -10,12 +10,13 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
-  cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync,
+  cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync,
   symlinkSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aislarCache } from './cache-aislada.mjs';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 let root;
@@ -48,6 +49,7 @@ function build(files) {
   for (const f of ['astro.config.mjs', 'package.json', 'package-lock.json']) {
     if (existsSync(join(SITE, f))) cpSync(join(SITE, f), join(dir, f));
   }
+  aislarCache(dir);
   mkdirSync(join(dir, 'src'));
   for (const e of readdirSync(join(SITE, 'src'))) {
     if (e === 'data') continue; // nunca copiar los datos vivos
@@ -103,6 +105,100 @@ ok('objeto válido y arreglo con cálculo true/false y fórmula opcional', {
     con('fecha', '2024-02-29'),
     fu('paginaOficial', 'http://example.org/x'),
   ],
+});
+
+// Fixture inventado. Aquí se prueba el loader, no la asociación con filas reales.
+const marcaPrueba = {
+  id: 'PD',
+  alcance: 'fila',
+  clave: 'AC|2024|001|01|101 - Programa de prueba|02||',
+  calculo: 'Pagado $ 0,02 − devengado $ 0,01 = $ 0,01 · corte 31/12/2024',
+  corte: '2024-12-31',
+  fechaVerificacion: '2026-11-16',
+  fuente: { archivo: ['zip-prueba::archivo-prueba.xlsx'], filas: [2], paginaOficial: 'https://example.org/prueba' },
+  formula: 'Pagado mayor que devengado en la misma fila.',
+};
+const marcasPrueba = (marcas = [marcaPrueba]) => ({ indicador: 'marcas-gastos', umbral_e2: 50, marcas });
+
+ok('marcas de Gastos con fuente', { 'gastos-marcas.json': marcasPrueba() });
+ok('lista de marcas de Gastos vacía', { 'gastos-marcas.json': marcasPrueba([]) });
+
+const quitar = (obj, campo) => Object.fromEntries(Object.entries(obj).filter(([k]) => k !== campo));
+const marcaSin = (campo) => marcasPrueba([quitar(marcaPrueba, campo)]);
+const marcaCon = (campos) => marcasPrueba([{ ...marcaPrueba, ...campos }]);
+{
+  const casos = [
+    [quitar(marcasPrueba(), 'umbral_e2'), 'umbral_e2'],
+    [{ ...marcasPrueba(), umbral_e2: '50' }, 'umbral_e2'],
+    [{ ...marcasPrueba(), umbral_e2: 100 }, 'umbral_e2'],
+    [marcaSin('fuente'), 'marcas.0.fuente'],
+    [marcaCon({ fuente: quitar(marcaPrueba.fuente, 'archivo') }), 'marcas.0.fuente.archivo'],
+    [marcaCon({ fuente: { ...marcaPrueba.fuente, filas: [2, 3] } }), 'marcas.0.fuente.filas'],
+    [marcaCon({ fuente: { ...marcaPrueba.fuente, paginaOficial: 'ftp://example.org' } }), 'marcas.0.fuente.paginaOficial'],
+    [marcaSin('fechaVerificacion'), 'marcas.0.fechaVerificacion'],
+    [marcaCon({ fechaVerificacion: '2024-12-30' }), 'marcas.0.fechaVerificacion'],
+    [marcaSin('corte'), 'marcas.0.corte'],
+    [marcaCon({ corte: '2025-02-29' }), 'marcas.0.corte'],
+    [marcaSin('formula'), 'marcas.0.formula'],
+    [marcaCon({ formula: '' }), 'marcas.0.formula'],
+    [marcaCon({ alcance: 'programa' }), 'marcas.0.alcance'],
+    [marcaCon({ clave: 'AC|2024|001|101' }), 'marcas.0.clave'],
+    [marcaCon({ calculo: 'Esto es una anomalía en los datos, no una acusación.' }), 'marcas.0.calculo'],
+    [marcaCon({ id: 'E3' }), 'marcas.0.id'],
+  ];
+  falla('marcas: campos requeridos, formatos y nota fuera del cálculo', {
+    'gastos-marcas.json': casos.map(([obj]) => obj),
+  }, casos.map(([, campo], i) => reg(i + 1, campo)));
+}
+
+test('Gastos: detalle de programa con umbral del export, dos corridas y fallback de archivo', () => {
+  const { paginaOficial } = marcaPrueba.fuente;
+  const comunesGasto = {
+    fecha: marcaPrueba.corte, fechaVerificacion: marcaPrueba.fechaVerificacion,
+  };
+  const e2 = 'Al cierre de 2024, este programa devengó menos del 0,1 % de su presupuesto vigente ($ 0,01 de $ 1.000,00). El criterio marca menos del 40 %.';
+  const e1 = 'Al cierre de 2024, este programa devengó $ 0,01 con un presupuesto vigente de $ 0,00.';
+  const filas = ['b', 'a', 'c'].map((s, i) => ({
+    ...comunesGasto, tipo: 'AC', ejercicio: 2024, unidad_monto: 'centavos', unidad: '01',
+    jurisdiccion_codigo: '001', programa: i < 2 ? '101 - Fixture' : '102 - Fixture',
+    partida_principal: `0${i + 1}`, finalidad: null, funcion: null,
+    presupuestoVigenteCentavos: i < 2 ? 50000 : 0,
+    devengadoCentavos: i === 0 ? 0 : 1, compromisoCentavos: null, pagadoCentavos: null,
+    esCalculo: false, fuente: { archivo: `zip-prueba::${s}-prueba.xlsx`, fila: i + 2, paginaOficial },
+  }));
+  const comunMarca = {
+    alcance: 'programa', corte: comunesGasto.fecha, fechaVerificacion: comunesGasto.fechaVerificacion,
+    formula: 'Regla de prueba.',
+  };
+  const r = build({
+    'gastos.json': filas,
+    'gastos-meta.json': {
+      ...comunesGasto, indicador: 'acumulados-devengado', paresComparados: 0, paresSinDevengado: 0,
+      paresConBaja: 0, paresConBajaAlCentavo: 0, valoresNominales: 'Pesos corrientes, sin ajuste por inflación',
+      fuente: { ...filas[0].fuente, archivo: 'fixture.csv' }, esCalculo: true, formula: 'Fórmula de prueba.',
+    },
+    'gastos-marcas.json': {
+      ...marcasPrueba([
+        { ...comunMarca, id: 'E2', clave: 'AC|2024|001|101 - Fixture', calculo: e2, filasPrograma: 2,
+          fuente: { archivo: ['zip-prueba::a-prueba.xlsx', 'zip-prueba::b-prueba.xlsx'], filas: [2, 3], paginaOficial } },
+        { ...comunMarca, id: 'E1', clave: 'AC|2024|001|102 - Fixture', calculo: e1, sin_vigente: true, filasPrograma: 1,
+          fuente: { archivo: [], filas: [4], paginaOficial } },
+      ]),
+      umbral_e2: 40,
+    },
+  });
+  assert.equal(r.status, 0, r.out);
+  const dir = join(r.dir, 'dist/gastos/2024/ac/programas');
+  const fichas = readdirSync(dir, { withFileTypes: true }).filter((x) => x.isDirectory())
+    .map(({ name }) => readFileSync(join(dir, name, 'index.html'), 'utf8'));
+  const menor = fichas.find((p) => p.includes(e2));
+  const sinVigente = fichas.find((p) => p.includes(e1));
+  assert.ok(menor && sinVigente);
+  assert.match(menor, /Programa · Devengó menos del 40 % del vigente/);
+  assert.match(menor, /a-prueba\.xlsx; b-prueba\.xlsx ·/);
+  assert.match(menor, /Programa completo: 2 filas de la jurisdicción 001/);
+  assert.match(sinVigente, /Programa · Devengado sin crédito vigente/);
+  assert.match(sinVigente, /archivo de la corrida no informado ·/);
 });
 
 // ---------- esquema (un build, un registro por caso) ----------

@@ -216,7 +216,11 @@ def test_determinista_y_sin_residuos(base_real, salida, tmp_path):
         versionado = RAIZ / "site" / "src" / "data" / nombre
         assert versionado.is_file(), f"Falta {versionado}: correr el export del paso 4"
         assert versionado.read_bytes() == (out / nombre).read_bytes()
-    assert sorted(p.name for p in out.iterdir()) == ["gastos-meta.json", "gastos.json"]
+    assert (out / "gastos-marcas.json").read_bytes() == (salida / "gastos-marcas.json").read_bytes()
+    marcas_versionado = RAIZ / "site" / "src" / "data" / "gastos-marcas.json"
+    assert marcas_versionado.is_file(), f"Falta {marcas_versionado}: correr el export del paso 5b"
+    assert marcas_versionado.read_bytes() == (out / "gastos-marcas.json").read_bytes()
+    assert sorted(p.name for p in out.iterdir()) == ["gastos-marcas.json", "gastos-meta.json", "gastos.json"]
 
 
 def test_export_con_tz_cordoba_identico(base_real, salida, tmp_path):
@@ -226,7 +230,7 @@ def test_export_con_tz_cordoba_identico(base_real, salida, tmp_path):
                         "--out", str(out)], env=env, cwd=tmp_path, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     assert "gastos.json" in r.stdout
-    for nombre in ("gastos.json", "gastos-meta.json"):
+    for nombre in ("gastos.json", "gastos-meta.json", "gastos-marcas.json"):
         assert (out / nombre).read_bytes() == (salida / nombre).read_bytes()
 
 

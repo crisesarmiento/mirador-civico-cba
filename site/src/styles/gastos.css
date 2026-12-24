@@ -78,3 +78,45 @@ code { font-size: 0.875rem; overflow-wrap: anywhere; }
   flex-shrink: 1;
   max-width: 100%;
 }
+
+/* ---- Marcas PD, E1 y E2 (paso 5b). Neutras: bordes y grises, sin rojos ni íconos de alerta ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.mk { margin: 0 0 0.75rem; max-width: 100%; }
+.mk > summary, .casos > summary, .formula-marca > summary {
+  display: list-item; list-style-position: inside; min-height: 44px; min-width: 44px; max-width: 100%;
+  padding: 0.6875rem 0.75rem; font-size: 0.9375rem; line-height: 1.4; cursor: pointer;
+  overflow-wrap: anywhere; border: 1px solid var(--borde); background: var(--fondo-suave); color: var(--texto);
+}
+.mk > summary { border-radius: 0.25rem; }
+.casos > summary, .formula-marca > summary { background: var(--fondo); }
+.mk[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.det { border: 1px solid var(--borde); border-top: 0; padding: 0.75rem; font-size: 0.9375rem; background: var(--fondo); min-width: 0; }
+.det p { margin: 0 0 0.75rem; }
+.det > p:last-child { margin-bottom: 0; }
+.anomalia { display: block; margin: 0.5rem 0; font-weight: 700; } /* la frase queda sola en su línea */
+.det .nota { color: var(--texto); }
+.formula-marca { margin: 0.5rem 0; }
+.formula-marca .formula { color: var(--texto-suave); font-size: 0.875rem; }
+.lineas { overflow-wrap: anywhere; word-break: break-word; font-variant-numeric: tabular-nums; } /* lista larga: puede partirse (no .num) */
+.verificacion { color: var(--texto-suave); font-size: 0.875rem; }
+
+.marcas-fila { margin: 0 0 1rem; padding: 0; }
+.enlaces-marca { list-style: none; display: grid; gap: 0.25rem; }
+.enlaces-marca a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.marca-programa { margin: 0 0 1rem; }
+.marca-programa h3 { margin: 0 0 0.5rem; }
+
+.marcas-resumen { margin: 1rem 0; }
+.criterios, .lista-casos { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; }
+.lista-casos { margin-top: 0.5rem; }
+.lista-casos > li { border-top: 1px solid var(--borde); padding-top: 0.5rem; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.lista-casos a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.casos { margin-top: 0.25rem; }
+.marcas-resumen .ver { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; }
+.sin-marcas { color: var(--texto-suave); }
+.parcial { font-size: 0.9375rem; color: var(--texto); border-left: 3px solid var(--borde); padding-left: 0.75rem; }
+
+@media (forced-colors: active) {
+  .mk > summary, .casos > summary, .formula-marca > summary, .det { border-color: CanvasText; }
+}
