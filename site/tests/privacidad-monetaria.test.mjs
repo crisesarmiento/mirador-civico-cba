@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CAMPOS_MONETARIOS, escanearPrivacidad } from '../src/lib/privacidad.ts';
+import { aislarCache } from './cache-aislada.mjs';
 
 const opt = { camposMonetarios: CAMPOS_MONETARIOS };
 const cuit = (p) => `${p}000000001`;
@@ -81,6 +82,7 @@ function build(files) {
   for (const f of ['astro.config.mjs', 'package.json', 'package-lock.json']) {
     if (existsSync(join(SITE, f))) cpSync(join(SITE, f), join(dir, f));
   }
+  aislarCache(dir);
   mkdirSync(join(dir, 'src'));
   for (const e of readdirSync(join(SITE, 'src'))) {
     if (e === 'data') continue;
@@ -140,6 +142,7 @@ ok('Gastos con nulos, EMAEE, montos con forma de CUIT en campos monetarios, meta
     gasto({ esCalculo: true, formula: 'a - b' }),
   ],
   'm.json': meta(),
+  'marcas.json': { indicador: 'marcas-gastos', umbral_e2: 50, marcas: [] },
   'l.json': [legacy(), { ...legacy(), montoCentavos: 20000000001 }],
 });
 

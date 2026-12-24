@@ -1,9 +1,15 @@
 ---
 // Filas detalladas como tarjetas semánticas (una sola estructura, responsive por CSS).
+// Jurisdicción y partida muestran el nombre ya leído de las dimensiones; si no hay, el código.
+// PD va junto a su fila; las marcas de programa enlazan al detalle único de la ficha.
+import Marca from './Marca.astro';
 import { formatoMonto, formatoPorcentaje, formatoDimension } from '../../modulos/gastos/modelo.mjs';
+import { anclaFila } from '../../modulos/gastos/marcas.mjs';
 
-interface Props { filas: any[] }
-const { filas } = Astro.props;
+interface Props { filas: any[]; vista?: any }
+const { filas, vista } = Astro.props;
+const mk = vista?.marcas;
+const et = vista?.etiquetas ?? { jur: {}, part: {} };
 
 const CAMPOS: [string, string][] = [
   ['jurisdiccion_codigo', 'Jurisdicción'],
@@ -19,23 +25,38 @@ const MONTOS: [string, string][] = [
   ['devengadoCentavos', 'Devengado'],
   ['pagadoCentavos', 'Pagado'],
 ];
+const valor = (f: any, k: string) =>
+  k === 'jurisdiccion_codigo' ? formatoDimension(et.jur[f[k]] ?? f[k])
+  : k === 'partida_principal' ? formatoDimension(et.part[f[k]] ?? f[k])
+  : formatoDimension(f[k]);
 ---
 <ol class="filas">
-  {filas.map((f, i) => (
-    <li class="fila" data-fuente-fila={String(f.fuente?.fila)}>
-      <h3>Fila {i + 1}</h3>
-      <dl class="dimensiones">
-        {CAMPOS.map(([k, r]) => (
-          <div><dt>{r}</dt><dd>{formatoDimension(f[k])}</dd></div>
-        ))}
-      </dl>
-      <dl class="montos">
-        {MONTOS.map(([k, r]) => (
-          <div class="monto"><dt>{r}</dt><dd class="num">{formatoMonto(f[k])}</dd></div>
-        ))}
-        <div class="monto"><dt>Ejecución (devengado / vigente)</dt><dd class="num">{formatoPorcentaje(f.devengadoCentavos, f.presupuestoVigenteCentavos)}</dd></div>
-      </dl>
-      <p class="origen">Origen: corrida <code>{f.fuente?.archivo}</code> (<code>corrida_id</code>: identifica el ZIP y el XLSX de la fuente oficial, no es un archivo del sitio); línea <span class="num">{f.fuente?.fila}</span> de <code>hecho_agregado.csv</code> procesado.</p>
-    </li>
-  ))}
+  {filas.map((f, i) => {
+    const marcas = mk?.porFila[f.fuente?.fila];
+    return (
+      <li class="fila" id={anclaFila(f)} data-fuente-fila={String(f.fuente?.fila)}>
+        <h3>Fila {i + 1}</h3>
+        <dl class="dimensiones">
+          {CAMPOS.map(([k, r]) => (
+            <div><dt>{r}</dt><dd>{valor(f, k)}</dd></div>
+          ))}
+        </dl>
+        <dl class="montos">
+          {MONTOS.map(([k, r]) => (
+            <div class="monto"><dt>{r}</dt><dd class="num">{formatoMonto(f[k])}</dd></div>
+          ))}
+          <div class="monto"><dt>Ejecución (devengado / vigente)</dt><dd class="num">{formatoPorcentaje(f.devengadoCentavos, f.presupuestoVigenteCentavos)}</dd></div>
+        </dl>
+        {marcas?.pd && <div class="marcas-fila"><Marca item={marcas.pd} umbral={mk.umbral} /></div>}
+        {marcas && marcas.programa.length > 0 && (
+          <ul class="marcas-fila enlaces-marca">
+            {marcas.programa.map((it: any) => (
+              <li><a href={`#${it.anchor}`}><span class="sr-only">Ver el detalle de la marca: </span>{it.etiqueta}</a></li>
+            ))}
+          </ul>
+        )}
+        <p class="origen">Origen: corrida <code>{f.fuente?.archivo}</code> (<code>corrida_id</code>: identifica el ZIP y el XLSX de la fuente oficial, no es un archivo del sitio); línea <span class="num">{f.fuente?.fila}</span> de <code>hecho_agregado.csv</code> procesado.</p>
+      </li>
+    );
+  })}
 </ol>

@@ -11,7 +11,7 @@ Contrato de documentación para #13, #14, #15 y #16. Este proyecto es cívico no
 - El vigente negativo queda fuera de E1/E2; se registra como [límite de datos](desvios.md#limites-de-las-observaciones). E2 requiere vigente positivo. Vigente = 0 y devengado = 0 no marca; devengado = vigente no marca E1.
 - Los porcentajes de presentación se truncan a un decimal (`floor`), no se redondean; por debajo de 0,1 % se muestra «menos de 0,1 %». La clasificación usa los centavos exactos, no el porcentaje mostrado. Ejemplo defensivo, no un caso actual: 49,96 % se muestra como «49,9 %», no «50,0 %».
 
-Los nombres internos E1/E2 no son etiquetas de UI. Los chips no usan «sobreejecución», «subejecución» ni «anomalía». La frase de anomalía de los textos acordados se usa **solo en el detalle**, nunca en chips ni en la leyenda.
+Los nombres internos E1/E2 no son etiquetas de UI. Los chips no usan «sobreejecución», «subejecución» ni «anomalía». La frase de anomalía de los textos acordados se usa en el detalle y, en Astro, como nota separada cuando el índice de Gastos resume marcas; nunca en chips ni en la leyenda.
 
 ### Contrato de presentación de marcas (#14)
 
@@ -28,6 +28,8 @@ Finalidad y función se muestran tal como vienen en la fuente, sin completar ni 
 El separador entre alcance y etiqueta del chip es «·», tanto para Programa como para Fila. El detalle de una marca de programa muestra «Programa completo: N filas de la jurisdicción …»: N cuenta todas las filas del programa, no códigos de partida distintos, y no cambia con los filtros de Unidad ni de Partida.
 
 La línea de Fuente de PD, E1 y E2 usa `Fuente: <archivo> · Portal de Transparencia`, separada del cálculo y de la nota. El enlace lleva al Portal de Transparencia; el punto final del cálculo no es el separador de esta línea.
+
+El export para Astro (`site/src/data/gastos-marcas.json`, paso 5b) conserva las claves, los criterios y el `calculo` de `web/data/marcas.json`. Usa el mismo `umbral_e2`; incluye el corte, la fecha de verificación, la fórmula y la fuente por marca. Para asociar las marcas, Astro toma los códigos del texto de finalidad y función del export del sitio, con la regla anterior. En el índice de Gastos, si hay marcas, la nota va en una línea separada del resumen; en el detalle de `PD` la oración de anomalía ocupa su propia línea dentro de la nota literal, sin reiterarla.
 
 ## E1
 
@@ -120,6 +122,7 @@ Los conteos se obtienen de `data/processed/hecho_agregado.csv`. Si se regenera e
 | AC 2026 (corte de junio) | no se evalúa | no se evalúa | 22 |
 | EMAEE 2024 | casos actuales: 0 | 4 / 19 | 0 |
 | EMAEE 2025 | casos actuales: 0 | 5 / 11 | 2 |
+| EMAEE 2026 (corte de junio) | no se evalúa | no se evalúa | 0 |
 
 Con estos archivos: 0 filas con `presupuesto_vigente` negativo; en `PD`, diferencia máxima $ 0,13 y 34 filas con diferencia de $ 0,01. El programa E2 más cercano al umbral, entre los que tienen vigente positivo, devengó 48,0 % del vigente (48,09…, truncado a un decimal con `floor`). Los casos AC 2024 de devengado mayor que el vigente por partida (marzo, programa 708, partida 06; junio, programa 213, partida 06) no son E1: E1 se evalúa solo al cierre y al grano de programa.
 

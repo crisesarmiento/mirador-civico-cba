@@ -2,11 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import Migas from '../../components/gastos/Migas.astro';
 import Procedencia from '../../components/gastos/Procedencia.astro';
+import MarcasResumen from '../../components/gastos/MarcasResumen.astro';
+import { NOTA_ANOMALIA } from '../../modulos/gastos/marcas.mjs';
 import { obtenerGastos } from '../../modulos/gastos/datos';
 import { rutaInicio, rutaEjercicio, rutaTipo, contar } from '../../components/gastos/rutas';
 import '../../styles/gastos.css';
 
 const { nominales, vistas } = await obtenerGastos();
+const hayMarcas = vistas.some((v) => v.marcas.pd.length + v.marcas.e1.length + v.marcas.e2.length > 0);
 const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
 ---
 <Base title="Gastos">
@@ -18,6 +21,10 @@ const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
       (Administración Central y EMAEE) muestra el último corte disponible. No se suman ni se
       comparan ejercicios ni cortes entre sí.
     </p>
+    {hayMarcas && (
+      <p>Cada vista resume sus marcas de dato, con el cálculo y la fuente de cada caso en su ficha. Las observaciones por programa se evalúan solo en cierres de diciembre.</p>
+      <p class="nota">{NOTA_ANOMALIA}</p>
+    )}
     {ejercicios.map((e) => (
       <section class="bloque" aria-labelledby={`ej-${e}`}>
         <h2 id={`ej-${e}`}><a href={rutaEjercicio(e)}>Ejercicio {e}</a></h2>
@@ -27,6 +34,7 @@ const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
               <h3><a href={rutaTipo(v.ejercicio, v.tipo)}>{v.nombre}</a></h3>
               <p>Filas: <span class="num" data-filas={String(contar(v.filas))}>{contar(v.filas)}</span></p>
               <Procedencia corte={v.corte} fuentes={v.fuentes} nominales={nominales} />
+              <MarcasResumen vista={v} />
             </li>
           ))}
         </ul>

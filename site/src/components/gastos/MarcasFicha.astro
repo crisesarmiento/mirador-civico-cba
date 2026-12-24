@@ -1,0 +1,49 @@
+---
+// Marcas de una ficha. Los detalles de programa (E1/E2) van una sola vez por programa, aunque haya
+// varias filas del mismo programa; cada fila enlaza acá. El detalle de PD va junto a su fila (Filas.astro).
+import Marca from './Marca.astro';
+import { rutaFicha } from './rutas';
+import { clavePrograma, mesDeCorte, nombreCriterio, plural } from '../../modulos/gastos/marcas.mjs';
+import { formatoDimension } from '../../modulos/gastos/modelo.mjs';
+
+interface Props { vista: any; filas: any[]; dimension: string }
+const { vista, filas, dimension } = Astro.props;
+const mk = vista.marcas;
+
+const vistos = new Set<string>();
+const programas: { items: any[] }[] = [];
+let filasPd = 0;
+for (const f of filas) {
+  if (mk.porFila[f.fuente?.fila]?.pd) filasPd++;
+  const clave = clavePrograma(f);
+  if (vistos.has(clave)) continue;
+  vistos.add(clave);
+  if (mk.porPrograma[clave]) programas.push({ items: mk.porPrograma[clave] });
+}
+const hay = filasPd > 0 || programas.length > 0;
+const unPrograma = dimension === 'programas';
+---
+<section class="bloque marcas" id="marcas" aria-labelledby="marcas-titulo">
+  <h2 id="marcas-titulo">Marcas de dato</h2>
+  {!mk.cierre && (
+    <p class="nota">Las marcas por programa se evalúan solo al cierre de diciembre; este corte es de {mesDeCorte(vista.corte)}.</p>
+  )}
+  {filasPd > 0 && (
+    <p class="conteo">
+      {nombreCriterio('PD', mk.umbral)}: <span class="num" data-filas={String(filasPd)}>{plural(filasPd, 'fila', 'filas')}</span> en esta ficha. Cada una se muestra junto a su fila.
+    </p>
+  )}
+  {programas.map((p) => (
+    <div class="marca-programa">
+      {!unPrograma && (
+        <h3>
+          {p.items[0].programa.slug
+            ? <a href={rutaFicha(vista.ejercicio, vista.tipo, 'programas', p.items[0].programa.slug)}>{formatoDimension(p.items[0].programa.nombre)}</a>
+            : formatoDimension(p.items[0].programa.nombre)}
+        </h3>
+      )}
+      {p.items.map((it) => <Marca item={it} umbral={mk.umbral} />)}
+    </div>
+  ))}
+  {!hay && <p class="sin-marcas">Sin marcas registradas en esta ficha para este corte.</p>}
+</section>

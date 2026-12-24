@@ -16,7 +16,7 @@ const urlHttp = z.string().refine((s) => {
   }
 }, 'paginaOficial debe ser una URL http(s)');
 
-// Piezas compartidas por todas las variantes: no se repiten, para que no se desalineen.
+// Piezas compartidas por los registros con una única fila de fuente.
 const fuenteSchema = z
   .object({
     archivo: z.string().trim().min(1),
@@ -86,6 +86,51 @@ export const metadataSchema = metadataBase.superRefine((d, ctx) => {
   }
 });
 
+// Las marcas citan una o varias filas del CSV procesado sin duplicar montos.
+const textoMarca = z.string().trim().min(1);
+const claveMarca = (partes: number) => textoMarca.refine(
+  (s) => s.split('|').length === partes && /^(AC|EMAEE)\|[1-9]\d*\|/.test(s),
+  'clave de Gastos inválida',
+);
+const camposMarca = {
+  calculo: textoMarca.refine(
+    (s) => !/Esto es una anomalía en los datos, no una acusación\./i.test(s),
+    'la nota de anomalía se agrega en la vista',
+  ),
+  corte: z.iso.date(),
+  fechaVerificacion: z.iso.date(),
+  fuente: z.object({
+    archivo: z.array(textoMarca),
+    filas: z.array(z.number().int().safe().positive()).min(1),
+    paginaOficial: urlHttp,
+  }).strict(),
+  formula: textoMarca,
+};
+const camposPrograma = {
+  ...camposMarca,
+  alcance: z.literal('programa'),
+  clave: claveMarca(4),
+  filasPrograma: z.number().int().safe().positive(),
+};
+const marcaSchema = z.discriminatedUnion('id', [
+  z.object({ ...camposMarca, id: z.literal('PD'), alcance: z.literal('fila'), clave: claveMarca(8) }).strict(),
+  z.object({ ...camposPrograma, id: z.literal('E1'), sin_vigente: z.literal(true).optional() }).strict(),
+  z.object({ ...camposPrograma, id: z.literal('E2') }).strict(),
+]).superRefine((m, ctx) => {
+  const cantidad = m.alcance === 'fila' ? 1 : m.filasPrograma;
+  if (m.fuente.filas.length !== cantidad || new Set(m.fuente.filas).size !== cantidad) {
+    ctx.addIssue({ code: 'custom', path: ['fuente', 'filas'], message: 'debe citar cada fila del cálculo una vez' });
+  }
+  if (m.fechaVerificacion < m.corte) {
+    ctx.addIssue({ code: 'custom', path: ['fechaVerificacion'], message: 'no puede ser anterior al corte' });
+  }
+});
+export const marcasSchema = z.object({
+  indicador: z.literal('marcas-gastos'),
+  umbral_e2: z.number().gt(0).lt(100),
+  marcas: z.array(marcaSchema),
+}).strict();
+
 // Claves propias de cada variante, derivadas de los esquemas (no se reescriben a mano).
 const propias = (shape: object): string[] =>
   Object.keys(shape).filter((k) => !(k in comunes) && !(k in calculo));
@@ -103,12 +148,15 @@ const CLAVES_META = propias(metadataBase.shape);
   }
 }
 
-export const registroSchema = z.union([datoSchema, gastoSchema, metadataSchema]);
+export const registroSchema = z.union([datoSchema, gastoSchema, metadataSchema, marcasSchema]);
 
 // Elige la variante por presencia de campos propios (no por valores) para diagnosticar contra una sola.
 export function validarRegistro(r: unknown) {
   if (typeof r === 'object' && r !== null && !Array.isArray(r)) {
     const claves = Object.keys(r);
+    if (('indicador' in r && r.indicador === 'marcas-gastos') || 'marcas' in r || 'umbral_e2' in r) {
+      return marcasSchema.safeParse(r);
+    }
     if (claves.some((k) => CLAVES_META.includes(k))) return metadataSchema.safeParse(r);
     if (claves.some((k) => CLAVES_GASTO.includes(k))) return gastoSchema.safeParse(r);
   }

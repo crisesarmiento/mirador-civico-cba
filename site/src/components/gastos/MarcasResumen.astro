@@ -1,0 +1,65 @@
+---
+// Resumen de marcas de una vista (corte). `casos` agrega, por criterio, la lista de casos con enlace
+// a la ficha existente (sin rutas nuevas por caso). Distingue tres estados:
+// «no se evalúa en este corte», «sin casos registrados» y «N casos».
+import { rutaFicha, rutaTipo } from './rutas';
+import { formatoDimension } from '../../modulos/gastos/modelo.mjs';
+import { NOTA_ANOMALIA, mesDeCorte, nombreCriterio, plural } from '../../modulos/gastos/marcas.mjs';
+
+interface Props { vista: any; casos?: boolean; titulo?: string }
+const { vista, casos = false, titulo } = Astro.props;
+const mk = vista.marcas;
+const hay = mk.pd.length + mk.e1.length + mk.e2.length > 0;
+
+const criterios = [
+  { id: 'PD', items: mk.pd, evalua: true, cuenta: plural(mk.pd.length, 'fila', 'filas'), vacio: 'Sin filas registradas con este criterio.' },
+  { id: 'E1', items: mk.e1, evalua: mk.cierre, cuenta: `${plural(mk.e1.length, 'programa', 'programas')} (${plural(mk.filasE1, 'fila', 'filas')})`, vacio: 'Sin programas registrados con este criterio.' },
+  { id: 'E2', items: mk.e2, evalua: mk.cierre, cuenta: `${plural(mk.e2.length, 'programa', 'programas')} (${plural(mk.filasE2, 'fila', 'filas')})`, vacio: 'Sin programas registrados con este criterio.' },
+];
+const enlace = (it: any) => {
+  // Enlace simple a la ficha de programa existente; sin anclas de marca.
+  return it.programa.slug ? rutaFicha(vista.ejercicio, vista.tipo, 'programas', it.programa.slug) : null;
+};
+---
+<section class="marcas-resumen" aria-labelledby={`marcas-${vista.tipo}-${vista.ejercicio}`}>
+  {casos
+    ? <h2 id={`marcas-${vista.tipo}-${vista.ejercicio}`}>{titulo ?? 'Marcas de dato'}</h2>
+    : <p class="rotulo" id={`marcas-${vista.tipo}-${vista.ejercicio}`}>{titulo ?? 'Marcas de dato'}</p>}
+  <ul class="criterios">
+    {criterios.map((c) => (
+      <li data-criterio={c.id}>
+        <span class="rotulo">{nombreCriterio(c.id, mk.umbral)}: </span>
+        {!c.evalua
+          ? <span>No se evalúa en este corte ({mesDeCorte(vista.corte)}).</span>
+          : c.items.length === 0
+            ? <span class="sin-marcas">{c.vacio}</span>
+            : <span class="num" data-casos={String(c.items.length)}>{c.cuenta}</span>}
+        {casos && c.evalua && c.items.length > 0 && (
+          <details class="casos">
+            <summary>Ver los casos ({c.items.length})</summary>
+            <ul class="lista-casos">
+              {c.items.map((it: any) => {
+                const href = enlace(it);
+                const nombre = formatoDimension(it.programa.nombre);
+                return (
+                  <li>
+                    {href ? <a href={href}>{nombre}{it.id === 'PD' ? ` · Partida ${it.partida}` : ''}</a> : <span>{nombre}</span>}
+                    <span class="cuenta">Jurisdicción: {it.programa.jurisdiccion}</span>
+                    <span class="cuenta">{it.marca.calculo}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        )}
+      </li>
+    ))}
+  </ul>
+  {casos && !mk.cierre && (
+    <p class="nota">Las observaciones por programa se evalúan solo al cierre de diciembre; este corte es de {mesDeCorte(vista.corte)}.</p>
+  )}
+  {casos && hay && <p class="nota">{NOTA_ANOMALIA}</p>}
+  {!casos && hay && (
+    <p><a class="ver" href={`${rutaTipo(vista.ejercicio, vista.tipo)}`}>Ver los casos de {vista.nombre} {vista.ejercicio}</a></p>
+  )}
+</section>

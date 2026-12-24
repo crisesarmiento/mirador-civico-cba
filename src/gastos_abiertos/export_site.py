@@ -4,6 +4,9 @@ Salidas (el contrato Zod las valida en el build de Astro):
 - gastos.json: lista con una fila por cada fila del último corte por (tipo, ejercicio)
   (vista v_agregado_ultimo_corte). Montos en centavos enteros, nulos conservados.
 - gastos-meta.json: un registro con el conteo de acumulados de devengado que bajan entre cortes.
+- gastos-marcas.json: {indicador, umbral_e2, marcas} con las marcas PD, E1 y E2 del último corte, calculadas
+  con las funciones de export_web (centavos enteros) más corte, fuente y fórmula. Si una marca apunta a una
+  clave compartida por más de una fila o programa, el export falla antes de escribir.
 
 No usa red ni float. No cambia el esquema DuckDB ni escribe nada si algo falla.
 """
@@ -21,6 +24,8 @@ from pathlib import Path
 
 import duckdb
 
+from gastos_abiertos import export_web
+
 RAIZ = Path(__file__).resolve().parents[2]
 DB_POR_DEFECTO = RAIZ / "data" / "processed" / "gastos.duckdb"
 SALIDA_POR_DEFECTO = RAIZ / "site" / "src" / "data"
@@ -33,6 +38,7 @@ FECHA_VERIFICACION_RELEVO = "2026-11-16"
 CORTE_CUBIERTO_POR_RELEVO = date(2026, 6, 30)
 VALORES_NOMINALES = "Pesos corrientes, sin ajuste por inflación"
 INDICADOR_ACUMULADOS = "acumulados-devengado"
+INDICADOR_MARCAS = "marcas-gastos"
 MAX_SEGURO = 2**53 - 1
 
 DIMENSIONES = ("jurisdiccion_codigo", "unidad", "programa", "partida_principal", "finalidad", "funcion")
@@ -223,6 +229,12 @@ def _clave_db(fila):
 
 def construir(db, csv_ruta, fecha_verificacion=None):
     """Devuelve (filas, meta) listos para serializar. No escribe nada."""
+    filas, meta, _ = construir_todo(db, csv_ruta, fecha_verificacion)
+    return filas, meta
+
+
+def construir_todo(db, csv_ruta, fecha_verificacion=None):
+    """Devuelve (filas, meta, marcas) listos para serializar. No escribe nada."""
     if fecha_verificacion is not None:
         validar_fecha_iso(fecha_verificacion, "fecha_verificacion")
     con = _abrir(db)
@@ -263,6 +275,7 @@ def construir(db, csv_ruta, fecha_verificacion=None):
             "menos en algún corte); la base y el CSV no son de la misma corrida. No se escribió nada."
         )
     filas = []
+    registros = []
     for (tipo, ejercicio, mes, fecha, *resto) in filas_db:
         dims, montos, corrida = resto[:6], resto[6:10], resto[10]
         fecha_iso = _fecha_corte(fecha)
@@ -278,6 +291,7 @@ def construir(db, csv_ruta, fecha_verificacion=None):
                 "unidad_monto": "centavos"}
         for nombre, m in zip(MONTOS, montos):
             fila[CAMPO_MONTO[nombre]] = a_centavos(m, nombre)
+        registros.append(_registro_marcas(fila, fecha_iso, corrida, linea))
         fila.update(fecha=fecha_iso, fechaVerificacion=fecha_verificacion,
                     fuente=_registro_fuente(corrida, linea), esCalculo=False)
         filas.append(fila)
@@ -297,22 +311,128 @@ def construir(db, csv_ruta, fecha_verificacion=None):
         "esCalculo": True,
         "formula": FORMULA_PARES,
     }
-    return filas, meta
+    return filas, meta, construir_marcas(registros, fecha_verificacion)
 
 
-def _serializar(filas, meta):
+# ---------------------------------------------------------------- marcas (PD, E1, E2)
+# El cálculo es el de export_web (mismas funciones, sin cambiarlas): acá solo se adapta cada fila a la
+# tupla de 17 columnas que esperan y se les agrega corte, fuente y fórmula.
+# Las claves son locales a la vista (tipo|ejercicio|...), como en web, y no cambian. Cada marca debe
+# poder asociarse por clave única: si la clave de una marca la comparten dos o más filas (PD) o dos o más
+# programas (E1/E2), aunque solo una esté marcada, el export falla antes de escribir. La línea CSV nunca
+# es identidad: solo se cita como procedencia en fuente.filas.
+
+_CRITERIO = "docs/criterios-observaciones.md"
+FORMULAS_MARCAS = {
+    "PD": ("Se marca la fila si pagado > devengado en el mismo corte, comparados al centavo y sin tolerancia; "
+           "si falta pagado o devengado no se marca (sin dato ≠ cero). "
+           f"Criterio: {_CRITERIO}#pagado-mayor-que-devengado."),
+    "E1": ("Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, "
+           "programa) en el cierre de diciembre, en centavos, y se marca si devengado > vigente. Si alguna "
+           "partida no tiene vigente o devengado el programa no se evalúa; el vigente negativo queda fuera. "
+           f"Criterio: {_CRITERIO}#e1."),
+    "E2": ("Se suman vigente y devengado de todas las partidas del programa (tipo, ejercicio, jurisdicción, "
+           "programa) en el cierre de diciembre, en centavos, y se marca si el vigente es positivo y "
+           f"devengado * 100 < vigente * {export_web.umbral_e2}. Si alguna partida no tiene vigente o "
+           f"devengado el programa no se evalúa. Criterio: {_CRITERIO}#e2."),
+}
+
+
+def _orden(v):
+    return (v is None, v if v is not None else 0)  # NULLS LAST, como el ORDER BY de export_web
+
+
+def _registro_marcas(fila, fecha_iso, corrida, linea):
+    """Fila exportada -> registro con la tupla de 17 columnas de export_web, su corrida y su línea CSV."""
+    try:
+        fin = export_web.codigo_y_nombre(fila["finalidad"])
+        fun = export_web.codigo_y_nombre(fila["funcion"])
+    except (TypeError, ValueError):
+        raise ExportError("Una fila tiene finalidad o función que no se puede interpretar.") from None
+    tupla = (fila["tipo"], fila["ejercicio"], fecha_iso, fila["jurisdiccion_codigo"], None, fila["unidad"],
+             fila["programa"], fila["partida_principal"], None, fila["presupuestoVigenteCentavos"],
+             fila["compromisoCentavos"], fila["devengadoCentavos"], fila["pagadoCentavos"], *fin, *fun)
+    orden = tuple(_orden(v) for v in (
+        fila["tipo"], fila["ejercicio"], fecha_iso, fila["jurisdiccion_codigo"], fila["unidad"],
+        fila["programa"], fila["partida_principal"], fila["finalidad"], fila["funcion"],
+        fila["presupuestoVigenteCentavos"], fila["compromisoCentavos"], fila["devengadoCentavos"],
+        fila["pagadoCentavos"]))
+    return {"tupla": tupla, "corrida": corrida, "linea": linea, "orden": orden}
+
+
+def _completar(marca, filas, fecha_verificacion, programa):
+    marca = dict(marca)
+    marca.update(
+        corte=filas[0]["tupla"][2],
+        fechaVerificacion=fecha_verificacion,
+        formula=FORMULAS_MARCAS[marca["id"]],
+        fuente={"archivo": sorted({f["corrida"] for f in filas}),
+                "paginaOficial": PAGINA_OFICIAL,
+                "filas": sorted(f["linea"] for f in filas)},
+    )
+    if programa:
+        marca["filasPrograma"] = len(filas)
+    return marca
+
+
+def _texto_clave(valores):
+    return "|".join(str(v) if v is not None else "" for v in valores)
+
+
+def _clave_fila(t):
+    return _texto_clave((t[0], t[1], t[3], t[5], t[6], t[7], t[13], t[15]))
+
+
+def _ambigua(clave):
+    return ExportError(
+        f"La clave «{clave}» de una marca la comparten varias filas o programas del corte: la marca no "
+        "se podría asociar por clave única. No se escribió ningún archivo; revisá esos datos."
+    )
+
+
+def construir_marcas(registros, fecha_verificacion):
+    """Marcas PD + E1 + E2 en el mismo orden que web/data/marcas.json (último corte por tipo y ejercicio)."""
+    registros = sorted(registros, key=lambda r: r["orden"])
+    por_clave_fila = Counter(_clave_fila(r["tupla"]) for r in registros)
+    pd = []
+    for r in registros:
+        for m in export_web._marcas_pd([r["tupla"]]):
+            if por_clave_fila[m["clave"]] != 1:
+                raise _ambigua(m["clave"])
+            pd.append(_completar(m, [r], fecha_verificacion, False))
+    programas = {}
+    for r in registros:
+        t = r["tupla"]
+        if t[2][5:7] == "12":
+            programas.setdefault((t[0], t[1], t[3], t[6]), []).append(r)
+    por_clave_programa = Counter(_texto_clave(k) for k in programas)
+    e1, e2 = [], []
+    for rs in programas.values():
+        for destino, calcular in ((e1, export_web._marcas_e1), (e2, export_web._marcas_e2)):
+            for m in calcular([r["tupla"] for r in rs]):
+                if por_clave_programa[m["clave"]] != 1:
+                    raise _ambigua(m["clave"])
+                destino.append(_completar(m, rs, fecha_verificacion, True))
+    return pd + e1 + e2
+
+
+def _serializar(filas, meta, marcas=None):
     def linea(o):
         return json.dumps(o, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     gastos = "[\n" + ",\n".join(linea(f) for f in filas) + "\n]\n"
-    return gastos, json.dumps(meta, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    meta_texto = json.dumps(meta, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    if marcas is None:
+        return gastos, meta_texto
+    envoltorio = {"indicador": INDICADOR_MARCAS, "umbral_e2": export_web.umbral_e2, "marcas": marcas}
+    return gastos, meta_texto, json.dumps(envoltorio, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
 
 
 def exportar(db=DB_POR_DEFECTO, out=SALIDA_POR_DEFECTO, csv_ruta=None, fecha_verificacion=None):
-    """Escribe gastos.json y gastos-meta.json en `out`. Devuelve un resumen."""
+    """Escribe gastos.json, gastos-meta.json y gastos-marcas.json en `out`. Devuelve un resumen."""
     csv_ruta = Path(db).parent / "hecho_agregado.csv" if csv_ruta is None else csv_ruta
-    filas, meta = construir(db, csv_ruta, fecha_verificacion)
-    gastos, meta_texto = _serializar(filas, meta)
-    textos = {"gastos.json": gastos, "gastos-meta.json": meta_texto}
+    filas, meta, marcas = construir_todo(db, csv_ruta, fecha_verificacion)
+    gastos, meta_texto, marcas_texto = _serializar(filas, meta, marcas)
+    textos = {"gastos.json": gastos, "gastos-meta.json": meta_texto, "gastos-marcas.json": marcas_texto}
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     pendientes = []
@@ -328,7 +448,7 @@ def exportar(db=DB_POR_DEFECTO, out=SALIDA_POR_DEFECTO, csv_ruta=None, fecha_ver
     finally:
         for tmp, _ in pendientes:
             Path(tmp).unlink(missing_ok=True)
-    return {"filas": len(filas), "paresComparados": meta["paresComparados"],
+    return {"filas": len(filas), "marcas": len(marcas), "paresComparados": meta["paresComparados"],
             "paresSinDevengado": meta["paresSinDevengado"], "paresConBaja": meta["paresConBaja"],
             "paresConBajaAlCentavo": meta["paresConBajaAlCentavo"], "fecha": meta["fecha"]}
 
@@ -355,7 +475,8 @@ def main(argv=None):
         pass
     print(f"gastos.json: {r['filas']} filas · gastos-meta.json: {r['paresConBaja']} de "
           f"{r['paresComparados']} pares con baja ({r['paresConBajaAlCentavo']} al centavo, "
-          f"{r['paresSinDevengado']} sin devengado) · último corte {r['fecha']} · salida {destino}")
+          f"{r['paresSinDevengado']} sin devengado) · gastos-marcas.json: {r['marcas']} marcas · "
+          f"último corte {r['fecha']} · salida {destino}")
     return 0
 
 

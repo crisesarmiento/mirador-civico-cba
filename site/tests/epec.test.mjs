@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { aislarCache } from './cache-aislada.mjs';
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -123,6 +124,7 @@ test('EPEC: el build rechaza datos sin trazabilidad o con un CUIT de prueba', (t
   for (const f of ['src', 'astro.config.mjs', 'package.json']) {
     cpSync(join(site, f), join(root, f), { recursive: true });
   }
+  aislarCache(root);
   symlinkSync(join(site, 'node_modules'), join(root, 'node_modules'), 'dir');
   const cronologia = (d) => d.bloques[0].grupos[0].entradas[0];
   const casos = [

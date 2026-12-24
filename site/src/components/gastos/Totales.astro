@@ -2,11 +2,13 @@
 // Los cuatro totales de una vista y su conteo de filas.
 // Para pruebas de HTML: data-monto (clave del modelo) y data-centavos (entero en texto o «null»)
 // están en cada <dd class="num"> de monto; data-filas (entero) está en el <span class="num"> de «Filas».
+// Solo Pagado de EMAEE: si algunas filas (0 < n < total) no informan el monto, el total es una suma
+// parcial y se dice cuántas quedaron afuera (data-nulas). Si todas son nulas no se declara suma: el total es «Sin dato».
 import { formatoMonto } from '../../modulos/gastos/modelo.mjs';
 import { contar } from './rutas';
 
-interface Props { totales: Record<string, number | string | null>; filas: unknown }
-const { totales, filas } = Astro.props;
+interface Props { totales: Record<string, number | string | null>; filas: unknown; tipo?: string }
+const { totales, filas, tipo } = Astro.props;
 const total = contar(filas);
 
 const ROTULOS: [string, string][] = [
@@ -15,6 +17,10 @@ const ROTULOS: [string, string][] = [
   ['devengadoCentavos', 'Devengado'],
   ['pagadoCentavos', 'Pagado'],
 ];
+const nulas = (clave: string) =>
+  Array.isArray(filas) ? filas.filter((f: any) => f[clave] === null || f[clave] === undefined).length : 0;
+const nPagado = nulas('pagadoCentavos');
+const parcial = tipo === 'EMAEE' && nPagado > 0 && nPagado < total;
 ---
 <section class="totales" aria-labelledby="totales-titulo">
   <h2 id="totales-titulo">Totales</h2>
@@ -31,5 +37,10 @@ const ROTULOS: [string, string][] = [
     })}
   </dl>
   <p class="conteo">Filas: <span class="num" data-filas={String(total)}>{total}</span></p>
+  {parcial && (
+    <p class="parcial" data-monto-parcial="pagadoCentavos">
+      Pagado es una suma parcial: <span class="num" data-nulas={String(nPagado)}>{nPagado}</span> {nPagado === 1 ? 'fila quedó' : 'filas quedaron'} sin dato. Esas filas no se incluyen en la suma; sin dato no es cero.
+    </p>
+  )}
   <p class="formula">Suma en centavos de los montos informados del último corte, por tipo y ejercicio. Si no hay montos informados, se muestra Sin dato.</p>
 </section>

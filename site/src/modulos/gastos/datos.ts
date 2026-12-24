@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { contieneCuitPersonaFisica } from '../../lib/privacidad';
 import { armarGastos, csvAObjetos } from './modelo.mjs';
+import { asociarMarcas } from './marcas.mjs';
 
 type Fila = Record<string, unknown> & { tipo: string; ejercicio: number };
 
@@ -23,6 +24,12 @@ async function cargar() {
   const meta = entradas.find((d) => d.indicador === 'acumulados-devengado');
   // Sin filas o sin metadatos el modelo no publica vistas; tampoco se leen dimensiones.
   if (filas.length === 0 || !meta) return armarGastos([], undefined);
+  // Con filas reales las marcas son obligatorias: un archivo ausente o repetido no se pasa por alto.
+  // (Sin filas, como en los fixtures vacíos, no hay vistas y tampoco se exigen.)
+  const registrosMarcas = entradas.filter((d) => d.indicador === 'marcas-gastos');
+  if (registrosMarcas.length !== 1) {
+    throw new Error(`Gastos: se esperaba un registro marcas-gastos y hay ${registrosMarcas.length}.`);
+  }
 
   const jurisdicciones = await leerDimension('dim_jurisdiccion.csv');
   const partidas = await leerDimension('dim_partida.csv');
@@ -30,7 +37,8 @@ async function cargar() {
   for (const d of [...jurisdicciones, ...partidas]) {
     if (contieneCuitPersonaFisica(String(d.nombre))) throw new Error('Gastos: nombre de dimensión con CUIT de persona física.');
   }
-  return armarGastos(filas, meta, { jurisdicciones, partidas });
+  const base = armarGastos(filas, meta, { jurisdicciones, partidas });
+  return { nominales: base.nominales, vistas: asociarMarcas(base.vistas, registrosMarcas[0]) };
 }
 
 let memo: ReturnType<typeof cargar> | undefined;
