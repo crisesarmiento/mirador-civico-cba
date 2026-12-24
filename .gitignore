@@ -15,6 +15,7 @@ __pycache__/
 .ruff_cache/
 .opencode/
 tests/web/node_modules/
+tests/site/node_modules/
 reports/
 site/node_modules/
 site/dist/

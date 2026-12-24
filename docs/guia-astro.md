@@ -77,7 +77,7 @@ Cada fila es **un issue y una PR**. Se hacen en orden; ningún paso deja el siti
 | 5a | Gastos en Astro: página por ejercicio y vista, con listas y fichas en HTML. | Los conteos y totales coinciden con `web/` (ver §12). |
 | 5b | Gastos: marcas `PD`, E1 y E2 con su cálculo, fuente y nota de anomalía en su propia línea. | Mismos textos literales que los chequeos de `tests/web/marcas.check.mjs`. |
 | 5c | Gastos: CSV por tabla y enlace permanente por caso e indicador. | Los CSV no cuentan en el tope de peso; los enlaces devuelven 200. |
-| 6 | Presupuesto de peso y chequeos en CI: HTML+CSS ≤ 100 KB y JS ≤ 30 KB por página; página legible con JS apagado; WCAG 2.1 AA con axe; ancho de 360 px. | Ver §9. |
+| 6 | Presupuesto de peso y chequeos en CI: HTML+CSS ≤ 100 KB y JS ≤ 30 KB por página; sin fuentes descargadas ni scripts de terceros; muestra legible con JS apagado, WCAG 2.1 AA con axe, U5–U7 y 360 px. | Job `presupuesto y accesibilidad` y artefacto `reportes-astro`; ver §9. |
 | 7 | Chequeo «doc = código» en CI. | Ver §11. |
 | 8 | Páginas fijas: metodología, límites del dato de cada módulo (Gastos conserva los límites de §4: acumulados que no se suman entre cortes, valores nominales y 96 de 16 202 pares), glosario único, cómo reportar errores y changelog público de correcciones. | Cada cifra del sitio enlaza a su indicador del glosario. |
 | 9 | Cambio de publicación: Pages despliega `site/dist` en lugar de `web/`, y se retira `web/` junto con `export_web`. | La URL de Pages responde; los enlaces de las marcas devuelven 200. |
@@ -217,26 +217,29 @@ Las 8 reglas del hallazgo 1:
 
 ## 9. Peso, JavaScript, accesibilidad y formato
 
-**Tope por página** (Producto y UI):
+**Tope por página:** HTML + CSS **≤ 102.400 B** (100 KB) y JavaScript **≤ 30.720 B** (30 KB), con **`1 KB = 1024 B`**. JavaScript solo para mejoras: por encima de 0 B se emite un aviso informativo, no un fallo mientras esté dentro del tope.
 
-- HTML + CSS: hasta 100 KB.
-- JavaScript: hasta 30 KB, solo para mejoras.
-- No cuentan las descargas CSV. Las tablas largas se paginan.
-- Sin fuentes descargadas (se usan las del sistema), sin librerías de gráficos en la primera pantalla.
+**Cómo se mide:** `site/scripts/check-budget.mjs` recorre todos los `.html` de `site/dist/`, comprime cada componente con **gzip nivel 6** y suma los bytes por página:
 
-**Cómo se mide** (criterio propuesto en esta guía, para ajustar en el paso 6): tamaño transferido, comprimido con gzip, que es lo que sirve Pages. Se suma todo el JS que carga cada página del build (`site/dist`), no cada archivo por separado. El HTML y el CSS se miden igual. Hoy `web/app.js` pesa 55 317 B sin comprimir. Con `gzip -6 -c web/app.js | wc -c` (GNU gzip 1.13) da **16 388 B**; con `gzip -9 -c web/app.js | wc -c` da 16 344 B.
+- **HTML + CSS:** el HTML sin el contenido de los bloques `<style>`, más cada bloque de CSS inline y cada hoja de estilos enlazada o importada con `@import`. Cada archivo CSS se cuenta una sola vez por página.
+- **JS:** cada archivo de script enlazado y cada bloque `<script>` inline ejecutable; no cuenta JSON-LD ni otros datos como JS. El JS inline sigue siendo parte del HTML transferido.
+- No se suman las descargas `.csv` ni las cargas de las URI `data:`.
 
-**Sin JS se lee todo.** Un chequeo en CI abre cada tipo de página con JS apagado y comprueba que las tablas y las cifras centrales estén.
+El chequeo falla si se excede un tope, falta un recurso local referenciado con `<link href>` o `<script src>`, hay fuentes descargadas o se enlazan scripts de terceros. Verifica que existan los íconos y las precargas locales, pero no suma su peso solo por ese enlace. Se usan fuentes del sistema. Las tablas largas se paginan.
 
 **Gráficos.** Solo si suman, siempre con tabla alternativa, y nunca en la primera pantalla.
 
-**Accesibilidad.** WCAG 2.1 AA y diseño primero para el celular, con probar en 360 px de ancho y con red lenta.
+**Accesibilidad automática en CI.** `tests/site/accessibility.check.mjs` abre una muestra del build en Chromium: inicio, índice de Gastos, ejercicio, vista, ficha de jurisdicción, fichas de programa con y sin marca (la primera con la nota literal de anomalía), indicador de acumulados y ficha EPEC. Las redirecciones `meta refresh` se registran y no se evalúan como páginas de contenido. Comprueba:
 
-- Contraste de texto ≥ 4,5:1; bordes de controles y chips ≥ 3:1; `forced-colors` conserva los bordes.
-- Objetivos táctiles ≥ 44 × 44 px.
-- Cuerpo de 16 px; nada por debajo de 14 px.
-- Un solo `h1`, `h2` por sección, landmarks, enlace «Ir al contenido», foco visible de 3 px.
-- Se respeta `prefers-reduced-motion`.
+- `axe` WCAG 2.1 AA (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`), incluido el contraste de texto (≥ 4,5:1 para texto normal).
+- U5: objetivos táctiles ≥ 44 × 44 px; se exceptúan los enlaces inline en texto corrido y los elementos visualmente ocultos.
+- U6: cuerpo de 16 px y texto visible de al menos 14 px.
+- U7: un solo `h1`, landmarks básicos y enlace «Ir al contenido» con destino existente.
+- Viewport de 360 × 800 px sin desborde horizontal; con JS apagado siguen visibles el `h1` y el contenido principal (cifras, tablas o listas según la página).
+
+El job `presupuesto y accesibilidad` corre después de `astro build` y guarda ambos JSON en `reportes-astro` por 14 días, incluso si un chequeo falla.
+
+**Revisión manual.** Pasar `axe` no certifica WCAG. Quedan para revisión manual el contraste de bordes de controles y chips ≥ 3:1, `forced-colors`, foco visible de 3 px, jerarquía de títulos y `prefers-reduced-motion`. La revisión manual de `web/` sigue en [#4](https://github.com/crisesarmiento/mirador-civico-cba/issues/4). La prueba con red lenta (U10) queda fuera de CI por no ser determinista; el presupuesto, las fuentes del sistema y la ausencia de scripts de terceros limitan el peso, pero no reemplazan esa prueba.
 
 **Formato es-AR.** `$ 1.234.567,89` (punto de miles, coma decimal, espacio después de `$`), cálculos en centavos, fechas `dd/mm/aaaa`, porcentajes con 1 decimal, misma unidad dentro de una vista y `white-space: nowrap` en los números. No se suman años sin aviso. Un test usa `TZ=America/Argentina/Cordoba`.
 
@@ -326,4 +329,3 @@ Cada requisito, con el paso del plan y la sección que lo cubre.
 - Dónde se aloja el Worker de OAuth y quién crea la app de GitHub: lo define el issue del paso 10, con el OK de Cristian. No implica compras.
 - Usuario de GitHub del revisor para CODEOWNERS: se completa cuando exista.
 - Dónde vive la cola de reportes de errores (no es una colección del CMS por ahora): se define en el paso 8.
-- Criterio exacto de medición del peso (gzip, suma por página): se confirma en el paso 6.

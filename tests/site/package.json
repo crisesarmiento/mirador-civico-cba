@@ -1,0 +1,9 @@
+{
+  "name": "mirador-civico-cba-site-a11y-checks",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright-core": "1.65.2"
+  }
+}
