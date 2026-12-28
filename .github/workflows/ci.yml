@@ -39,6 +39,8 @@ jobs:
         run: |
           set -o pipefail
           .venv/bin/python -m pytest -q 2>&1 | tee pytest.log
+      - name: Verificar doc = código (fuentes)
+        run: .venv/bin/python scripts/check_doc_code.py --pytest-log pytest.log
       - name: Fallar si algún test quedó salteado
         run: |
           if grep -Eiq '[0-9]+ skipped' pytest.log; then
