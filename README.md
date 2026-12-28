@@ -161,7 +161,7 @@ Los workflows [`.github/workflows/ci.yml`](.github/workflows/ci.yml) y [`.github
 
 No usan secretos; tienen `permissions: contents: read` y checkout sin persistir credenciales. Los jobs tienen timeout de 10, 15, 10 y 10 minutos, respectivamente. El CI **todavía no es un check obligatorio para mergear**.
 
-**Doc = código** ([guía Astro §11](docs/guia-astro.md#11-doc--código)): después de los tests, el job `pytest` ejecuta `scripts/check_doc_code.py --pytest-log pytest.log` para comparar nombres, URLs, conteos, umbrales y textos. El job `presupuesto y accesibilidad` ejecuta `python3 scripts/check_doc_code.py --dist site/dist` para verificar también los textos del HTML sobre el mismo build, recolectando los tests sin ejecutarlos.
+**Doc = código** ([guía Astro §11](docs/guia-astro.md#11-doc--código-en-ci)): después de los tests, el job `pytest` ejecuta `scripts/check_doc_code.py --pytest-log pytest.log` para comparar nombres, URLs, conteos, umbrales y textos. El job `presupuesto y accesibilidad` ejecuta `python3 scripts/check_doc_code.py --dist site/dist` para verificar también los textos del HTML sobre el mismo build, recolectando los tests sin ejecutarlos.
 
 ## Cómo correr (completo)
 1. `uv venv .venv && uv pip install -r requirements.txt --python .venv/bin/python`
