@@ -66,6 +66,20 @@ jobs:
         with:
           name: astro-dist
           path: site/dist/
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: requirements.txt
+      - name: Instalar dependencias para recolectar los tests
+        run: |
+          python3 -m venv .venv
+          uv pip install -r requirements.txt --python .venv/bin/python
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Verificar doc = código (fuentes y HTML)
+        run: python3 scripts/check_doc_code.py --dist site/dist
       - name: Medir peso y verificar assets
         run: node site/scripts/check-budget.mjs
       - name: Preparar el chequeo de navegador

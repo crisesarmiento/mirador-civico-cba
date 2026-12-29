@@ -257,14 +257,16 @@ El job `presupuesto y accesibilidad` corre después de `astro build` y guarda am
 
 ## 11. «Doc = código» en CI
 
-Un chequeo en CI compara lo que dicen los docs y el README con el código:
+`scripts/check_doc_code.py` compara lo que dicen los docs y el README con el código. Corre en cada PR a `main` y en cada push a `main`:
 
 1. Los nombres y las URLs del repo y de Pages (`mirador-civico-cba`, `https://github.com/crisesarmiento/mirador-civico-cba`, `https://crisesarmiento.github.io/mirador-civico-cba/`) son los mismos en `README.md`, `docs/`, `pyproject.toml`, `src/` y `web/`/`site/`. Se permiten solo las menciones históricas del nombre anterior (`DECISIONS.md`, `README.md`, `docs/etapa1.md`, `docs/plan-recoleccion.md` y `docs/guia-astro.md`, que tiene dos: la tabla del paso 0 y §10).
-2. Los conteos del README (por ejemplo, la cantidad de tests) coinciden con lo que da `pytest`.
-3. Los textos y umbrales de las marcas coinciden con los de `docs/criterios-observaciones.md`.
-4. Los textos fijos («Sitio no oficial. Datos de fuentes públicas oficiales.», el kicker) son los mismos en todas las páginas.
+2. Los conteos de `pytest`, acumulados, marcas y descargas coinciden con los resultados y los datos generados; si se documenta el tamaño del build en páginas o archivos, se verifica contra `site/dist`.
+3. Los chips, la nota de anomalía y el umbral coinciden con `docs/criterios-observaciones.md`. Con el build se verifican también los chips y la nota en el HTML que muestra marcas.
+4. El aviso «Sitio no oficial. Datos de fuentes públicas oficiales.» y el kicker «Proyecto ciudadano no oficial · Datos públicos de Córdoba» aparecen en todas las páginas HTML, excepto las redirecciones `meta refresh`, que se listan en la salida.
 
-Mientras no exista el chequeo automático, cada PR de implementación incluye la tabla «doc = código» en su descripción.
+Desde la raíz, `.venv/bin/python scripts/check_doc_code.py --pytest-log pytest.log` verifica las fuentes usando el resumen de `pytest`; sin el log, recolecta los tests sin ejecutarlos. Después de compilar Astro, `.venv/bin/python scripts/check_doc_code.py --dist site/dist` agrega la verificación del HTML. En CI se usa el log del job `pytest` y el mismo build que revisa el job `presupuesto y accesibilidad`.
+
+El chequeo automático ya corre en CI; la tabla «doc = código» en la PR puede seguir como resumen.
 
 ## 12. Cobertura de requisitos
 
