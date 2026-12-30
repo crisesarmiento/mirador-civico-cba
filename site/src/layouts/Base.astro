@@ -1,5 +1,6 @@
 ---
 import '../styles/base.css';
+import { rutaInterna } from '../lib/glosario.mjs';
 
 interface Props {
   title?: string;
@@ -11,6 +12,12 @@ const AVISO = 'Sitio no oficial. Datos de fuentes públicas oficiales.';
 
 const { title } = Astro.props;
 const titulo = title ? `${title} · ${NOMBRE}` : NOMBRE;
+const enlaces = [
+  ['/metodologia/', 'Metodología'],
+  ['/glosario/', 'Glosario'],
+  ['/reportar-errores/', 'Cómo reportar errores'],
+  ['/correcciones/', 'Correcciones'],
+];
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -35,7 +42,23 @@ const titulo = title ? `${title} · ${NOMBRE}` : NOMBRE;
     <footer class="pie">
       <div class="envoltorio">
         <p>{AVISO}</p>
+        <nav class="pie-nav" aria-label="Información del sitio">
+          {enlaces.map(([ruta, texto]) => <a href={rutaInterna(import.meta.env.BASE_URL, ruta)}>{texto}</a>)}
+        </nav>
       </div>
     </footer>
   </body>
 </html>
+<style>
+  .pie-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .pie-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+</style>

@@ -1,0 +1,13 @@
+{
+  "id": "total-vista",
+  "titulo": "Total de la vista",
+  "modulo": "Gastos",
+  "definicion": "Suma de un monto en todas las filas del último corte de un tipo y ejercicio.",
+  "formula": "Suma exacta de los montos informados en las filas del último corte. Los montos sin dato no suman; si ninguno está informado, se muestra «Sin dato».",
+  "unidad": "Pesos nominales",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Vistas, `totales.csv`",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

@@ -379,3 +379,69 @@
     border-left-color: CanvasText;
   }
 }
+
+/* Enlaces «Definición» al glosario (U5: área táctil de 44 × 44 px) */
+.def-enlace {
+  display: inline-block;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.65rem 0.25rem;
+  box-sizing: border-box;
+  color: var(--texto);
+  font-weight: 400;
+}
+
+.procedencia-linea .def-enlace {
+  margin-left: 0.5rem;
+}
+
+.tabla-datos thead th .def-enlace {
+  display: block;
+}
+
+/* Móvil (tarjetas): el encabezado se muestra como leyenda de las tres columnas de valores,
+   con sus enlaces «Definición», visible y alcanzable sin foco previo ni JavaScript.
+   «Rubro» y «Fuente y verificación» siguen ocultos a la vista (cada tarjeta ya los rotula). */
+@media (max-width: 47.99rem) {
+  .tabla-datos thead {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 1rem;
+    overflow: visible;
+    clip: auto;
+  }
+  .tabla-datos thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+  }
+  .tabla-datos thead th {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .tabla-datos thead th:first-child,
+  .tabla-datos thead th:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+.enlace-limites a {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.65rem 0;
+  box-sizing: border-box;
+}
+
+.tabla-datos tbody th .def-enlace {
+  display: block;
+  margin: 0;
+  font-weight: 400;
+}

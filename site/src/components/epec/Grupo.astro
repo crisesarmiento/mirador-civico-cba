@@ -3,6 +3,8 @@
 import type { epec } from '../../modulos/empresas-publicas/epec';
 import Procedencia from './Procedencia.astro';
 import Valor from './Valor.astro';
+import { enlaceGlosario } from '../../lib/glosario.mjs';
+import { indicadoresDeEntrada, indicadorDeColumna, indicadorDeRotulo } from '../../modulos/empresas-publicas/indicadores.mjs';
 
 type Grupo = (typeof epec.bloques)[number]['grupos'][number];
 
@@ -11,6 +13,7 @@ interface Props {
 }
 
 const { grupo } = Astro.props;
+const base = import.meta.env.BASE_URL;
 
 const ID_PREGUNTA = 'pregunta-leasing';
 const NOTA_ANOMALIA = 'Esto es una anomalía en los datos, no una acusación.';
@@ -27,16 +30,27 @@ const NOTA_ANOMALIA = 'Esto es una anomalía en los datos, no una acusación.';
       <thead role="rowgroup">
         <tr role="row">
           <th role="columnheader" scope="col">Rubro</th>
-          {grupo.columnas.map((c) => (
-            <th role="columnheader" scope="col" class="col-num"><Valor texto={c} /></th>
-          ))}
+          {grupo.columnas.map((c, i) => {
+            const ind = indicadorDeColumna(i);
+            return (
+              <th role="columnheader" scope="col" class="col-num">
+                <Valor texto={c} />
+                {ind && <a class="def-enlace" href={enlaceGlosario(base, ind.id)}>Definición<span class="visually-hidden"> de {ind.nombre}</span></a>}
+              </th>
+            );
+          })}
           <th role="columnheader" scope="col">Fuente y verificación</th>
         </tr>
       </thead>
       <tbody role="rowgroup">
         {grupo.filas.map((fila) => (
           <tr role="row" data-fila={fila.id}>
-            <th role="rowheader" scope="row"><Valor texto={fila.rotulo} /></th>
+            <th role="rowheader" scope="row">
+              <Valor texto={fila.rotulo} />
+              {indicadorDeRotulo(fila.rotulo) && (
+                <a class="def-enlace" href={enlaceGlosario(base, 'epec-eecc-rubro')}>Definición<span class="visually-hidden"> de {indicadorDeRotulo(fila.rotulo).nombre}</span></a>
+              )}
+            </th>
             {fila.valores.map((v, i) => (
               <td role="cell" class="col-num" data-valor={v} data-label={grupo.columnas[i]}>
                 <Valor texto={v} />
@@ -55,7 +69,7 @@ const NOTA_ANOMALIA = 'Esto es una anomalía en los datos, no una acusación.';
     {grupo.entradas.map((e) => (
       <div class="entrada">
         <p class="valor"><span data-dato={e.id}><Valor texto={e.valor} /></span></p>
-        <Procedencia {...e} />
+        <Procedencia {...e} indicadores={indicadoresDeEntrada(e.id)} />
         {e.id === ID_PREGUNTA && <p class="nota-anomalia">{NOTA_ANOMALIA}</p>}
       </div>
     ))}
@@ -65,7 +79,7 @@ const NOTA_ANOMALIA = 'Esto es una anomalía en los datos, no una acusación.';
     {grupo.entradas.map((e) => (
       <li class="entrada">
         <p class="valor"><span data-dato={e.id}><Valor texto={e.valor} /></span></p>
-        <Procedencia {...e} />
+        <Procedencia {...e} indicadores={indicadoresDeEntrada(e.id)} />
       </li>
     ))}
   </ol>
@@ -74,7 +88,7 @@ const NOTA_ANOMALIA = 'Esto es una anomalía en los datos, no una acusación.';
     {grupo.entradas.map((e) => (
       <li class="entrada">
         <p class="valor"><span data-dato={e.id}><Valor texto={e.valor} /></span></p>
-        <Procedencia {...e} />
+        <Procedencia {...e} indicadores={indicadoresDeEntrada(e.id)} />
       </li>
     ))}
   </ul>

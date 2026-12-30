@@ -79,7 +79,7 @@ Cada fila es **un issue y una PR**. Se hacen en orden; ningún paso deja el siti
 | 5c | Gastos: CSV por tabla y enlace permanente por caso e indicador. | Los CSV no cuentan en el tope de peso; los enlaces devuelven 200. |
 | 6 | Presupuesto de peso y chequeos en CI: HTML+CSS ≤ 100 KB y JS ≤ 30 KB por página; sin fuentes descargadas ni scripts de terceros; muestra legible con JS apagado, WCAG 2.1 AA con axe, U5–U7 y 360 px. | Job `presupuesto y accesibilidad` y artefacto `reportes-astro`; ver §9. |
 | 7 | Chequeo «doc = código» en CI. | Ver §11. |
-| 8 | Páginas fijas: metodología, límites del dato de cada módulo (Gastos conserva los límites de §4: acumulados que no se suman entre cortes, valores nominales y 96 de 16 202 pares), glosario único, cómo reportar errores y changelog público de correcciones. | Cada cifra del sitio enlaza a su indicador del glosario. |
+| 8 | Seis páginas fijas: metodología, límites de Gastos y de Empresas públicas, glosario único, cómo reportar errores y correcciones. Gastos conserva los límites de §4. | Cada cifra del sitio enlaza a su indicador del glosario: 15 de Gastos y 16 de Empresas públicas. |
 | 9 | Cambio de publicación: Pages despliega `site/dist` en lugar de `web/`, y se retira `web/` junto con `export_web`. | La URL de Pages responde; los enlaces de las marcas devuelven 200. |
 | 10 | Decap CMS: `/admin`, configuración, Worker de OAuth, chequeo de ramas `cms/*`, CODEOWNERS. Requiere cambios de configuración de GitHub que Cristian aprueba antes. | Ver §7. |
 | 11 | Blog «Análisis» como colección editorial separada. El texto sigue las mismas reglas del sitio: neutral, sin marcas de partido, sin datos personales, y con «Esto es una anomalía en los datos, no una acusación.» cuando habla de anomalías. | Cada cifra del blog enlaza a su indicador. |
@@ -87,6 +87,12 @@ Cada fila es **un issue y una PR**. Se hacen en orden; ningún paso deja el siti
 | 13 | Prueba de portabilidad: build en una vista previa de Vercel con `base` en `/`. | Ver §10. |
 
 La analítica no está en el plan. Si alguna vez se decide, tiene que ser sin cookies y sin rastreo, y entra con su propio issue.
+
+En el paso 8, los textos viven en `site/src/content/`, validados con Zod y
+editados por PR. Las cifras variables se insertan en el build desde el export
+de Gastos o `epec.json`; una corrección de EPEC se hace en ese archivo de
+datos. El registro público vive en `site/src/correcciones.json`, fuera del
+CMS, y arranca vacío. El reporte se abre en GitHub con la plantilla de §13.
 
 ## 4. Flujo de datos: Python y DuckDB → archivos generados → Astro
 
@@ -229,7 +235,7 @@ El chequeo falla si se excede un tope, falta un recurso local referenciado con `
 
 **Gráficos.** Solo si suman, siempre con tabla alternativa, y nunca en la primera pantalla.
 
-**Accesibilidad automática en CI.** `tests/site/accessibility.check.mjs` abre una muestra del build en Chromium: inicio, índice de Gastos, ejercicio, vista, ficha de jurisdicción, fichas de programa con y sin marca (la primera con la nota literal de anomalía), indicador de acumulados y ficha EPEC. Las redirecciones `meta refresh` se registran y no se evalúan como páginas de contenido. Comprueba:
+**Accesibilidad automática en CI.** `tests/site/accessibility.check.mjs` abre una muestra del build en Chromium: inicio, índice de Gastos, ejercicio, vista, ficha de jurisdicción, fichas de programa con y sin marca (la primera con la nota literal de anomalía), indicador de acumulados, ficha EPEC y las seis páginas fijas del paso 8. Las redirecciones `meta refresh` se registran y no se evalúan como páginas de contenido. Comprueba:
 
 - `axe` WCAG 2.1 AA (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`), incluido el contraste de texto (≥ 4,5:1 para texto normal).
 - U5: objetivos táctiles ≥ 44 × 44 px; se exceptúan los enlaces inline en texto corrido y los elementos visualmente ocultos.
@@ -330,4 +336,7 @@ Cada requisito, con el paso del plan y la sección que lo cubre.
 
 - Dónde se aloja el Worker de OAuth y quién crea la app de GitHub: lo define el issue del paso 10, con el OK de Cristian. No implica compras.
 - Usuario de GitHub del revisor para CODEOWNERS: se completa cuando exista.
-- Dónde vive la cola de reportes de errores (no es una colección del CMS por ahora): se define en el paso 8.
+
+Resuelto en el paso 8: la cola de reportes de errores son los issues públicos
+de GitHub con la [plantilla de reporte](https://github.com/crisesarmiento/mirador-civico-cba/issues/new?template=reporte-error.yml).
+No es una colección del CMS.

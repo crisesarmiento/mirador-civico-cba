@@ -110,6 +110,9 @@ Cada marca enlaza al criterio y a la página de ejecuciones presupuestarias del 
 - `PD`: https://github.com/crisesarmiento/mirador-civico-cba/blob/main/docs/criterios-observaciones.md#pagado-mayor-que-devengado
 
 Las PRs de UI verifican después del merge que el `href` devuelve 200. Cada detalle muestra el texto acordado «¿Algo no coincide? Avisá en Issues».
+En `site/`, «Avisá en Issues» abre la
+[plantilla de reporte](https://github.com/crisesarmiento/mirador-civico-cba/issues/new?template=reporte-error.yml).
+En `web/` conserva el enlace general a los issues del repositorio.
 
 ## Conteos por vista y reproducción
 

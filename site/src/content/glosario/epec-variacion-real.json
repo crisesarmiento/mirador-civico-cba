@@ -1,0 +1,12 @@
+{
+  "id": "epec-variacion-real",
+  "titulo": "Variación real",
+  "modulo": "Empresas públicas",
+  "definicion": "Cambio porcentual de un rubro entre 2024 y 2025, en moneda constante.",
+  "formula": "(<2025> / <2024> − 1) × 100. En la ficha, por rubro: {epec-formulas-filas}.",
+  "unidad": "%",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

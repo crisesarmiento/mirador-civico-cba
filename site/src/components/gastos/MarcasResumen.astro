@@ -3,6 +3,7 @@
 // a la ficha existente (sin rutas nuevas por caso). Distingue tres estados:
 // «no se evalúa en este corte», «sin casos registrados» y «N casos».
 import Descarga from './Descarga.astro';
+import Definicion from './Definicion.astro';
 import { rutaMarca, rutaTipo, rutaCsvMarcas } from './rutas';
 import { formatoDimension } from '../../modulos/gastos/modelo.mjs';
 import { NOTA_ANOMALIA, mesDeCorte, nombreCriterio, plural } from '../../modulos/gastos/marcas.mjs';
@@ -26,8 +27,8 @@ const enlace = (it: any) => rutaMarca(it);
     : <p class="rotulo" id={`marcas-${vista.tipo}-${vista.ejercicio}`}>{titulo ?? 'Marcas de dato'}</p>}
   <ul class="criterios">
     {criterios.map((c) => (
-      <li data-criterio={c.id}>
-        <span class="rotulo">{nombreCriterio(c.id, mk.umbral)}: </span>
+      <li data-criterio={c.id} data-indicador={`marca-${c.id.toLowerCase()}`}>
+        <span class="rotulo"><Definicion id={`marca-${c.id.toLowerCase()}`}>{nombreCriterio(c.id, mk.umbral)}</Definicion>: </span>
         {!c.evalua
           ? <span>No se evalúa en este corte ({mesDeCorte(vista.corte)}).</span>
           : c.items.length === 0

@@ -1,0 +1,12 @@
+{
+  "id": "epec-cooperativas-participacion",
+  "titulo": "Participación de cooperativas eléctricas",
+  "modulo": "Empresas públicas",
+  "definicion": "Porcentaje de los GWh vendidos por EPEC correspondiente a cooperativas eléctricas, y cantidad de cooperativas con acuerdos de telecomunicaciones. Página de origen del 34 % no identificada en el relevamiento.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "% y cantidad de cooperativas",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

@@ -1,0 +1,47 @@
+{
+  "titulo": "Cómo reportar errores",
+  "fuente": "Plantilla de issues .github/ISSUE_TEMPLATE/reporte-error.yml del repositorio",
+  "fecha": "2026-12-30",
+  "bloques": [
+    {
+      "tipo": "parrafo",
+      "texto": "Si un dato o un cálculo no coincide con la fuente oficial, o hay un enlace roto o un texto incorrecto, se puede avisar en los issues del repositorio. Hace falta una cuenta de GitHub."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "[Abrir un reporte en GitHub](https://github.com/crisesarmiento/mirador-civico-cba/issues/new?template=reporte-error.yml)"
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Qué incluir"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "La dirección de la página donde está el dato.",
+        "Qué muestra el sitio y qué muestra la fuente oficial, con el enlace a esa fuente.",
+        "El corte o la fecha que figura junto al dato, si corresponde."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Antes de enviar"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "El reporte es **público**: cualquiera puede leerlo.",
+        "No incluyas datos personales tuyos ni de otras personas, como nombres, documentos, CUIT o CUIL de personas físicas, correos o teléfonos.",
+        "Este sitio es un proyecto ciudadano no oficial y no recibe pedidos de acceso a la información pública."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Qué pasa después"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Cada reporte se revisa contra la fuente oficial. Si corresponde corregir un dato, se corrige en su origen y se registra con su fecha en [Correcciones](/correcciones/)."
+    }
+  ]
+}

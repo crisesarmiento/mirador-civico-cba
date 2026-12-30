@@ -1,0 +1,13 @@
+{
+  "id": "elementos-lista",
+  "titulo": "Elementos de la lista",
+  "modulo": "Gastos",
+  "definicion": "Cantidad de jurisdicciones, programas o partidas distintas en la vista.",
+  "formula": "Conteo de entidades agrupadas.",
+  "unidad": "Elementos",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Listas",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

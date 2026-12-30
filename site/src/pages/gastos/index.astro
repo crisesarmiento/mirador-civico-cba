@@ -4,9 +4,10 @@ import Migas from '../../components/gastos/Migas.astro';
 import Procedencia from '../../components/gastos/Procedencia.astro';
 import MarcasResumen from '../../components/gastos/MarcasResumen.astro';
 import Descarga from '../../components/gastos/Descarga.astro';
+import Definicion from '../../components/gastos/Definicion.astro';
 import { NOTA_ANOMALIA } from '../../modulos/gastos/marcas.mjs';
 import { obtenerGastos } from '../../modulos/gastos/datos';
-import { rutaInicio, rutaEjercicio, rutaTipo, rutaCsvTotales, rutaCsvAcumulados, rutaIndicador, contar } from '../../components/gastos/rutas';
+import { rutaInicio, rutaEjercicio, rutaTipo, rutaCsvTotales, rutaCsvAcumulados, rutaIndicador, rutaLimites, contar } from '../../components/gastos/rutas';
 import '../../styles/gastos.css';
 
 const { nominales, vistas, meta } = await obtenerGastos();
@@ -26,11 +27,12 @@ const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
       <p>Cada vista resume sus marcas de dato, con el cálculo y la fuente de cada caso en su ficha. Las observaciones por programa se evalúan solo en cierres de diciembre.</p>
       <p class="nota">{NOTA_ANOMALIA}</p>
     )}
+    <p><a class="enlace-limites" href={rutaLimites()}>Límites del dato: Gastos</a></p>
     {meta && (
       <section class="bloque" aria-labelledby="indicadores">
         <h2 id="indicadores">Indicadores</h2>
-        <p><a class="ver" href={rutaIndicador()}>Acumulados de devengado que bajan entre cortes</a></p>
-        <p class="cuenta">Cuenta cuántas veces un acumulado bajó de un corte al siguiente. Incluye todos los cortes, no solo el último.</p>
+        <p data-indicador="acumulados-devengado"><a class="ver" href={rutaIndicador()}>Acumulados de devengado que bajan entre cortes</a></p>
+        <p class="cuenta" data-indicador="acumulados-devengado"><Definicion id="acumulados-devengado">Cuenta</Definicion> cuántas veces un acumulado bajó de un corte al siguiente. Incluye todos los cortes, no solo el último.</p>
       </section>
     )}
     {vistas.length > 0 && (
@@ -49,7 +51,7 @@ const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
           {vistas.filter((v) => v.ejercicio === e).map((v) => (
             <li>
               <h3><a href={rutaTipo(v.ejercicio, v.tipo)}>{v.nombre}</a></h3>
-              <p>Filas: <span class="num" data-filas={String(contar(v.filas))}>{contar(v.filas)}</span></p>
+              <p data-indicador="filas"><Definicion id="filas">Filas</Definicion>: <span class="num" data-filas={String(contar(v.filas))}>{contar(v.filas)}</span></p>
               <Procedencia corte={v.corte} fuentes={v.fuentes} nominales={nominales} />
               <MarcasResumen vista={v} nominales={nominales} />
             </li>
@@ -59,3 +61,12 @@ const ejercicios = [...new Set(vistas.map((v) => v.ejercicio))].sort();
     ))}
   </article>
 </Base>
+
+<style>
+  .enlace-limites {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+</style>

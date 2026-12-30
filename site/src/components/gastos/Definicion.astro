@@ -1,0 +1,9 @@
+---
+// El rótulo de una cifra (dt, encabezado, nombre del criterio) como enlace a su indicador del glosario
+// (/glosario/#<id>). No agrega texto: el textContent del rótulo queda igual. `data-glosario` marca el destino.
+import { rutaGlosario } from './rutas';
+
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<a class="def" href={rutaGlosario(id)} data-glosario={id}><slot /></a>

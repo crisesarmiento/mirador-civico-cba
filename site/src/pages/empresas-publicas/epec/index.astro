@@ -5,6 +5,7 @@ import { epec } from '../../../modulos/empresas-publicas/epec';
 import '../../../styles/epec.css';
 
 const inicio = import.meta.env.BASE_URL;
+const rutaLimites = `${inicio.replace(/\/+$/, '')}/empresas-publicas/limites/`;
 ---
 <Base title="EPEC S.A.U. · Empresas públicas">
   <nav class="migas" aria-label="Ruta">
@@ -33,6 +34,9 @@ const inicio = import.meta.env.BASE_URL;
     {epec.bloques.map((b) => (
       <section class="bloque" aria-labelledby={b.id}>
         <h2 id={b.id}>{b.titulo}</h2>
+        {b.id === 'datos-y-limites' && (
+          <p class="enlace-limites"><a href={rutaLimites}>Ver los límites del módulo</a></p>
+        )}
         {b.grupos.map((g) => <Grupo grupo={g} />)}
       </section>
     ))}

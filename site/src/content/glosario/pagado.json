@@ -1,0 +1,17 @@
+{
+  "id": "pagado",
+  "titulo": "Pagado",
+  "modulo": "Gastos",
+  "definicion": "La obligación ya se canceló, en forma total o parcial: se entregó o puso a disposición del beneficiario el cheque, la transferencia, el efectivo u otros valores.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "Pesos nominales",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "fuenteDefinicion": {
+    "texto": "Glosario de la Legislatura de Córdoba",
+    "url": "https://legislaturacba.gob.ar/glosario/"
+  },
+  "dondeSeUsa": "Totales, filas, CSV, PD",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

@@ -7,6 +7,7 @@ import {
   archivosDe, criterioMarca, plural,
 } from '../../modulos/gastos/marcas.mjs';
 import { rutaMarca } from './rutas';
+import Definicion from './Definicion.astro';
 
 // `id`: identificador en la ficha que lo muestra (canónico solo en la ficha del programa).
 // `abierto`: en la ficha del programa el caso viene abierto, así el cálculo y la nota se leen sin JS ni clic.
@@ -17,13 +18,13 @@ const ancla = id ?? item.anchor;
 const esPrograma = marca.alcance === 'programa';
 const lineas: number[] = [...(marca.fuente?.filas ?? [])].sort((a, b) => a - b);
 ---
-<details class={`mk mk-${marca.id.toLowerCase()}`} id={ancla} data-id={marca.id} open={abierto}>
+<details class={`mk mk-${marca.id.toLowerCase()}`} id={ancla} data-id={marca.id} data-indicador={`marca-${marca.id.toLowerCase()}`} open={abierto}>
   <summary><span class="sr-only">Marca: </span><span aria-hidden="true">ⓘ </span>{etiqueta}</summary>
   <div class="det">
     {esPrograma && (
-      <p>Programa completo: {plural(programa.filas, 'fila', 'filas')} de la jurisdicción {programa.jurisdiccion}. Los montos de este cálculo no cambian con los filtros de Unidad ni de Partida.</p>
+      <p><span data-indicador="filas"><Definicion id="filas">Programa completo: {plural(programa.filas, 'fila', 'filas')} de la jurisdicción {programa.jurisdiccion}</Definicion></span>. Los montos de este cálculo no cambian con los filtros de Unidad ni de Partida.</p>
     )}
-    <p>Criterio: {criterioMarca(marca, umbral)} <a href={`${URL_CRITERIOS}#${ANCLAS[marca.id as 'PD' | 'E1' | 'E2']}`} rel="noopener noreferrer">Ver el criterio</a></p>
+    <p data-indicador={`marca-${marca.id.toLowerCase()}`}><Definicion id={`marca-${marca.id.toLowerCase()}`}>Criterio</Definicion>: {criterioMarca(marca, umbral)} <a href={`${URL_CRITERIOS}#${ANCLAS[marca.id as 'PD' | 'E1' | 'E2']}`} rel="noopener noreferrer">Ver el criterio</a></p>
     <p>Cálculo: {marca.calculo}</p>
     <p>Fuente: {archivosDe(marca)} · <a href={marca.fuente.paginaOficial} rel="noopener noreferrer">Portal de Transparencia</a></p>
     {marca.id === 'PD'
@@ -31,7 +32,7 @@ const lineas: number[] = [...(marca.fuente?.filas ?? [])].sort((a, b) => a - b);
       : <p class="nota">{NOTA_ANOMALIA}</p>}
     <p class="permalink"><a href={rutaMarca(item)}>Enlace permanente a este caso</a></p>
     <p>¿Algo no coincide? <a href={URL_ISSUES} rel="noopener noreferrer">Avisá en Issues</a></p>
-    <p class="verificacion">Verificado el <time datetime={marca.fechaVerificacion}><span class="num">{formatoFecha(marca.fechaVerificacion)}</span></time>. Corte <time datetime={marca.corte}><span class="num">{formatoFecha(marca.corte)}</span></time>.</p>
+    <p class="verificacion">Verificado el <time datetime={marca.fechaVerificacion}><span class="num">{formatoFecha(marca.fechaVerificacion)}</span></time>. <Definicion id="corte">Corte</Definicion> <time datetime={marca.corte}><span class="num">{formatoFecha(marca.corte)}</span></time>.</p>
     <details class="formula-marca">
       <summary>Cómo se calculó</summary>
       <p class="formula">{marca.formula}</p>

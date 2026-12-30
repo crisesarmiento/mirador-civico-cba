@@ -1,0 +1,12 @@
+{
+  "id": "epec-eecc-rubro",
+  "titulo": "Rubro de los estados contables",
+  "modulo": "Empresas públicas",
+  "definicion": "Monto de un rubro de los estados contables consolidados al 31/12/2025 o al 31/12/2024, en millones de pesos constantes de diciembre de 2025.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "Millones de pesos constantes de diciembre de 2025 (NIIF), respetando la expresión de la fuente",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

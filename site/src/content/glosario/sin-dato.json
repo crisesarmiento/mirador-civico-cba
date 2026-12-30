@@ -1,0 +1,13 @@
+{
+  "id": "sin-dato",
+  "titulo": "Sin dato",
+  "modulo": "Gastos",
+  "definicion": "Rótulo para un valor vacío o no informado. No equivale a cero.",
+  "formula": "No aplica.",
+  "unidad": "No aplica",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Totales, filas",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

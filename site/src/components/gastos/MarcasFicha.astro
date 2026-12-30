@@ -3,6 +3,7 @@
 // varias filas del mismo programa; cada fila enlaza acá. El detalle de PD va junto a su fila (Filas.astro).
 import Marca from './Marca.astro';
 import { rutaFicha } from './rutas';
+import Definicion from './Definicion.astro';
 import { clavePrograma, idEn, mesDeCorte, nombreCriterio, plural } from '../../modulos/gastos/marcas.mjs';
 import { formatoDimension } from '../../modulos/gastos/modelo.mjs';
 
@@ -29,8 +30,8 @@ const unPrograma = dimension === 'programas';
     <p class="nota">Las marcas por programa se evalúan solo al cierre de diciembre; este corte es de {mesDeCorte(vista.corte)}.</p>
   )}
   {filasPd > 0 && (
-    <p class="conteo">
-      {nombreCriterio('PD', mk.umbral)}: <span class="num" data-filas={String(filasPd)}>{plural(filasPd, 'fila', 'filas')}</span> en esta ficha. Cada una se muestra junto a su fila.
+    <p class="conteo" data-indicador="marca-pd">
+      <Definicion id="marca-pd">{nombreCriterio('PD', mk.umbral)}</Definicion>: <span class="num" data-filas={String(filasPd)}>{plural(filasPd, 'fila', 'filas')}</span> en esta ficha. Cada una se muestra junto a su fila.
     </p>
   )}
   {programas.map((p) => (

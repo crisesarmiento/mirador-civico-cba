@@ -148,6 +148,24 @@ para E1 y E2 y enlazan al caso canónico. Las fichas de programa usan `jur_codig
 si falta un código, `slug-<hash de ocho dígitos>` de la pareja jurisdicción y texto de programa.
 El build rechaza colisiones, en vez de cambiar un enlace según el orden de las filas.
 
+El paso 8 agrega seis páginas fijas: `/metodologia/`, `/gastos/limites/`,
+`/empresas-publicas/limites/`, `/glosario/`, `/reportar-errores/` y
+`/correcciones/`. El pie común enlaza a metodología, glosario, reportes y
+correcciones. Las rutas se sirven bajo el `BASE_PATH` configurado.
+
+El texto editorial vive en `site/src/content/`, validado con Zod y editado por
+PR; las cifras variables se insertan en el build desde el export de Gastos o
+`epec.json`. El glosario único tiene 31 entradas con anclas estables: 15 de
+Gastos y 16 de Empresas públicas. Los rótulos de Gastos, las entradas de
+EPEC con cifras y los encabezados de valores en su tabla enlazan a la
+definición correspondiente.
+
+Los [reportes de errores](https://github.com/crisesarmiento/mirador-civico-cba/issues/new?template=reporte-error.yml)
+son issues públicos de GitHub; no incluyas datos personales. El registro en
+`site/src/correcciones.json` arranca vacío, fuera del CMS. Cada corrección de
+datos publicados se registra por PR junto con el cambio en su origen; un
+corte nuevo no es una corrección.
+
 `site/` todavía no se publica: GitHub Pages sigue sirviendo `web/`.
 
 ## CI
@@ -157,7 +175,7 @@ Los workflows [`.github/workflows/ci.yml`](.github/workflows/ci.yml) y [`.github
 - **`pytest`**: Python 3.12, uv y las versiones fijadas en `requirements.txt`. Reconstruye `data/processed/gastos.duckdb` con `scripts/build_db_from_processed.py`: ejecuta `docs/schema.sql` (incluidos `hecho_recurso` y la vista `v_agregado_ultimo_corte`, compartidos con `write_db`) y carga los seis CSV de `data/processed/`. Corre `.venv/bin/python -m pytest -q` con `GASTOS_DB=data/processed/gastos.duckdb`. Esperado: **259 passed, 0 skipped**; falla si hay tests salteados. Las pruebas del export a Astro usan una base temporal, sin escribir en `site/src/data/` ni en `site/public/gastos/descargas/`.
 - **`chequeos de navegador`**: Node 22, `npm ci --prefix tests/web` y Chromium del runner (`CHROMIUM_PATH=/usr/bin/chromium`). Corre `node tests/web/detalle.check.mjs` y `node tests/web/marcas.check.mjs` (marcas corre aunque Detalle falle) y sube los reportes como artifact `reportes-web`, conservado 14 días.
 - **`astro build`**: Node 24, `npm ci`, `npm run build` y `npm test` dentro de `site/`, sin publicar. Comparte `site/dist/` con el siguiente job.
-- **`presupuesto y accesibilidad`**: usa el mismo build. Chequea los límites gzip de 102.400 B para HTML+CSS y 30.720 B para JS, los archivos enlazados, las fuentes descargadas y los scripts de terceros en todos los HTML. En Chromium revisa una muestra con axe WCAG 2.1 AA, U5–U7, viewport de 360 × 800 px y lectura con JS apagado. Sube `astro-budget.json` y `astro-a11y.json` en `reportes-astro` por 14 días, también ante fallos. Ver [guía Astro §9](docs/guia-astro.md#9-peso-javascript-accesibilidad-y-formato).
+- **`presupuesto y accesibilidad`**: usa el mismo build. Chequea los límites gzip de 102.400 B para HTML+CSS y 30.720 B para JS, los archivos enlazados, las fuentes descargadas y los scripts de terceros en todos los HTML. En Chromium revisa una muestra que incluye las seis páginas fijas, con axe WCAG 2.1 AA, U5–U7, viewport de 360 × 800 px y lectura con JS apagado. Sube `astro-budget.json` y `astro-a11y.json` en `reportes-astro` por 14 días, también ante fallos. Ver [guía Astro §9](docs/guia-astro.md#9-peso-javascript-accesibilidad-y-formato).
 
 No usan secretos; tienen `permissions: contents: read` y checkout sin persistir credenciales. Los jobs tienen timeout de 10, 15, 10 y 10 minutos, respectivamente. El CI **todavía no es un check obligatorio para mergear**.
 

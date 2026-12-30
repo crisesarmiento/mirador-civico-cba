@@ -1,0 +1,15 @@
+{
+  "titulo": "Correcciones",
+  "fuente": "Archivo de correcciones site/src/correcciones.json del repositorio",
+  "fecha": "2026-12-30",
+  "bloques": [
+    {
+      "tipo": "parrafo",
+      "texto": "Acá se registran, con su fecha, las correcciones de datos publicados o del pipeline. Si un número está mal, se corrige en su origen, nunca solo en la página."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Todavía no hay correcciones registradas."
+    }
+  ]
+}

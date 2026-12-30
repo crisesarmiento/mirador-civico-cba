@@ -4,6 +4,7 @@ import Migas from '../../../../../components/gastos/Migas.astro';
 import Procedencia from '../../../../../components/gastos/Procedencia.astro';
 import Descarga from '../../../../../components/gastos/Descarga.astro';
 import Filas from '../../../../../components/gastos/Filas.astro';
+import Definicion from '../../../../../components/gastos/Definicion.astro';
 import MarcasFicha from '../../../../../components/gastos/MarcasFicha.astro';
 import { obtenerGastos } from '../../../../../modulos/gastos/datos';
 import { formatoDimension } from '../../../../../modulos/gastos/modelo.mjs';
@@ -40,7 +41,7 @@ const fuentes = entidad.fuentes?.length ? entidad.fuentes : vista.fuentes;
     <h1>{nombre}</h1>
     <Procedencia corte={vista.corte} fuentes={fuentes} nominales={nominales} />
     {dim === 'programas' && <p class="jurisdiccion"><span class="rotulo">Jurisdicción: </span>{jurisdiccionDe(vista, entidad)}</p>}
-    <p class="conteo">Filas: <span class="num" data-filas={String(contar(entidad.filas))}>{contar(entidad.filas)}</span></p>
+    <p class="conteo" data-indicador="filas"><Definicion id="filas">Filas</Definicion>: <span class="num" data-filas={String(contar(entidad.filas))}>{contar(entidad.filas)}</span></p>
     <p class="nota">
       «None - (en blanco)» y «None - None» se muestran tal como vienen en la fuente oficial. «Sin dato» es nuestro
       rótulo para un valor vacío o no informado; no se reemplaza por cero.

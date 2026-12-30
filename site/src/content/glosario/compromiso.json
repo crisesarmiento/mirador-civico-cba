@@ -1,0 +1,17 @@
+{
+  "id": "compromiso",
+  "titulo": "Compromiso",
+  "modulo": "Gastos",
+  "definicion": "Primera etapa del gasto. Un funcionario competente aprobó un gasto por un concepto e importe determinado y quedó asumida una obligación con un tercero (por ejemplo, una compra o un contrato). Todavía puede faltar recibir el bien o servicio y pagarlo. Nota: en la Administración Central, el compromiso suele coincidir con el devengado; esto viene así de la fuente. EMAEE no lo informa.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "Pesos nominales",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "fuenteDefinicion": {
+    "texto": "Glosario de la Legislatura de Córdoba",
+    "url": "https://legislaturacba.gob.ar/glosario/"
+  },
+  "dondeSeUsa": "Totales, filas, CSV",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

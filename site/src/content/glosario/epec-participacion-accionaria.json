@@ -1,0 +1,12 @@
+{
+  "id": "epec-participacion-accionaria",
+  "titulo": "Participación accionaria",
+  "modulo": "Empresas públicas",
+  "definicion": "Porcentaje del capital en manos de la Provincia, o reparto propuesto entre cooperativas y EPEC.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "%",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

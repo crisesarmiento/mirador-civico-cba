@@ -1,0 +1,12 @@
+{
+  "id": "epec-red-telecomunicaciones",
+  "titulo": "Datos de la Red Digital Córdoba",
+  "modulo": "Empresas públicas",
+  "definicion": "Kilómetros de fibra, localidades, capacidad, servicios, clientes, cooperativas y facturación anual informados en la presentación.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "km, localidades, Gbps, servicios, clientes, cooperativas y millones de pesos",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

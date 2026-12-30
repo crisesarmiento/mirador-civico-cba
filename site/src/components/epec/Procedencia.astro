@@ -1,6 +1,7 @@
 ---
 // Estado, fuente(s), fecha y fórmula de un dato. Siempre pegado al dato.
 import Valor from './Valor.astro';
+import { enlaceGlosario } from '../../lib/glosario.mjs';
 
 interface Fuente {
   documento: string;
@@ -16,9 +17,12 @@ interface Props {
   esCalculo?: boolean;
   formula?: string;
   compacta?: boolean;
+  // Indicadores del glosario que usa la entrada (solo si contiene cifras).
+  indicadores?: { id: string; nombre: string }[];
 }
 
-const { fuentes, fechaVerificacion, estado, esCalculo = false, formula, compacta = false } = Astro.props;
+const { fuentes, fechaVerificacion, estado, esCalculo = false, formula, compacta = false, indicadores = [] } = Astro.props;
+const base = import.meta.env.BASE_URL;
 
 const claveEstado = estado.trim().toLowerCase().replace(/[\s_-]+/g, '-');
 // Si no se publicó o no se pudo verificar (p. ej. dominios que bloquean la consulta),
@@ -39,6 +43,9 @@ const fecha = iso ? `${iso[3]}/${iso[2]}/${iso[1]}` : fechaVerificacion;
   <p class="procedencia-linea">
     <span class="estado" data-estado={claveEstado}><span class="visually-hidden">Estado: </span>{estado}</span>
     {esCalculo && <span class="estado estado-calculo">cálculo</span>}
+    {indicadores.map((i) => (
+      <a class="def-enlace" href={enlaceGlosario(base, i.id)}>Definición<span class="visually-hidden"> de {i.nombre}</span></a>
+    ))}
   </p>
   {fuentes.length > 0 && (
     <ul class="fuentes">

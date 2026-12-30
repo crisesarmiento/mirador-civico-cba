@@ -1,0 +1,13 @@
+{
+  "id": "ejecucion-devengado-vigente",
+  "titulo": "Ejecución (devengado / vigente)",
+  "modulo": "Gastos",
+  "definicion": "Porcentaje del presupuesto vigente de la fila que está devengado.",
+  "formula": "Devengado / vigente, truncado a 1 decimal con enteros. Sin porcentaje si falta un monto o el vigente es cero.",
+  "unidad": "%",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Filas de fichas",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

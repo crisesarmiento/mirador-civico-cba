@@ -1,0 +1,12 @@
+{
+  "id": "epec-telecom-mas-postes",
+  "titulo": "Telecomunicaciones y postes",
+  "modulo": "Empresas públicas",
+  "definicion": "Suma de ventas de telecomunicaciones y arrendamiento de postes de la Nota 9.",
+  "formula": "Ventas de telecomunicaciones + arrendamiento de postes. En la ficha: {epec-formula:cruce-telecom}.",
+  "unidad": "Millones de pesos constantes de diciembre de 2025 (NIIF), respetando la expresión de la fuente",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

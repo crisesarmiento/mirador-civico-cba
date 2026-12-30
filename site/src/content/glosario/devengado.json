@@ -1,0 +1,17 @@
+{
+  "id": "devengado",
+  "titulo": "Devengado",
+  "modulo": "Gastos",
+  "definicion": "El gasto en el que ya nació la obligación de pagar: por ejemplo, porque se recibió conforme un bien, un servicio o una obra, o porque se cumplieron los requisitos de un gasto sin contraprestación. Puede estar pagado o no.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "Pesos nominales",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "fuenteDefinicion": {
+    "texto": "Glosario de la Legislatura de Córdoba",
+    "url": "https://legislaturacba.gob.ar/glosario/"
+  },
+  "dondeSeUsa": "Totales, filas, CSV, marcas",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}
