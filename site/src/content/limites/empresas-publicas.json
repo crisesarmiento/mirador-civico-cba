@@ -1,0 +1,85 @@
+{
+  "titulo": "Límites del dato: Empresas públicas",
+  "fuente": "Bloque datos-y-limites de site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30",
+  "bloques": [
+    {
+      "tipo": "parrafo",
+      "texto": "Esta página reúne los límites de la ficha de EPEC S.A.U. Cada punto conserva su estado, su fuente y su fecha."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:informe-parcial}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:unidad}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:eecc-retenidos}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:robots}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:acceso-prohibido}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:acceso-no-autorizado}"
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Temas que falta publicar o verificar"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:faltantes-transformacion}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:faltantes-leasing}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:faltantes-proveedores}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:faltantes-memoria}"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:temas-acceso}"
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Privacidad"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "{epec:privacidad}"
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Cómo leer los estados"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**Verificado**: el dato coincide con la fuente citada.",
+        "**Inferencia**: conclusión a partir de las fuentes, no un dato publicado.",
+        "**Condicional**: vale solo si se da una condición.",
+        "**No publicado**: la fuente no lo publica.",
+        "**No verificado**: no se pudo comprobar en las fuentes consultadas."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "[Volver a la ficha de EPEC](/empresas-publicas/epec/)"
+    }
+  ]
+}

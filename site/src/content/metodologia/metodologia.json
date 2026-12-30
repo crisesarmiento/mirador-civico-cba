@@ -1,0 +1,75 @@
+{
+  "titulo": "Metodología",
+  "fuente": "README.md, docs/etapa1.md, docs/validacion.md, docs/desvios.md, docs/criterios-observaciones.md, docs/guia-astro.md y docs/DECISIONS.md del repositorio",
+  "fecha": "2026-12-30",
+  "bloques": [
+    {
+      "tipo": "parrafo",
+      "texto": "Mirador Cívico Córdoba es un proyecto ciudadano no oficial. Reúne datos públicos de fuentes oficiales y muestra cada cifra con su fuente y su fecha de verificación."
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Módulos"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**Gastos**: ejecución presupuestaria de la Provincia de Córdoba, Administración Central (AC) y entes descentralizados (EMAEE), ejercicios {ejercicios}. [Ver Gastos](/gastos/) · [Límites de Gastos](/gastos/limites/)",
+        "**Empresas públicas**: ficha de EPEC S.A.U. [Ver la ficha](/empresas-publicas/epec/) · [Límites de Empresas públicas](/empresas-publicas/limites/)"
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "De dónde salen los datos"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "**Gastos.** De los ZIP oficiales de ejecución presupuestaria del [Portal de Transparencia de la Provincia de Córdoba](https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/), descargados a mano. Cada ZIP trae planillas de gastos acumulados por jurisdicción, unidad, programa y partida principal. El pipeline los carga en una base, los valida contra las planillas y genera los archivos que lee el sitio y los CSV de descarga. Los datos no se editan a mano."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "**Empresas públicas.** De documentos oficiales publicados por EPEC y por organismos públicos, citados uno por uno en la ficha con su página cuando corresponde. Cada dato indica su estado: verificado, inferencia, condicional, no publicado o no verificado."
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Cómo se procesan"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Los montos de Gastos se manejan con precisión de centavos, sin redondear. Al mostrarlos se usa el formato es-AR: `$ 1.234.567,89`.",
+        "Cada ejercicio y tipo muestra su último corte disponible. Los acumulados no se suman entre cortes.",
+        "Si falta un monto, se muestra «Sin dato». Sin dato no es cero.",
+        "Las marcas de dato (PD, E1 y E2) se calculan en el pipeline con reglas públicas. [Ver criterios](https://github.com/crisesarmiento/mirador-civico-cba/blob/main/docs/criterios-observaciones.md)"
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Cómo se verifica"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "En Gastos, la suma de cada monto por archivo se compara entre la planilla oficial y la base.",
+        "En cada cambio del repo se comprueba que los conteos y textos documentados coincidan con el código y los datos.",
+        "Cada cifra lleva su fuente: archivo o documento, línea o página, y fecha de verificación."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Correcciones"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si un número está mal, se corrige en su origen (el pipeline, la fuente o, en EPEC, el archivo de datos de la ficha), nunca solo en la página. Cada corrección queda registrada con su fecha en [Correcciones](/correcciones/)."
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Qué no es este sitio"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "No es un sitio del Gobierno de la Provincia de Córdoba ni de ningún organismo público. Si algo no coincide con la fuente, vale la fuente. Para avisar un error: [Cómo reportar errores](/reportar-errores/)."
+    }
+  ]
+}

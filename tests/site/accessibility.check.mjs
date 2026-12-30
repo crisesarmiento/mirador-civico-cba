@@ -74,6 +74,14 @@ async function pickSample() {
   add('programa-sin-marca', sinMarca);
   add('indicador-acumulados', pages.find((p) => p.rel === 'gastos/indicadores/acumulados-devengado/'));
   add('epec', pages.find((p) => p.rel === 'empresas-publicas/epec/'));
+  for (const [kind, rel] of [
+    ['metodologia', 'metodologia/'],
+    ['limites-gastos', 'gastos/limites/'],
+    ['limites-epec', 'empresas-publicas/limites/'],
+    ['glosario', 'glosario/'],
+    ['reportar-errores', 'reportar-errores/'],
+    ['correcciones', 'correcciones/'],
+  ]) add(kind, pages.find((p) => p.rel === rel));
   return sample;
 }
 
@@ -256,6 +264,10 @@ function inPageContent(kind) {
   } else if (kind === 'epec') {
     if (all('main table tbody tr').length < 1) errs.push('epec: sin filas de tabla visibles');
     if (!all('main table th').length) errs.push('epec: tabla sin encabezados');
+    const definiciones = all('main .tabla-datos thead th.col-num a[href*="/glosario/#"]');
+    if (definiciones.length !== 3 || definiciones.some((a) => !txt(a).startsWith('Definición'))) {
+      errs.push('epec: no se ven las tres definiciones de las columnas');
+    }
     // Cifras: cada celda numérica de la tabla y cada cifra de la cronología deben verse y no estar vacías.
     const celdas = [...document.querySelectorAll('main .tabla-datos td.col-num')];
     if (!celdas.length) errs.push('epec: la tabla no tiene celdas numéricas');
@@ -269,6 +281,18 @@ function inPageContent(kind) {
     if (!cifras.length) errs.push('epec: la cronología no tiene cifras');
     const ocultas = cifras.filter((n) => !vis(n) || !txt(n));
     if (ocultas.length) errs.push(`epec: ${ocultas.length} de ${cifras.length} cifras de la cronología ocultas o vacías`);
+  } else {
+    const esperado = {
+      metodologia: 'Cómo se verifica',
+      'limites-gastos': 'Acumulados y cortes',
+      'limites-epec': 'Cómo leer los estados',
+      glosario: 'Presupuesto vigente',
+      'reportar-errores': 'Abrir un reporte en GitHub',
+      correcciones: 'Acá se registran, con su fecha, las correcciones',
+    }[kind];
+    if (!esperado || !all('main p, main a, main h2, main h3, main dt').some((el) => txt(el).includes(esperado))) {
+      errs.push(`${kind}: no se ve «${esperado}»`);
+    }
   }
   return errs;
 }

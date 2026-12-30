@@ -130,3 +130,7 @@ code { font-size: 0.875rem; overflow-wrap: anywhere; }
 /* El caso al que apunta el enlace se distingue sin color: contorno grueso */
 .mk:target > summary, .fila:target { outline: 3px solid var(--foco); outline-offset: 2px; }
 .mk, .fila { scroll-margin-top: 1rem; }
+
+/* Rótulo de cifra enlazado al glosario (U5: si es el único texto del dt, área táctil de 44 × 44 px) */
+dt > .def { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; box-sizing: border-box; }
+.nominales > .def { display: inline-flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; }

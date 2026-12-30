@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cargarGlosario, contextoEditorial, fuentesEpec, ubicacionesEpec } from '../../lib/contenido';
+import { renderTextoSeguro } from '../../lib/editorial.mjs';
+import { enlaceGlosario, rutaInterna } from '../../lib/glosario.mjs';
+import '../../styles/editorial.css';
+
+const base = import.meta.env.BASE_URL;
+const entradas = cargarGlosario();
+// «95–96» -> «PDF pp. 95–96»; «126 (impresa 121)» -> «PDF p. 126 (impresa 121)».
+const rotuloPagina = (p: string) => (/^\d+\s*[–-]\s*\d+(\s|$)/.test(p) ? `PDF pp. ${p}` : `PDF p. ${p}`);
+const html = (t: string, ctx: any) => renderTextoSeguro(t, ctx);
+const modulos = ['Gastos', 'Empresas públicas'] as const;
+const contextos = new Map<string, any>();
+for (const e of entradas) contextos.set(e.id, await contextoEditorial(`site/src/content/glosario/${e.id}.json`));
+---
+<Base title="Glosario">
+  <article class="editorial">
+    <h1>Glosario</h1>
+    <p>
+      Un indicador por entrada, con su definición, su fórmula, su unidad, su fuente oficial y dónde se usa.
+      Cada cifra del sitio enlaza a su indicador.
+    </p>
+    <nav aria-label="Indicadores del glosario">
+      {modulos.map((m) => (
+        <section>
+          <h2>{m}</h2>
+          <ul>
+            {entradas.filter((e) => e.modulo === m).map((e) => (
+              <li><a href={`#${e.id}`} set:html={html(e.titulo, contextos.get(e.id))} /></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </nav>
+    {modulos.map((m) => (
+      <section aria-label={`Indicadores de ${m}`}>
+        <h2>Indicadores de {m}</h2>
+        {entradas.filter((e) => e.modulo === m).map((e) => {
+          const ctx = contextos.get(e.id);
+          const conCifras = [e.titulo, e.definicion, e.formula, e.unidad].some((x) => /\{[^{}]+\}/.test(x)); // inserta cifras del export
+          const ubic = e.modulo === 'Empresas públicas' ? ubicacionesEpec(e.id) : [];
+          if (e.modulo === 'Empresas públicas' && ubic.length === 0) {
+            throw new Error(`site/src/content/glosario/${e.id}.json: ninguna entrada de la ficha de EPEC usa este indicador (indicadores.mjs)`);
+          }
+          return (
+            <section class="glosario-entrada" id={e.id} aria-labelledby={`${e.id}-titulo`}>
+              {conCifras
+                ? <h3 id={`${e.id}-titulo`}><a href={enlaceGlosario(base, e.id)} set:html={html(e.titulo, ctx)} /></h3>
+                : <h3 id={`${e.id}-titulo`} set:html={html(e.titulo, ctx)} />}
+              <dl>
+                <dt>Módulo</dt><dd>{e.modulo}</dd>
+                <dt>Definición</dt><dd set:html={html(e.definicion, ctx)} />
+                <dt>Fórmula</dt><dd set:html={html(e.formula, ctx)} />
+                <dt>Unidad</dt><dd set:html={html(e.unidad, ctx)} />
+                <dt>Fuente oficial</dt>
+                {e.modulo === 'Empresas públicas' ? (
+                  <dd>
+                    <span set:html={html(e.fuenteOficial, ctx)} />
+                    <ul class="fuentes-glosario">
+                      {fuentesEpec(e.id).map((f) => (
+                        <li>
+                          <a href={f.url} rel="noopener noreferrer">{f.documento}</a>
+                          {f.referencia && <span> ({f.referencia})</span>}
+                          {f.pagina && <span>, {rotuloPagina(f.pagina)}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                ) : (
+                  <dd>
+                    {e.urlFuente ? <a href={e.urlFuente} rel="noopener noreferrer" set:html={html(e.fuenteOficial, ctx)} /> : <span set:html={html(e.fuenteOficial, ctx)} />}
+                  </dd>
+                )}
+                {e.fuenteDefinicion && (
+                  <dd>Fuente de la definición: <a href={e.fuenteDefinicion.url} rel="noopener noreferrer">{e.fuenteDefinicion.texto}</a></dd>
+                )}
+                <dt>Dónde se usa</dt>
+                <dd>
+                  <span set:html={html(e.dondeSeUsa, ctx)} />
+                  {ubic.length > 0 && (
+                    <>
+                      {' '}
+                      {ubic.map((u, i) => (
+                        <>{i > 0 && ', '}<a href={rutaInterna(base, `/empresas-publicas/epec/#${u.id}`)}>{u.titulo}</a></>
+                      ))}.
+                    </>
+                  )}
+                </dd>
+              </dl>
+            </section>
+          );
+        })}
+      </section>
+    ))}
+  </article>
+</Base>

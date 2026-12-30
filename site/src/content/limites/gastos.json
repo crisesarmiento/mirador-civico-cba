@@ -1,0 +1,128 @@
+{
+  "titulo": "Límites del dato: Gastos",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba; docs/desvios.md, docs/criterios-observaciones.md y docs/guia-astro.md del repositorio",
+  "fecha": "2026-12-30",
+  "bloques": [
+    {
+      "tipo": "parrafo",
+      "texto": "Estos límites describen qué muestran los datos de Gastos y qué no permiten afirmar."
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Cobertura"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Ejercicios {ejercicios}. El último corte disponible es el {ultimo_corte}. Los ejercicios anteriores a 2024 no están incluidos.",
+        "Administración Central (AC) y entes descentralizados (EMAEE) se muestran por separado. No se suman entre sí.",
+        "Los datos son agregados por jurisdicción, unidad, programa y partida principal. No incluyen CUIT, proveedor, razón social ni comprobantes. Esos datos no se completan con otras fuentes.",
+        "Los ZIP excluyen la partida 20 (erogaciones figurativas) y, en Administración Central, la 21 (fondos de terceros)."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Acumulados y cortes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Cada archivo es acumulado desde el inicio del ejercicio hasta su fecha de corte. **Los acumulados no se suman entre cortes.** Cada vista usa el último corte de su tipo y ejercicio.",
+        "Un corte que no es de diciembre es parcial: muestra lo acumulado hasta esa fecha y no equivale a un ejercicio completo.",
+        "**Por ahora el sitio no suma ni compara ejercicios.** Para comparar años hacen falta cortes del mismo mes en los dos ejercicios, montos ajustados por inflación con un índice oficial y programas que se puedan identificar en los dos años. Esas condiciones todavía no están incorporadas."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Valores nominales"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**Los valores son nominales**: {nominales}. Una diferencia entre años puede reflejar cambios de precios y no un cambio real del gasto. Por ahora el sitio no ajusta por inflación. ([Definición](glosario:valores-nominales))"
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Acumulados que bajan entre cortes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Un acumulado de devengado debería no disminuir entre cortes del mismo ejercicio. En los datos hay **{pares_con_baja} de {pares_comparados} pares** con baja al comparar devengados redondeados al peso, **{pares_con_baja_centavo}** al compararlos al centavo, y **{pares_sin_devengado}** pares sin devengado en uno de los dos cortes, que no se evalúan. Se reporta, no se corrige ni se oculta. [Ver el indicador](/gastos/indicadores/acumulados-devengado/) · [Definición](glosario:acumulados-devengado)"
+      ]
+    },
+    {
+      "tipo": "nota",
+      "texto": "Esto es una anomalía en los datos, no una acusación."
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Marcas de dato"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "PD compara pagado y devengado de una misma fila y corte, en cualquier mes. Con estos archivos no se puede explicar la diferencia.",
+        "E1 y E2 se evalúan por programa y solo en cierres de diciembre. En un corte que no es de diciembre se indica «No se evalúa en este corte».",
+        "E2 marca programas que devengaron menos del {umbral_e2} % de su presupuesto vigente. Exactamente {umbral_e2} % no marca. ([Definición](glosario:marca-e2))",
+        "Si alguna partida del programa no tiene vigente o devengado, el programa no se evalúa en E1 ni E2.",
+        "Un vigente negativo queda fuera de E1 y E2.",
+        "Los chips no usan «sobreejecución», «subejecución» ni «anomalía»."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Compromiso"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "EMAEE no informa compromiso: en esas vistas figura «Sin dato».",
+        "En la Administración Central, el compromiso coincide con el devengado en todas las filas de los cierres de diciembre de 2024 y 2025. En cortes parciales esa igualdad no se da en todas las filas. Viene así de la fuente."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Sumas parciales"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Un total suma los montos informados. Si algunas filas no informan el monto, el total es una suma parcial. En el Pagado de EMAEE se indica cuántas filas quedaron afuera. Si ninguna fila lo informa, el total es «Sin dato»."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Clasificaciones y nombres"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Finalidad y función se muestran tal como vienen en la fuente. «None - (en blanco)» y «None - None» indican que falta el código en el archivo oficial.",
+        "Los nombres se muestran como vienen en la fuente, sin corregir tildes ni mayúsculas.",
+        "La línea de origen de cada fila es la línea del CSV procesado, no la de la planilla original."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Lo que estos datos no permiten ver"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Publicidad: solo hay partida principal, no subpartidas.",
+        "Crédito original: no está en los archivos, así que no se compara vigente contra original.",
+        "Transferencias a municipios y ejecución por ubicación geográfica: fuera de estos datos."
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "titulo": "Fuente"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Portal de Transparencia de la Provincia de Córdoba, [ejecuciones presupuestarias](https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/). Verificación: {verificacion}."
+    }
+  ]
+}

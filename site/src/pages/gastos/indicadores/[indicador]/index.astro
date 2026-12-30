@@ -4,6 +4,7 @@
 import Base from '../../../../layouts/Base.astro';
 import Migas from '../../../../components/gastos/Migas.astro';
 import Descarga from '../../../../components/gastos/Descarga.astro';
+import Definicion from '../../../../components/gastos/Definicion.astro';
 import { obtenerGastos } from '../../../../modulos/gastos/datos';
 import { NOTA_ANOMALIA } from '../../../../modulos/gastos/marcas.mjs';
 import { formatoFecha } from '../../../../modulos/gastos/modelo.mjs';
@@ -34,13 +35,13 @@ const { meta } = Astro.props;
     <section class="bloque" aria-labelledby="numeros">
       <h2 id="numeros">Números</h2>
       <dl class="montos">
-        <div class="monto"><dt>Pares de cortes comparados</dt><dd class="num" data-pares="paresComparados" data-valor={String(meta.paresComparados)}>{conMiles(meta.paresComparados)}</dd></div>
-        <div class="monto"><dt>Excluidos por devengado sin dato</dt><dd class="num" data-pares="paresSinDevengado" data-valor={String(meta.paresSinDevengado)}>{conMiles(meta.paresSinDevengado)}</dd></div>
-        <div class="monto"><dt>Bajas al redondear a pesos enteros</dt><dd class="num" data-pares="paresConBaja" data-valor={String(meta.paresConBaja)}>{conMiles(meta.paresConBaja)}</dd></div>
-        <div class="monto"><dt>Bajas comparando al centavo</dt><dd class="num" data-pares="paresConBajaAlCentavo" data-valor={String(meta.paresConBajaAlCentavo)}>{conMiles(meta.paresConBajaAlCentavo)}</dd></div>
+        <div class="monto" data-indicador="acumulados-devengado"><dt><Definicion id="acumulados-devengado">Pares de cortes comparados</Definicion></dt><dd class="num" data-pares="paresComparados" data-valor={String(meta.paresComparados)}>{conMiles(meta.paresComparados)}</dd></div>
+        <div class="monto" data-indicador="acumulados-devengado"><dt><Definicion id="acumulados-devengado">Excluidos por devengado sin dato</Definicion></dt><dd class="num" data-pares="paresSinDevengado" data-valor={String(meta.paresSinDevengado)}>{conMiles(meta.paresSinDevengado)}</dd></div>
+        <div class="monto" data-indicador="acumulados-devengado"><dt><Definicion id="acumulados-devengado">Bajas al redondear a pesos enteros</Definicion></dt><dd class="num" data-pares="paresConBaja" data-valor={String(meta.paresConBaja)}>{conMiles(meta.paresConBaja)}</dd></div>
+        <div class="monto" data-indicador="acumulados-devengado"><dt><Definicion id="acumulados-devengado">Bajas comparando al centavo</Definicion></dt><dd class="num" data-pares="paresConBajaAlCentavo" data-valor={String(meta.paresConBajaAlCentavo)}>{conMiles(meta.paresConBajaAlCentavo)}</dd></div>
       </dl>
-      <p>
-        {conMiles(meta.paresConBaja)} de {conMiles(meta.paresComparados)} pares con baja al peso entero
+      <p data-indicador="acumulados-devengado">
+        {conMiles(meta.paresConBaja)} de {conMiles(meta.paresComparados)} <Definicion id="acumulados-devengado">pares con baja al peso entero</Definicion>
         ({conMiles(meta.paresConBajaAlCentavo)} al centavo). {conMiles(meta.paresSinDevengado)} pares
         no se evalúan por devengado sin dato: sin dato no es cero.
       </p>
@@ -54,13 +55,13 @@ const { meta } = Astro.props;
 
     <section class="bloque" aria-labelledby="fuente-titulo">
       <h2 id="fuente-titulo">Fuente y fecha</h2>
-      <p class="nominales">{rotuloNominales(meta.valoresNominales)}.</p>
+      <p class="nominales" data-indicador="valores-nominales"><Definicion id="valores-nominales">{rotuloNominales(meta.valoresNominales)}</Definicion>.</p>
       <ul class="fuentes">
         <li>
           <span class="rotulo">Fuente oficial:</span>
           <a href={meta.fuente.paginaOficial} rel="noopener noreferrer">{meta.fuente.paginaOficial}</a>
           <span><span class="rotulo">Procesado: </span><code>{meta.fuente.archivo}</code></span>
-          <span><span class="rotulo">Último corte considerado: </span><time datetime={meta.fecha}><span class="num">{formatoFecha(meta.fecha)}</span></time></span>
+          <span data-indicador="corte"><span class="rotulo"><Definicion id="corte">Último corte considerado</Definicion>: </span><time datetime={meta.fecha}><span class="num">{formatoFecha(meta.fecha)}</span></time></span>
           <span><span class="rotulo">Verificación: </span><time datetime={meta.fechaVerificacion}><span class="num">{formatoFecha(meta.fechaVerificacion)}</span></time></span>
         </li>
       </ul>

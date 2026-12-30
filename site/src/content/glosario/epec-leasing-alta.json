@@ -1,0 +1,12 @@
+{
+  "id": "epec-leasing-alta",
+  "titulo": "Alta del leasing (NIIF 16)",
+  "modulo": "Empresas públicas",
+  "definicion": "Monto de alta del derecho de uso y del pasivo por el leasing de la Red Digital Córdoba.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "Millones de pesos constantes de diciembre de 2025 (NIIF), respetando la expresión de la fuente",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

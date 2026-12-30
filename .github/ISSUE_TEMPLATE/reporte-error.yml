@@ -1,0 +1,48 @@
+name: Reportar un error
+description: Avisar sobre un dato, un cálculo, un enlace o un texto incorrecto
+title: "[Error] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este reporte es público: cualquiera puede leerlo. No incluyas datos personales tuyos ni de otras personas, como nombres, documentos, CUIT o CUIL de personas físicas, correos o teléfonos.
+        Mirador Cívico Córdoba es un proyecto ciudadano no oficial y no recibe pedidos de acceso a la información pública.
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: Dirección de la página donde está el dato.
+    validations:
+      required: true
+  - type: textarea
+    id: sitio
+    attributes:
+      label: Qué muestra el sitio
+    validations:
+      required: true
+  - type: textarea
+    id: fuente
+    attributes:
+      label: Qué muestra la fuente oficial
+    validations:
+      required: true
+  - type: input
+    id: enlace
+    attributes:
+      label: Enlace a la fuente oficial
+    validations:
+      required: false
+  - type: input
+    id: fecha
+    attributes:
+      label: Corte o fecha
+      description: El corte o la fecha que figura junto al dato, si corresponde.
+    validations:
+      required: false
+  - type: checkboxes
+    id: publico
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Entiendo que el reporte es público y que no debo incluir datos personales
+          required: true

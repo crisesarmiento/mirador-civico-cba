@@ -1,0 +1,13 @@
+{
+  "id": "marca-e2",
+  "titulo": "Devengó menos del {umbral_e2} % del vigente (E2)",
+  "modulo": "Gastos",
+  "definicion": "Observación por programa: al cierre de diciembre, la suma del devengado es menor que el {umbral_e2} % de la suma del vigente.",
+  "formula": "devengado * 100 < vigente * {umbral_e2}, con vigente positivo; exactamente el umbral no marca.",
+  "unidad": "Programas (filas)",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Resúmenes, fichas, CSV",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

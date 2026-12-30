@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pagina from '../../components/editorial/Pagina.astro';
+import { cargarPagina } from '../../lib/contenido';
+
+const { pagina, ctx } = await cargarPagina('reportes/reportar-errores');
+---
+<Base title={pagina.titulo}>
+  <Pagina {pagina} {ctx} />
+</Base>

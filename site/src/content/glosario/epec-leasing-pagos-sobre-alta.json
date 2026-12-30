@@ -1,0 +1,12 @@
+{
+  "id": "epec-leasing-pagos-sobre-alta",
+  "titulo": "Pagos de 2025 sobre el alta del leasing",
+  "modulo": "Empresas públicas",
+  "definicion": "Proporción entre los pagos de capital de 2025 y el alta del pasivo.",
+  "formula": "Pagos de capital de 2025 / alta del pasivo, en %. En la ficha: {epec-formula:pregunta-leasing}.",
+  "unidad": "%",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

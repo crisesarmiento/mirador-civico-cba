@@ -3,6 +3,7 @@
 // valida que cada marca apunte exactamente a una fila (PD) o a un programa completo (E1/E2),
 // se asocia con las vistas ya armadas y se prepara lo que muestran los componentes.
 import { createHash } from 'node:crypto';
+import { URL_REPORTE } from '../../lib/glosario.mjs';
 
 export const NOTA_ANOMALIA = 'Esto es una anomalía en los datos, no una acusación.';
 // Nota de PD (docs/criterios-observaciones.md): prefijo + frase propia + sufijo;
@@ -12,7 +13,8 @@ export const NOTA_PD_PREFIJO =
 export const NOTA_PD_SUFIJO = 'Fuente: transparencia.cba.gov.ar, ejecuciones presupuestarias.';
 
 export const URL_CRITERIOS = 'https://github.com/crisesarmiento/mirador-civico-cba/blob/main/docs/criterios-observaciones.md';
-export const URL_ISSUES = 'https://github.com/crisesarmiento/mirador-civico-cba/issues';
+// Destino de «Avisá en Issues» en site/: la plantilla de reporte (el enlace de web/ no cambia).
+export const URL_ISSUES = URL_REPORTE;
 export const SIN_ARCHIVO = 'archivo de la corrida no informado';
 export const ANCLAS = { PD: 'pagado-mayor-que-devengado', E1: 'e1', E2: 'e2' };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

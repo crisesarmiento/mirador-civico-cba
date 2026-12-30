@@ -1,0 +1,13 @@
+{
+  "id": "filas",
+  "titulo": "Filas",
+  "modulo": "Gastos",
+  "definicion": "Cantidad de filas del último corte en la vista o ficha.",
+  "formula": "Conteo de filas exportadas.",
+  "unidad": "Filas",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Índice, ejercicio, vista, fichas",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

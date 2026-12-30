@@ -1,0 +1,37 @@
+/* Páginas fijas de texto editorial. */
+.editorial ul { padding-left: 1.25rem; }
+.editorial li { margin-bottom: 0.5rem; }
+/* Enlace que ocupa un párrafo entero (no está dentro de texto corrido): área táctil de al menos 44 × 44 px. */
+.editorial .enlace-solo a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+.editorial .entrada { margin-bottom: 1.5rem; }
+.editorial .nota-anomalia { font-weight: 600; }
+.glosario-entrada { border-top: 1px solid var(--borde); padding-top: 0.5rem; margin-bottom: 1.5rem; }
+.glosario-entrada dt { font-weight: 600; margin-top: 0.75rem; }
+.glosario-entrada dd { margin: 0; overflow-wrap: anywhere; }
+.glosario-entrada dd + dd { margin-top: 0.25rem; }
+.correcciones { padding-left: 0; list-style: none; }
+.correcciones dt { font-weight: 600; margin-top: 0.5rem; }
+.correcciones dd { margin: 0; }
+.correcciones a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
+/* Enlaces que son todo el contenido de un ítem (no están en texto corrido): 44 × 44 px. */
+.editorial nav li > a,
+.glosario-entrada dd > a,
+.glosario-entrada h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+.fuentes-glosario { padding-left: 1.25rem; margin: 0.25rem 0 0; }
+/* Fuentes del glosario: enlace de cada ítem de la lista con área táctil de 44 × 44 px. */
+.fuentes-glosario a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}

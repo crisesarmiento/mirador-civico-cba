@@ -1,0 +1,13 @@
+{
+  "id": "acumulados-devengado",
+  "titulo": "Acumulados de devengado que bajan entre cortes",
+  "modulo": "Gastos",
+  "definicion": "Cuenta los pares de cortes de un mismo ejercicio y clave en los que el devengado acumulado posterior es menor que el anterior.",
+  "formula": "Se agrupan los pares por tipo, ejercicio, jurisdicción, unidad, programa, partida principal, finalidad y función; una dimensión vacía cuenta como un valor más. Dentro de cada grupo se toman todos los pares de cortes en orden cronológico (corte anterior, corte posterior). Los pares en que el devengado acumulado es nulo en alguno de los dos cortes no se evalúan, y un nulo nunca se toma como cero. En los demás se cuentan los pares en que el devengado del corte posterior es menor que el del anterior, comparados al centavo y con ambos devengados redondeados al peso entero (mitades alejándose de cero). No se cambia, corrige ni oculta ningún valor.",
+  "unidad": "Pares",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Indicador, `acumulados-devengado.csv`",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

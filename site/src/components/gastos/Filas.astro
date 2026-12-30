@@ -3,6 +3,7 @@
 // Jurisdicción y partida muestran el nombre ya leído de las dimensiones; si no hay, el código.
 // PD va junto a su fila; las marcas de programa enlazan al detalle único de la ficha.
 import Marca from './Marca.astro';
+import Definicion from './Definicion.astro';
 import { formatoMonto, formatoPorcentaje, formatoDimension } from '../../modulos/gastos/modelo.mjs';
 import { anclaFila, idEn } from '../../modulos/gastos/marcas.mjs';
 
@@ -19,11 +20,11 @@ const CAMPOS: [string, string][] = [
   ['finalidad', 'Finalidad'],
   ['funcion', 'Función'],
 ];
-const MONTOS: [string, string][] = [
-  ['presupuestoVigenteCentavos', 'Presupuesto vigente'],
-  ['compromisoCentavos', 'Compromiso'],
-  ['devengadoCentavos', 'Devengado'],
-  ['pagadoCentavos', 'Pagado'],
+const MONTOS: [string, string, string][] = [
+  ['presupuestoVigenteCentavos', 'Presupuesto vigente', 'presupuesto-vigente'],
+  ['compromisoCentavos', 'Compromiso', 'compromiso'],
+  ['devengadoCentavos', 'Devengado', 'devengado'],
+  ['pagadoCentavos', 'Pagado', 'pagado'],
 ];
 const valor = (f: any, k: string) =>
   k === 'jurisdiccion_codigo' ? formatoDimension(et.jur[f[k]] ?? f[k])
@@ -42,17 +43,23 @@ const valor = (f: any, k: string) =>
           ))}
         </dl>
         <dl class="montos">
-          {MONTOS.map(([k, r]) => (
-            <div class="monto"><dt>{r}</dt><dd class="num">{formatoMonto(f[k])}</dd></div>
+          {MONTOS.map(([k, r, ind]) => (
+            <div class="monto" data-indicador={ind}><dt><Definicion id={ind}>{r}</Definicion></dt><dd class="num">{formatoMonto(f[k])}</dd></div>
           ))}
-          <div class="monto"><dt>Ejecución (devengado / vigente)</dt><dd class="num">{formatoPorcentaje(f.devengadoCentavos, f.presupuestoVigenteCentavos)}</dd></div>
+          <div class="monto" data-indicador="ejecucion-devengado-vigente"><dt><Definicion id="ejecucion-devengado-vigente">Ejecución (devengado / vigente)</Definicion></dt><dd class="num">{formatoPorcentaje(f.devengadoCentavos, f.presupuestoVigenteCentavos)}</dd></div>
         </dl>
         {marcas?.pd && <div class="marcas-fila"><Marca item={marcas.pd} umbral={mk.umbral} id={idEn(marcas.pd, dimension)} abierto={dimension === 'programas'} /></div>}
         {marcas && marcas.programa.length > 0 && (
           <ul class="marcas-fila enlaces-marca">
-            {marcas.programa.map((it: any) => (
-              <li><a href={`#${idEn(it, dimension)}`}><span class="sr-only">Ver el detalle de la marca: </span>{it.etiqueta}</a></li>
-            ))}
+            {marcas.programa.map((it: any) => {
+              const indicador = `marca-${it.id.toLowerCase()}`;
+              return (
+                <li data-indicador={indicador}>
+                  <a href={`#${idEn(it, dimension)}`}><span class="sr-only">Ver el detalle de la marca: </span>{it.etiqueta}</a>{' · '}
+                  <Definicion id={indicador}>Criterio {it.id}</Definicion>
+                </li>
+              );
+            })}
           </ul>
         )}
         <p class="origen">Origen: corrida <code>{f.fuente?.archivo}</code> (<code>corrida_id</code>: identifica el ZIP y el XLSX de la fuente oficial, no es un archivo del sitio); línea <span class="num">{f.fuente?.fila}</span> de <code>hecho_agregado.csv</code> procesado.</p>

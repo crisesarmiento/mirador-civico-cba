@@ -4,9 +4,11 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { esRedireccion, gzipBytes, revisarDist } from '../scripts/check-budget.mjs';
+import { esRedireccion, gzipBytes, revisarDist as revisarBuild } from '../scripts/check-budget.mjs';
 
 const SCRIPT = new URL('../scripts/check-budget.mjs', import.meta.url);
+// Los fixtures con rutas de raíz no heredan el BASE_PATH del build que prueba npm test.
+const revisarDist = (dist, opciones = { base: '/' }) => revisarBuild(dist, opciones);
 const pagina = (cabeza = '', cuerpo = '<h1>x</h1>') =>
   `<!doctype html><html><head>${cabeza}</head><body>${cuerpo}</body></html>`;
 const codigos = (reporte) => reporte.fallas.map((f) => f.codigo);

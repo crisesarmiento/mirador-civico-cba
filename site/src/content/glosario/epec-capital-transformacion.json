@@ -1,0 +1,12 @@
+{
+  "id": "epec-capital-transformacion",
+  "titulo": "Capital de la transformación",
+  "modulo": "Empresas públicas",
+  "definicion": "Capital de EPEC S.A.U. según el Acta de Transformación, sobre el Balance Especial de Transformación al 31/12/2024.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "Pesos",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pagina from '../../components/editorial/Pagina.astro';
+import { cargarCorrecciones, cargarPagina } from '../../lib/contenido';
+import '../../styles/editorial.css';
+
+const { pagina, ctx } = await cargarPagina('correcciones/correcciones');
+const correcciones = cargarCorrecciones();
+const fecha = (iso: string) => iso.split('-').reverse().join('/'); // sin Date: sin corrimiento de zona horaria
+// Sin entradas: el texto completo del estado vacío. Con entradas: solo el texto introductorio (todo menos la última línea).
+const intro = { ...pagina, bloques: correcciones.length > 0 ? pagina.bloques.slice(0, -1) : pagina.bloques };
+---
+<Base title={pagina.titulo}>
+  <Pagina pagina={intro} {ctx} />
+  {correcciones.length > 0 && (
+    <ol class="correcciones editorial" aria-label="Correcciones, la más reciente primero">
+      {correcciones.map((c) => (
+        <li>
+          <dl>
+            <dt>Fecha</dt><dd><time datetime={c.fecha}>{fecha(c.fecha)}</time></dd>
+            <dt>Módulo</dt><dd>{c.modulo}</dd>
+            <dt>Qué se mostraba</dt><dd>{c.mostrabaAntes}</dd>
+            <dt>Qué se muestra ahora</dt><dd>{c.muestraAhora}</dd>
+            <dt>Qué se corrigió</dt><dd>{c.origen}</dd>
+            <dt>Enlace a la PR</dt><dd><a href={c.pr} rel="noopener noreferrer">{c.pr}</a></dd>
+          </dl>
+        </li>
+      ))}
+    </ol>
+  )}
+</Base>

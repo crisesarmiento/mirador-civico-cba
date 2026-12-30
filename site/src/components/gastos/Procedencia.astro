@@ -2,16 +2,17 @@
 // Corte, fuente(s), verificación y unidad. Va pegado a la tabla o ficha que describe.
 import { formatoFecha } from '../../modulos/gastos/modelo.mjs';
 import { rotuloNominales } from './rutas';
+import Definicion from './Definicion.astro';
 
 interface Fuente { archivo: string; paginaOficial: string; fechaVerificacion: string }
 interface Props { corte: string; fuentes: Fuente[]; nominales: string }
 const { corte, fuentes, nominales } = Astro.props;
 ---
 <div class="procedencia">
-  <p>
-    <span class="rotulo">Corte: </span><time datetime={corte}><span class="num">{formatoFecha(corte)}</span></time>
+  <p data-indicador="corte">
+    <span class="rotulo"><Definicion id="corte">Corte</Definicion>: </span><time datetime={corte}><span class="num">{formatoFecha(corte)}</span></time>
   </p>
-  <p class="nominales">{rotuloNominales(nominales)}.</p>
+  <p class="nominales" data-indicador="valores-nominales"><Definicion id="valores-nominales">{rotuloNominales(nominales)}</Definicion>.</p>
   <ul class="fuentes">
     {fuentes.map((f) => (
       <li>

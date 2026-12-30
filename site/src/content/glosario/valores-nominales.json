@@ -1,0 +1,13 @@
+{
+  "id": "valores-nominales",
+  "titulo": "Valores nominales",
+  "modulo": "Gastos",
+  "definicion": "Pesos corrientes, sin ajuste por inflación.",
+  "formula": "No aplica.",
+  "unidad": "Pesos",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Procedencia, descargas",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

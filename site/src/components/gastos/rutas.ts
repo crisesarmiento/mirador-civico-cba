@@ -1,4 +1,6 @@
 // Armado de rutas de Gastos. Todas cuelgan de BASE_URL, con barra final.
+import { enlaceGlosario } from '../../lib/glosario.mjs';
+
 const raiz = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
 export const DIMENSIONES = {
@@ -18,6 +20,10 @@ export const rutaLista = (e: number | string, tipo: string, d: string) =>
   `${raiz}/gastos/${e}/${tipo.toLowerCase()}/${d}/`;
 export const rutaFicha = (e: number | string, tipo: string, d: string, slug: string) =>
   `${raiz}/gastos/${e}/${tipo.toLowerCase()}/${d}/${slug}/`;
+
+export const rutaLimites = () => `${raiz}/gastos/limites/`;
+/** Enlace al indicador del glosario: /glosario/#<id>, con BASE_URL. */
+export const rutaGlosario = (id: string): string => enlaceGlosario(import.meta.env.BASE_URL, id);
 
 export const rutaEpec = () => `${raiz}/empresas-publicas/epec/`;
 

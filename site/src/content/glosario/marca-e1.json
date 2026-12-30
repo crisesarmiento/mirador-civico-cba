@@ -1,0 +1,13 @@
+{
+  "id": "marca-e1",
+  "titulo": "Devengado mayor que el vigente (E1)",
+  "modulo": "Gastos",
+  "definicion": "Observación por programa: al cierre de diciembre, la suma del devengado supera la suma del vigente. Si el vigente es cero, se muestra «Devengado sin crédito vigente».",
+  "formula": "Suma por programa en el cierre; `devengado > vigente`; programa no evaluado si falta vigente o devengado; vigente negativo fuera.",
+  "unidad": "Programas (filas)",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Resúmenes, fichas, CSV",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

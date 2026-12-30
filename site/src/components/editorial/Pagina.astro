@@ -1,0 +1,47 @@
+---
+// Página fija de texto editorial: bloques de src/content/ con marcadores resueltos en el build.
+import Valor from '../epec/Valor.astro';
+import Procedencia from '../epec/Procedencia.astro';
+import { renderTexto, renderTextoSeguro } from '../../lib/editorial.mjs';
+import { epec } from '../../modulos/empresas-publicas/epec';
+import type { Pagina } from '../../lib/contenido';
+import '../../styles/editorial.css';
+
+interface Props {
+  pagina: Pagina;
+  ctx: any;
+}
+
+const { pagina, ctx } = Astro.props;
+const html = (t: string) => renderTextoSeguro(t, ctx);
+const SOLO_ENLACE = /^\[[^\]]+\]\([^)\s]+\)$/;
+const ENTRADA_EPEC = /^\{epec:([^{}]+)\}$/;
+// Entradas de epec.json por id, para insertarlas completas (valor, estado, fuente y fecha) sin copiarlas.
+const entradas = new Map<string, any>();
+for (const b of epec.bloques) for (const g of b.grupos) if (g.tipo !== 'tabla') for (const e of g.entradas) entradas.set(e.id, e);
+const entradaEpec = (texto: string) => {
+  const m = ENTRADA_EPEC.exec(texto.trim());
+  if (!m) return undefined;
+  const e = entradas.get(m[1]);
+  if (!e) throw new Error(`${ctx.archivo}: marcador {epec:${m[1]}}: id de EPEC inexistente`);
+  return e;
+};
+---
+<article class="editorial">
+  <h1 set:html={renderTexto(pagina.titulo, ctx)} />
+  {pagina.bloques.map((b) => {
+    if (b.tipo === 'seccion') return <h2 set:html={html(b.titulo)} />;
+    if (b.tipo === 'lista') return <ul>{b.items.map((i) => <li set:html={html(i)} />)}</ul>;
+    if (b.tipo === 'nota') return <p class="nota-anomalia" set:html={html(b.texto)} />;
+    const e = entradaEpec(b.texto);
+    if (e) {
+      return (
+        <div class="entrada" data-epec-id={e.id}>
+          <p class="valor"><Valor texto={e.valor} /></p>
+          <Procedencia {...e} />
+        </div>
+      );
+    }
+    return <p class:list={{ 'enlace-solo': SOLO_ENLACE.test(b.texto.trim()) }} set:html={html(b.texto)} />;
+  })}
+</article>

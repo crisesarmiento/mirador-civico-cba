@@ -1,0 +1,13 @@
+{
+  "id": "marca-pd",
+  "titulo": "Pagado mayor que devengado (PD)",
+  "modulo": "Gastos",
+  "definicion": "Marca de dato: en una fila, el pagado acumulado supera al devengado acumulado del mismo corte.",
+  "formula": "`pagado > devengado`, al centavo, sin tolerancia, cualquier mes; si falta uno, no se marca.",
+  "unidad": "Filas",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Resúmenes, fichas, `marcas-*.csv`",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

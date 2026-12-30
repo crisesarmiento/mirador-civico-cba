@@ -1,0 +1,13 @@
+{
+  "id": "corte",
+  "titulo": "Corte",
+  "modulo": "Gastos",
+  "definicion": "Fecha hasta la que se acumula un archivo de ejecución.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "Fecha",
+  "fuenteOficial": "Portal de Transparencia de la Provincia de Córdoba, ejecuciones presupuestarias",
+  "urlFuente": "https://transparencia.cba.gov.ar/ejecuciones-presupuestarias/",
+  "dondeSeUsa": "Todas las páginas de Gastos",
+  "fuente": "Portal de Transparencia de la Provincia de Córdoba",
+  "fecha": "2026-12-30"
+}

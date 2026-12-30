@@ -1,0 +1,12 @@
+{
+  "id": "epec-plazo-contrato",
+  "titulo": "Plazo del leasing",
+  "modulo": "Empresas públicas",
+  "definicion": "Duración del contrato de leasing en años.",
+  "formula": "Dato publicado, sin cálculo.",
+  "unidad": "Años",
+  "fuenteOficial": "Fuentes que cita cada entrada de la ficha de EPEC S.A.U.:",
+  "dondeSeUsa": "Ficha de EPEC S.A.U., en la sección:",
+  "fuente": "Documentos oficiales citados en site/src/modulos/empresas-publicas/epec.json",
+  "fecha": "2026-12-30"
+}
