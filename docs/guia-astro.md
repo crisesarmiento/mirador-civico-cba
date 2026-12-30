@@ -116,9 +116,9 @@ CMS, y arranca vacío. El reporte se abre en GitHub con la plantilla de §13.
 **Límites del dato de Gastos que la migración tiene que conservar.** Son los que hoy están en [`desvios.md`](desvios.md), en [`criterios-observaciones.md`](criterios-observaciones.md) y en el README, y pasan a la página de límites del módulo (paso 8):
 
 - **Los acumulados no se suman entre cortes.** Se usa el último corte por tipo y ejercicio (vista `v_agregado_ultimo_corte`).
-- **Los valores son nominales**, en pesos corrientes, sin ajuste por inflación.
+- **Los valores son nominales**, en pesos corrientes. Por ahora el sitio no ajusta por inflación.
 - **Acumulados que bajan entre cortes:** se conserva el conteo histórico de **96 de 16 202 pares** al comparar devengados redondeados al peso. El export también reporta **97** bajas al centavo y **3** pares a los que les falta el devengado en uno de los dos cortes (ver [`desvios.md`](desvios.md)). Se reporta, no se corrige ni se oculta.
-- **No se comparan años** entre sí sin aviso.
+- **Por ahora el sitio no suma ni compara ejercicios.** Para comparar años hacen falta cortes del mismo mes en los dos ejercicios, montos ajustados por inflación con un índice oficial y programas que se puedan identificar en los dos años. Esas condiciones todavía no están incorporadas.
 
 Solo el pipeline escribe en `site/src/data/` y `site/public/gastos/descargas/`; nunca se editan a mano ni con el CMS.
 

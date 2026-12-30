@@ -29,7 +29,7 @@
       "items": [
         "Cada archivo es acumulado desde el inicio del ejercicio hasta su fecha de corte. **Los acumulados no se suman entre cortes.** Cada vista usa el último corte de su tipo y ejercicio.",
         "Un corte que no es de diciembre es parcial: muestra lo acumulado hasta esa fecha y no equivale a un ejercicio completo.",
-        "**No se comparan años** entre sí sin aviso. El sitio no suma ni compara ejercicios."
+        "**Por ahora el sitio no suma ni compara ejercicios.** Para comparar años hacen falta cortes del mismo mes en los dos ejercicios, montos ajustados por inflación con un índice oficial y programas que se puedan identificar en los dos años. Esas condiciones todavía no están incorporadas."
       ]
     },
     {
@@ -39,7 +39,7 @@
     {
       "tipo": "lista",
       "items": [
-        "**Los valores son nominales**: {nominales}. Una diferencia entre años puede reflejar cambios de precios y no un cambio real del gasto. El sitio no ajusta por inflación. ([Definición](glosario:valores-nominales))"
+        "**Los valores son nominales**: {nominales}. Una diferencia entre años puede reflejar cambios de precios y no un cambio real del gasto. Por ahora el sitio no ajusta por inflación. ([Definición](glosario:valores-nominales))"
       ]
     },
     {

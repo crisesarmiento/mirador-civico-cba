@@ -136,7 +136,9 @@ test('límites de Gastos: conteos, umbral, corte y verificación salen del expor
   assert.ok(t.includes('El último corte disponible es el 30/06/2026.'));
   assert.ok(t.includes(`Verificación: ${meta.fechaVerificacion.split('-').reverse().join('/')}.`));
   for (const frase of [
-    'Los acumulados no se suman entre cortes.', 'No se comparan años', 'Los valores son nominales', NOTA,
+    'Los acumulados no se suman entre cortes.', 'Los valores son nominales', NOTA,
+    'Por ahora el sitio no suma ni compara ejercicios. Para comparar años hacen falta cortes del mismo mes en los dos ejercicios, montos ajustados por inflación con un índice oficial y programas que se puedan identificar en los dos años. Esas condiciones todavía no están incorporadas.',
+    'Por ahora el sitio no ajusta por inflación.',
     'No incluyen CUIT, proveedor, razón social ni comprobantes.', 'Los chips no usan «sobreejecución», «subejecución» ni «anomalía».',
     'Publicidad: solo hay partida principal', 'EMAEE no informa compromiso',
   ]) assert.ok(t.includes(frase), frase);
